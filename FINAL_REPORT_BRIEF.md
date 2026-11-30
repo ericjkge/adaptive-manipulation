@@ -6,7 +6,8 @@ report should use, how each was measured, what is and is not new, and the caveat
 
 - **Scope (agreed with Eric and Shaurya, 2026-11-30):** the report is about an **image policy** combined with a
   **world-model planner**, with **learned waypoints** making planning tractable. Planning compute is made adaptive
-  by one mechanism, the **score gate**. A basic "held" detector keeps the gripper closed while the cube is carried.
+  by one mechanism, the **score gate**. There are no detectors or classifiers: CEM never changes the gripper, it
+  always copies the policy's gripper command.
   - At each decision, the world model predicts where the policy's proposed action would land.
   - If that is close enough to the waypoint, the action is executed as is; otherwise the planner searches.
   - This single check decides both *where* in the task planning is needed and *when*.
@@ -114,10 +115,9 @@ The controller decides every 5 actions (a "decision"; about 15–30 per episode)
    - Each iteration samples 300 candidate chunks. 200 are a₀ + N(0, 0.3²) in z-scored action space (one is a₀
      exactly); the other 100 come from the current CEM distribution, initialised N(0, 1). All are clamped to the
      action bounds.
-   - **Gripper:** while the **held detector** says the cube is in the gripper, every candidate copies the policy's
-     gripper command and CEM searches only the arm motion. Otherwise the search can "optimise" the gripper open and drop
-     the cube. The held detector is a logistic regression on the 192-d latent of the current image (section 3.3). With the gate
-     on it is optional: copying the gripper on every decision gives the same success (batch Z).
+   - **Gripper:** every candidate copies the policy's gripper command, so CEM searches only the arm motion
+     (`--policy-gripper always`). If CEM also searched the gripper, it could "optimise" the gripper open mid-carry and
+     drop the cube.
    - Each candidate is scored by rolling it through the world model: cost = ‖ẑ − w‖².
    - The 30 best (elites) refit the mean and std. After K iterations, the best candidate of the last iteration is
      executed.
@@ -125,9 +125,7 @@ The controller decides every 5 actions (a "decision"; about 15–30 per episode)
 
 Without step 4, every decision runs CEM ("plan everywhere").
 
-### 3.3 The score gate and the held detector in detail
-
-**Score gate:**
+### 3.3 The score gate in detail
 
 - **What it measures:** not how far the robot is from the waypoint, but how far the **policy's proposed action is
   predicted to land** from it. A small cost means "the policy already does what the waypoint asks".
@@ -138,16 +136,6 @@ Without step 4, every decision runs CEM ("plan everywhere").
 - **Matched-compute control:** a random gate that runs CEM with probability p, at the same planning rate.
 - **Code:** `--cem-gate cost --cem-gate-thresh 66.1` in `own_lewm/closed_loop_budget.py`; random control
   `--cem-gate random --cem-gate-p p`.
-
-**Held detector** (`train_lost_clf.py --label held`; file `own_lewm/results/compute_cuda/held_clf_m32.pt`):
-- **Label:** the cube is more than 1 cm above its resting height. It is read from the simulator on **calibration
-  episodes 20–39 only**.
-- **Features:** the 192-d LeWM latent of the current image, standardised. L2-regularised logistic regression.
-- **Held-out AUROC 0.996** (25% of calibration episodes held out by episode; the deployed detector is refit on all
-  calibration data).
-- At test time it sees only the camera latent, so the controller is camera-only.
-- In closed loop it does as well as the simulator's own flag (+3.2 points pooled, p = 0.30).
-- Its only job is the gripper. The score gate decides everything about planning.
 
 ### 3.4 What "compute" means here
 
@@ -165,14 +153,16 @@ Without step 4, every decision runs CEM ("plan everywhere").
 
 ### 3.5 Note on earlier controller versions (for transparency; keep it short in the report)
 
-Earlier versions of the controller also had a **free-space detector**, a second logistic regression that skipped
-planning while the hand moved through free space. Several results in sections 5.2, 5.3 and 5.6 were measured with it
-in place.
-- **Batch Y** showed it is redundant once the score gate is on: same success (90.0% vs 90.0%, 24 vs 24 paired) and the
-  same CEM iterations. The gate skips free space by itself.
-- So the final method has only the held detector, for the gripper. Batch Z shows even that is optional once the gate is
-  on: copying the policy's gripper on every decision gives the same 90.3%.
-- Details on the free-space detector are in the long-form README (Updates 4 and 10) if anyone asks.
+Earlier versions of the controller had two small logistic regressions on the image latent. Several results in
+sections 5.1 (batch Y), 5.2, 5.3, 5.5 and 5.6 were measured with one or both in place; the tables say so where it
+matters.
+- A **free-space detector** skipped planning while the hand moved through free space. Batch Y showed it is redundant
+  once the score gate is on: same success (90.0% vs 90.0%, 24 vs 24 paired) and the same CEM iterations.
+- A **held detector** ("is the cube in the gripper?") made CEM copy the policy's gripper only while the cube was held.
+  Batch Z showed it is redundant once the score gate is on: copying the gripper on every decision gives the same
+  90.3% (18 vs 18 paired).
+- **The final method has neither.** The gate finds the phases by itself.
+- Details are in the long-form README (Updates 4, 9 and 10) if anyone asks.
 
 ---
 
@@ -207,19 +197,18 @@ in place.
   which the policy does well on its own.
 - **The gate finds the phases by itself.** Median guess cost is 0.6 in free space, 3.9 near the cube and 218 while
   carrying. With τ = 66.1 it skips nearly all free-space and near-cube decisions and plans on most carry decisions.
-- Both runs use the held detector for the gripper (section 3.3); this is exactly the final method.
+- Both runs used the earlier held-detector gripper rule (section 3.5). Batch Z repeats the comparison with the final
+  method, which has no detectors.
 
 **Batch Z: the pre-registered confirmation** (`own_lewm/jobs_cudaZ.txt`; new episodes 380–439, never used before;
 300 paired episodes per row; τ = 66.1 and the random p = 0.32 both fixed beforehand from batch Y):
-- The primary rows copy the policy's gripper on every decision, so they use no detector at all.
-- The last row is the final method, with the held detector.
+- Every row copies the policy's gripper on every decision and uses no detectors: this is the final method.
 
 | Controller | Success | CEM iters / episode | Share of decisions planned (free / near / carrying) | Paired |
 |---|---|---|---|---|
 | **Score gate** | **90.3%** | **65** | 31% (1% / 4% / 69%) | |
 | Random gate, same planning rate | 43.7% | 105 | 32% (32% / 30% / 32%) | **gate vs random: 144 vs 4, p < 10⁻³⁶, +46.7 [40.7, 52.7]** |
 | Plan at every decision | 28.0% | 356 | 100% | **gate vs plan everywhere: 196 vs 9, p < 10⁻⁴⁶, +62.3 [56.0, 68.7]** |
-| Score gate + held detector (final method) | 90.3% | 63 | 30% (0.5% / 6% / 68%) | vs gate alone: 18 vs 18, p = 1.0 |
 
 - **H1 (gate beats random at matched compute): supported.** The two gates plan on the same share of decisions (31.3%
   vs 31.6%), so the 47-point gap is entirely about *which* decisions get planned.
@@ -229,17 +218,16 @@ in place.
   - Planning everywhere mostly fails before lifting the cube (175 of 216 failures at approach or grasp).
   - The random gate fails all over, mostly mid-carry (106 of 169).
   - The gate's 29 failures are mostly late carry drops.
-- **The held detector makes no difference once the gate is on** (90.3% vs 90.3%). It can be kept for the gripper or
-  dropped; the report can say either.
-  - Planning everywhere does need it: 28.0% here without it vs 58–59% with it in batch Y, because then CEM searches
-    the gripper during grasps.
-  - The gate rarely plans during grasps, so the gripper question mostly disappears.
+- **Planning everywhere is sensitive to the gripper rule; the gate is not.** Planning everywhere scored 58–59% in
+  batch Y, where CEM could also search the gripper except while the cube was held, vs 28.0% here. The gate rarely plans
+  during the grasp, so the rule does not matter for it: a run with batch Y's rule gave the same 90.3% (18 vs 18).
 
 ### 5.2 Score gate vs random gate, and vs always planning (pre-registered confirmation)
 
 Batch W (`own_lewm/jobs_cudaW.txt`): new episodes 320–379, 300 episodes per row. Thresholds were fixed beforehand
-from the 25th/50th/75th percentiles of the guess cost on episodes 200–259. In these runs a free-space detector skipped
-planning in free space before the gate was asked; section 5.1 shows the gate gives the same result without it.
+from the 25th/50th/75th percentiles of the guess cost on episodes 200–259. These runs used the earlier controller
+(section 3.5): a free-space detector skipped planning in free space before the gate was asked, and a held detector set
+the gripper rule. Section 5.1 shows the gate gives the same result without either.
 
 | Gate | Success | CEM iters / decision | CEM iters / episode | Paired |
 |---|---|---|---|---|
@@ -281,7 +269,7 @@ random, plus the always-plan and plan-everywhere points.
 74 of its 94 failures end mid-carry, vs 16 of 30 for the score gate. The score gate plans on 70% of carry decisions
 and 5% of near-cube ones; the random gate on about 50% of each.
 
-**The hand-written rule** ("plan only while held") is the obvious alternative to a learned score. It is no better
+**The hand-written rule** ("plan only while held", using the earlier held detector as a phase signal) is the obvious alternative to a learned score. It is no better
 than the score gate (87.3% vs 90.0%, n.s.) and uses 37% more compute (93 vs 68 iterations per episode), because the
 score also skips the 30% of carry decisions where the guess is already good.
 
@@ -347,8 +335,9 @@ World-model cost of the policy's guess vs the waypoint, median per decision (epi
 
 ### 5.5 How the system was built (test episodes 0/40/60, 300 paired episodes)
 
-Each row adds one change to the row above. Rows 3–5 pinned the gripper using the simulator's "cube held" flag;
-the last two use the camera-based held detector (section 3.3).
+Each row adds one change to the row above. From row 3 on, CEM copied the policy's gripper only while the cube was
+held (rows 3–5 read "held" from the simulator, the next two from the earlier held detector, section 3.5). The gate's
+90.3% replication on episodes 380–439 uses the final method (gripper copied always, no detectors).
 
 | Step | Success |
 |---|---|
@@ -472,7 +461,8 @@ final claims.
    - It matches always-planning (within the planning phases) at about half the CEM iterations.
    - Unlike Gao et al., it needs no learned predictor or failure labels.
 2. **The same check decides where to plan.**
-   - Planning at every decision is harmful as well as expensive: 28% with no detector, 58–59% with a held detector.
+   - Planning at every decision is harmful as well as expensive: 28% with the final gripper rule (58–59% with an
+     earlier one).
    - The gate alone reaches 90%, planning almost only while carrying, without any phase information. Pre-registered
      in batch Z: +62 points over planning everywhere at 18% of its iterations.
    - A hand-written phase rule is no better than the score and uses more compute.
@@ -510,8 +500,8 @@ not directly comparable with papers using that protocol.
   pre-registered run's CI.
 - **The gate threshold** was fixed from earlier episodes, never from the episodes it is reported on. One threshold
   (66.1) was used for all main results; a sweep is in section 5.2.
-- **Earlier controller versions had a free-space detector** (section 3.5). Several tables (5.2, 5.3, 5.6) were
-  measured with it; the gate's result was shown not to depend on it.
+- **Earlier controller versions had a free-space detector and a held detector** (section 3.5). Several tables were
+  measured with them; the gate's result was shown not to depend on either.
 - **The image policies see the task goal image, not the waypoint.** Section 5.6 shows that feeding near goal images
   helps. A generated near-goal image (SuSIE-style) or a policy that takes the latent waypoint is the general version,
   and is future work.
@@ -561,10 +551,10 @@ gate does not exist yet; make it from the numbers in sections 5.1 and 5.2.
 **Configuration names** in `compact_cuda.json`:
 - `yplanall`: plan everywhere;
 - `yplanallgate66`: score gate (no free detector);
-- `zgate`, `zrand`, `zplanall`, `zgateheld`: batch Z;
+- `zgate`, `zrand`, `zplanall`: batch Z (the final method and its controls); `zgateheld`: the same gate with the earlier held-detector gripper rule;
 - `ericgate66`, `ericgate7`, `ericgate275`: score gates in batch W;
 - `ericgaterand50`, `ericgaterand75`, `ericgaterand25`: random gates;
-- `ericgateheld`: the "plan only while held" rule;
+- `ericgateheld`: the hand-written "plan only while held" rule (section 5.2 baseline);
 - `flowg50rtpixfree10m32`: always plan within the planning phases (earlier controller);
 - `flowg50rtnocempixfree10m32`: no CEM;
 - `fixed0`, `ygcbcalone`: Eric's image policy alone;
@@ -576,7 +566,7 @@ gate does not exist yet; make it from the numbers in sections 5.1 and 5.2.
   `waypoint_flow.pt`);
 - `waypoint_flow_g50.pt` (md5 6b9954fc…): the 50-step waypoint model;
 - `policy_chunk5_g50.pt` (ec744097…) and `policy_chunk5_mix50.pt` (d884229a…): near-goal and mixed image policies;
-- `held_clf_m32.pt`: the held detector (also in `own_lewm/results/compute_cuda/`).
+- `held_clf_m32.pt`: the earlier held detector, only needed to re-run old rows (also in `own_lewm/results/compute_cuda/`).
 
 **Example command** (the final method on one block; use `--cem-gate random --cem-gate-p 0.32` for the control, or
 drop `--cem-gate` to plan everywhere):
@@ -584,7 +574,7 @@ drop `--cem-gate` to plan everywhere):
 ```bash
 python closed_loop_budget.py --lewm ckpt/lewm.pt --gcbc ckpt/policy_chunk5.pt --episodes 20 --first-ep 320 \
   --device cuda --seed-per-episode --deterministic --rule fixed --iters 10 \
-  --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt \
+  --policy-gripper always \
   --waypoints flow --flow-samples 32 --flow ckpt/waypoint_flow_g50.pt --cem-gate cost --cem-gate-thresh 66.1 \
   --out cl_gate_ep320-339.json
 ```
@@ -608,7 +598,6 @@ them if the report needs to re-run anything.
 | Score gate | run CEM only if c₀ > τ; otherwise execute the guess |
 | Random gate | run CEM with probability p (matched-compute control) |
 | Plan everywhere | run CEM at every decision |
-| Gripper fix | while the held detector fires, CEM copies the policy's gripper command instead of searching it |
-| Held detector | logistic regression on the image latent: "is the cube in the gripper?"; used only for the gripper fix |
+| Gripper fix | CEM copies the policy's gripper command instead of searching it |
 | Free / near / carrying | phase labels used only for analysis: hand away from the cube / within 5 cm of it / cube lifted more than 1 cm |
 | Camera-only | no simulator state at run time |
