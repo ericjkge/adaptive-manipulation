@@ -1,0 +1,7 @@
+=== gripheld10 (--rule fixed --iters 10 --policy-gripper held --seed-per-episode) 21:56:06
+FAILED gripheld10 exit 143 (see logs_local/cl_gripheld10_ep0.log)
+SWEEP_DONE 21:56:28
+=== gripheld10 (--rule fixed --iters 10 --policy-gripper held --seed-per-episode) 21:56:28
+task 1: success 75%  mean iters/replan 10.00  (59s)
+FAILED gripheld10 exit 143 (see logs_local/cl_gripheld10_ep40.log)
+SWEEP_DONE 21:58:16

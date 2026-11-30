@@ -1,0 +1,21 @@
+# Batch B: spread gate (P3, threshold 2.137 = median spread on calibration episodes 20-39), inverted gate, privileged phase gate
+# with the same K split (control), and deployable candidates with detectors retrained on 32-sample latents.
+# Calibration and detectors used below (run on the pod after flowgrip10m32cal in jobs_cuda8.txt; episodes 20-39 only):
+#   python calib_spread.py results/compute_cuda/cl_flowgrip10m32cal_ep20-39.json            -> threshold 2.137 (median spread)
+#   python train_lost_clf.py results/compute_cuda/lat_flowgrip10m32_ep20.npz --label held --zonly --out results/compute_cuda/held_clf_m32.pt
+#   python train_lost_clf.py results/compute_cuda/lat_flowgrip10m32_ep20.npz --label free --zonly --out results/compute_cuda/free_clf_m32.pt
+flowgrip10m32spread 0 --rule spread --spread-thresh 2.137 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32spread 40 --rule spread --spread-thresh 2.137 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32spread 60 --rule spread --spread-thresh 2.137 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32spreadinv 0 --rule spread --spread-thresh 2.137 --spread-invert --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32spreadinv 40 --rule spread --spread-thresh 2.137 --spread-invert --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32spreadinv 60 --rule spread --spread-thresh 2.137 --spread-invert --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32phase 0 --rule phase --phase-iters 10 10 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32phase 40 --rule phase --phase-iters 10 10 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32phase 60 --rule phase --phase-iters 10 10 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpix10m32 0 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpix10m32 40 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpix10m32 60 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpixfree10m32 0 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpixfree10m32 40 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpixfree10m32 60 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32

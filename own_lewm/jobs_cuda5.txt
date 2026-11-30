@@ -1,0 +1,7 @@
+# Next steps, batch 2 (after train_lost_clf.py --label held on lat_gripheld10_ep20.npz): pixels-only "held" detector.
+gripheldlearned10 0 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf.pt
+gripheldlearned10 40 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf.pt
+gripheldlearned10 60 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf.pt
+deploypix10 0 --rule lost_learned --lost-clf results/compute_cuda/lost_clf.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf.pt
+deploypix10 40 --rule lost_learned --lost-clf results/compute_cuda/lost_clf.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf.pt
+deploypix10 60 --rule lost_learned --lost-clf results/compute_cuda/lost_clf.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf.pt

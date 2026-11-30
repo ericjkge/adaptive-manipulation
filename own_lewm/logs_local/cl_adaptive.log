@@ -1,0 +1,66 @@
+=== dist_1_3_10 (--rule dist --dist-bins 10.44 71.39 --dist-iters 1 3 10) 18:49:54
+task 1: success 25%  mean iters/replan 7.31  (102s)
+task 2: success 35%  mean iters/replan 7.72  (193s)
+task 3: success 55%  mean iters/replan 7.00  (263s)
+task 4: success 0%  mean iters/replan 8.49  (389s)
+task 5: success 10%  mean iters/replan 7.75  (512s)
+ "success": 25.0,
+ "iters_per_replan": 7.720478325859491,
+=== phase_10_3_1 (--rule phase --phase-iters 10 3 1) 18:58:38
+task 1: success 5%  mean iters/replan 1.95  (56s)
+task 2: success 50%  mean iters/replan 2.70  (113s)
+task 3: success 50%  mean iters/replan 2.68  (167s)
+task 4: success 0%  mean iters/replan 1.74  (231s)
+task 5: success 5%  mean iters/replan 1.79  (299s)
+ "success": 22.0,
+ "iters_per_replan": 2.094361671048788,
+=== random_p40 (--rule random --iters 10 --k-low 1 --p-high 0.4) 19:03:46
+task 1: success 20%  mean iters/replan 4.64  (74s)
+task 2: success 30%  mean iters/replan 4.75  (159s)
+task 3: success 25%  mean iters/replan 4.61  (217s)
+task 4: success 0%  mean iters/replan 4.67  (315s)
+task 5: success 0%  mean iters/replan 4.57  (379s)
+ "success": 15.0,
+ "iters_per_replan": 4.644339883753114,
+=== dist_3_5_20 (--rule dist --dist-bins 10.44 71.39 --dist-iters 3 5 20) 19:10:14
+task 1: success 25%  mean iters/replan 16.26  (156s)
+task 2: success 25%  mean iters/replan 15.87  (328s)
+task 3: success 50%  mean iters/replan 14.13  (442s)
+task 4: success 5%  mean iters/replan 16.85  (630s)
+task 5: success 10%  mean iters/replan 15.92  (802s)
+ "success": 23.0,
+ "iters_per_replan": 15.909976387249115,
+SWEEP_DONE 19:23:46
+=== dist_1_3_10 (--rule dist --dist-bins 10.44 71.39 --dist-iters 1 3 10) 19:23:46
+task 1: success 30%  mean iters/replan 8.06  (90s)
+task 2: success 50%  mean iters/replan 6.36  (159s)
+task 3: success 40%  mean iters/replan 7.47  (240s)
+task 4: success 5%  mean iters/replan 8.20  (354s)
+task 5: success 0%  mean iters/replan 7.51  (459s)
+ "success": 25.0,
+ "iters_per_replan": 7.581443914081145,
+=== phase_10_3_1 (--rule phase --phase-iters 10 3 1) 19:31:35
+task 1: success 5%  mean iters/replan 1.83  (56s)
+task 2: success 20%  mean iters/replan 1.80  (111s)
+task 3: success 45%  mean iters/replan 2.53  (169s)
+task 4: success 5%  mean iters/replan 1.77  (229s)
+task 5: success 10%  mean iters/replan 1.72  (295s)
+ "success": 17.0,
+ "iters_per_replan": 1.89929676511955,
+=== random_p40 (--rule random --iters 10 --k-low 1 --p-high 0.4) 19:36:39
+task 1: success 20%  mean iters/replan 4.64  (62s)
+task 2: success 20%  mean iters/replan 4.77  (126s)
+task 3: success 20%  mean iters/replan 4.53  (210s)
+task 4: success 0%  mean iters/replan 4.76  (303s)
+task 5: success 0%  mean iters/replan 4.49  (399s)
+ "success": 12.0,
+ "iters_per_replan": 4.636117136659436,
+=== dist_3_5_20 (--rule dist --dist-bins 10.44 71.39 --dist-iters 3 5 20) 19:43:27
+task 1: success 20%  mean iters/replan 16.62  (141s)
+task 2: success 40%  mean iters/replan 14.44  (266s)
+task 3: success 75%  mean iters/replan 12.15  (350s)
+task 4: success 10%  mean iters/replan 16.90  (524s)
+task 5: success 10%  mean iters/replan 15.60  (687s)
+ "success": 31.0,
+ "iters_per_replan": 15.477087256748273,
+SWEEP_DONE 19:55:04

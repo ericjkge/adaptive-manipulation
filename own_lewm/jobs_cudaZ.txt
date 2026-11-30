@@ -1,0 +1,21 @@
+# Batch Z, PRE-REGISTERED 2026-11-30 before any run. Single cube, NEW episodes 380-439 (blocks 380/400/420), never used.
+# closed_loop_budget.py md5 c3d60ab3. Purpose: the score gate with NO phase detectors at all. Every earlier gate run used a
+# learned "held" detector to pin the gripper while carrying; here CEM always copies the image policy's gripper command
+# (--policy-gripper always), so no detector of any kind is used. Waypoints: 50-step flow model, 32 samples. K = 10 when CEM runs.
+# The random gate's p = 0.32 is fixed from batch Y: the score gate without the free detector planned on 2041 of 6353 replans.
+# PRIMARY H1: zgate (score gate, threshold 66.1) beats zrand (random gate, p = 0.32). Paired two-sided exact McNemar.
+# PRIMARY H2: zgate beats zplanall (plan at every replan). Paired two-sided exact McNemar; report CEM iterations.
+# Exploratory: zgateheld (same gate, gripper pinned by the learned held detector, as in batch Y) vs zgate: does the held
+#   detector matter once the gate is on?
+zgate 380 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper always --cem-gate cost --cem-gate-thresh 66.1
+zrand 380 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper always --cem-gate random --cem-gate-p 0.32
+zplanall 380 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper always
+zgateheld 380 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --cem-gate cost --cem-gate-thresh 66.1
+zgate 400 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper always --cem-gate cost --cem-gate-thresh 66.1
+zrand 400 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper always --cem-gate random --cem-gate-p 0.32
+zplanall 400 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper always
+zgateheld 400 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --cem-gate cost --cem-gate-thresh 66.1
+zgate 420 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper always --cem-gate cost --cem-gate-thresh 66.1
+zrand 420 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper always --cem-gate random --cem-gate-p 0.32
+zplanall 420 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper always
+zgateheld 420 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --cem-gate cost --cem-gate-thresh 66.1

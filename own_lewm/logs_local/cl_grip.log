@@ -1,0 +1,18 @@
+=== grip10 (--rule fixed --iters 10 --policy-gripper) 19:59:58
+task 1: success 25%  mean iters/replan 10.00  (180s)
+task 2: success 35%  mean iters/replan 10.00  (326s)
+task 3: success 20%  mean iters/replan 10.00  (493s)
+task 4: success 30%  mean iters/replan 10.00  (651s)
+task 5: success 25%  mean iters/replan 10.00  (814s)
+ "success": 27.0,
+ "iters_per_replan": 10.0,
+SWEEP_DONE 20:14:06
+=== grip10 (--rule fixed --iters 10 --policy-gripper) 20:14:06
+task 1: success 20%  mean iters/replan 10.00  (172s)
+task 2: success 25%  mean iters/replan 10.00  (330s)
+task 3: success 30%  mean iters/replan 10.00  (483s)
+task 4: success 15%  mean iters/replan 10.00  (652s)
+task 5: success 15%  mean iters/replan 10.00  (818s)
+ "success": 21.0,
+ "iters_per_replan": 10.0,
+SWEEP_DONE 20:27:57

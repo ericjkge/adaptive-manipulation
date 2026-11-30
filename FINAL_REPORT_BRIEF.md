@@ -13,7 +13,7 @@ report should use, how each was measured, what is and is not new, and the caveat
   - This single check decides both *where* in the task planning is needed and *when*.
 - **Set aside:** a latent-space policy (an inverse-dynamics MLP on world-model latents) reached higher success (about
   97%), but it is close to existing work and complicates the story. It is documented separately in
-  [`SIDE_RESULTS_latent_policy.md`](SIDE_RESULTS_latent_policy.md). **Do not use it in the main report.** No number
+  [`side_latent_policy/SIDE_RESULTS_latent_policy.md`](side_latent_policy/SIDE_RESULTS_latent_policy.md). **Do not use it in the main report.** No number
   below uses it.
 - **Headline (pre-registered, batch Z, 300 new episodes):**
   - score gate 90.3%;
@@ -506,7 +506,7 @@ not directly comparable with papers using that protocol.
   helps. A generated near-goal image (SuSIE-style) or a policy that takes the latent waypoint is the general version,
   and is future work.
 - **The latent policy is set aside, not hidden.** If a reviewer or TA asks "why not a latent policy?", the answer and
-  the numbers are in `SIDE_RESULTS_latent_policy.md`.
+  the numbers are in `side_latent_policy/SIDE_RESULTS_latent_policy.md`.
 
 ---
 
@@ -540,7 +540,7 @@ gate does not exist yet; make it from the numbers in sections 5.1 and 5.2.
 
 | What | Where |
 |---|---|
-| Controller (CEM, gate, all options) | `own_lewm/closed_loop_budget.py` (current md5 c3d60ab3…; batch T ran on 1e54ee17, batch W on 4bc7914a; later changes only added options, which are off by default) |
+| Controller (CEM, gate, all options) | `own_lewm/closed_loop_budget.py` (batches Y and Z ran on md5 c3d60ab3…, batch T on 1e54ee17, batch W on 4bc7914a; later changes only added options, which are off by default, most recently `--frame-size` and extra fields in `--save-frames` for the video) |
 | Waypoint model training (`--goal-max`) | `own_lewm/train_waypoint_flow.py` |
 | Image policy training (`--goal-max`, `--goal-mix`) | `own_lewm/train_policy.py` |
 | Job files with pre-registration headers | `own_lewm/jobs_cudaT.txt` (first gate run), `jobs_cudaW.txt` (gate confirmation), `jobs_cudaY.txt` (plan everywhere vs gate), `jobs_cudaZ.txt` (gate with no detectors), `jobs_cudaX.txt` / `jobs_cudaXr.txt` (two cubes) |
@@ -561,12 +561,14 @@ gate does not exist yet; make it from the numbers in sections 5.1 and 5.2.
 - `pol0alone` (a retrained goal-anywhere control), `pol50alone`, `mixalone`: other image policies alone;
 - `imgsplit`, `imgsplitnocem`: section 5.6.
 
-**Checkpoints** (`ckpt/own_lewm/`, next to the repo on Shaurya's machine; to be uploaded to HF `ericjkge/ogb-cube`):
-- LeWM, Eric's image policy and Eric's waypoint model: already on HF (`lewm.pt`, `policy_chunk5.pt`,
+**Checkpoints** (see `checkpoints/README.md`):
+- LeWM, Eric's image policy and Eric's waypoint model: on HF `ericjkge/ogb-cube` (`lewm.pt`, `policy_chunk5.pt`,
   `waypoint_flow.pt`);
-- `waypoint_flow_g50.pt` (md5 6b9954fc…): the 50-step waypoint model;
-- `policy_chunk5_g50.pt` (ec744097…) and `policy_chunk5_mix50.pt` (d884229a…): near-goal and mixed image policies;
-- `held_clf_m32.pt`: the earlier held detector, only needed to re-run old rows (also in `own_lewm/results/compute_cuda/`).
+- `checkpoints/waypoint_flow_g50.pt` (md5 6b9954fc…): the 50-step waypoint model, the only new file the final method needs;
+- `checkpoints/policy_chunk5_g50.pt` (ec744097…), `policy_chunk5_mix50.pt` (d884229a…), `policy_chunk5_g0control.pt`:
+  image-policy variants (section 5.6);
+- `own_lewm/results/compute_cuda/held_clf_m32.pt`: the earlier held detector, only needed to re-run old rows;
+- latent-policy checkpoints: `side_latent_policy/checkpoints/` (not part of the report).
 
 **Example command** (the final method on one block; use `--cem-gate random --cem-gate-p 0.32` for the control, or
 drop `--cem-gate` to plan everywhere):
@@ -575,13 +577,16 @@ drop `--cem-gate` to plan everywhere):
 python closed_loop_budget.py --lewm ckpt/lewm.pt --gcbc ckpt/policy_chunk5.pt --episodes 20 --first-ep 320 \
   --device cuda --seed-per-episode --deterministic --rule fixed --iters 10 \
   --policy-gripper always \
-  --waypoints flow --flow-samples 32 --flow ckpt/waypoint_flow_g50.pt --cem-gate cost --cem-gate-thresh 66.1 \
+  --waypoints flow --flow-samples 32 --flow ../checkpoints/waypoint_flow_g50.pt --cem-gate cost --cem-gate-thresh 66.1 \
   --out cl_gate_ep320-339.json
 ```
 
-**What is pushed to git:** this brief, the side file, and pointers in `README.md` and `RESULTS_FOR_ERIC.md`. The
-code, job files, `compact_cuda.json` and checkpoints are still local on Shaurya's machine; ask him to push or upload
-them if the report needs to re-run anything.
+**What is in git (branch `results-for-eric`):** this brief; all code in `own_lewm/` (controller, training, analysis,
+plotting and video scripts, pod runners); every job file with its pre-registration header; all per-episode results
+(`own_lewm/results/compute_cuda/compact_cuda.json`, the raw two-cube files in `compute_cudaX/`, the earlier local runs in
+`compute/`) and figures; the new checkpoints (`checkpoints/`); the guide/primer media (`own_lewm/results/guide_media/`,
+without the raw frame arrays); and the video assets (`video_assets/`, see its README). The latent policy is separate, in
+`side_latent_policy/`.
 
 ---
 

@@ -1,0 +1,53 @@
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+task 1: success 15%  mean iters/replan 8.00  (160s)
+task 2: success 45%  mean iters/replan 8.00  (303s)
+task 3: success 55%  mean iters/replan 8.00  (414s)
+task 4: success 0%  mean iters/replan 8.00  (576s)
+task 5: success 5%  mean iters/replan 8.00  (738s)
+{
+ "success": 24.0,
+ "n": 100,
+ "per_task": {
+  "1": 15.0,
+  "2": 45.0,
+  "3": 55.00000000000001,
+  "4": 0.0,
+  "5": 5.0
+ },
+ "iters_per_replan": 8.0,
+ "rollouts_per_episode": 81072.0,
+ "plan_sec_per_episode": 4.885152797698975,
+ "replans_per_episode": 33.78,
+ "furthest_phase": {
+  "approach": 4,
+  "grasp": 14,
+  "lift": 0,
+  "carry": 56,
+  "place": 2,
+  "success": 24
+ },
+ "iters_by_phase": {
+  "free": 8.0,
+  "near": 8.0,
+  "held": 8.0
+ }
+}
+CLOSED_LOOP_DONE
+Exception ignored in: <function Renderer.__del__ at 0x1206dc790>
+Traceback (most recent call last):
+  File "/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 349, in __del__
+  File "/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 338, in close
+  File "/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/mujoco/glfw/__init__.py", line 35, in free
+TypeError: 'NoneType' object is not callable
+Exception ignored in: <function GLContext.__del__ at 0x120713f40>
+Traceback (most recent call last):
+  File "/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/mujoco/glfw/__init__.py", line 41, in __del__
+  File "/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/mujoco/glfw/__init__.py", line 35, in free
+TypeError: 'NoneType' object is not callable

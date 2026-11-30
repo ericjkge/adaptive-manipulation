@@ -1,0 +1,41 @@
+=== fixed0 (--rule fixed --iters 0) 17:10:54
+task 1: success 40%  mean iters/replan 0.00  (33s)
+task 2: success 20%  mean iters/replan 0.00  (68s)
+task 3: success 10%  mean iters/replan 0.00  (103s)
+task 4: success 10%  mean iters/replan 0.00  (138s)
+task 5: success 25%  mean iters/replan 0.00  (175s)
+ "success": 21.0,
+ "iters_per_replan": 0.0,
+=== fixed1 (--rule fixed --iters 1) 17:14:04
+task 1: success 20%  mean iters/replan 1.00  (69s)
+task 2: success 5%  mean iters/replan 1.00  (139s)
+task 3: success 15%  mean iters/replan 1.00  (209s)
+task 4: success 0%  mean iters/replan 1.00  (286s)
+task 5: success 0%  mean iters/replan 1.00  (362s)
+ "success": 8.0,
+ "iters_per_replan": 1.0,
+=== fixed3 (--rule fixed --iters 3) 17:20:21
+task 1: success 10%  mean iters/replan 3.00  (92s)
+task 2: success 20%  mean iters/replan 3.00  (177s)
+task 3: success 25%  mean iters/replan 3.00  (257s)
+task 4: success 0%  mean iters/replan 3.00  (355s)
+task 5: success 5%  mean iters/replan 3.00  (451s)
+ "success": 12.0,
+ "iters_per_replan": 3.0,
+=== fixed10 (--rule fixed --iters 10) 17:28:07
+task 1: success 15%  mean iters/replan 10.00  (155s)
+task 2: success 35%  mean iters/replan 10.00  (288s)
+task 3: success 55%  mean iters/replan 10.00  (403s)
+task 4: success 0%  mean iters/replan 10.00  (573s)
+task 5: success 5%  mean iters/replan 10.00  (739s)
+ "success": 22.0,
+ "iters_per_replan": 10.0,
+=== fixed30 (--rule fixed --iters 30) 17:40:42
+task 1: success 35%  mean iters/replan 30.00  (293s)
+task 2: success 30%  mean iters/replan 30.00  (580s)
+task 3: success 50%  mean iters/replan 30.00  (832s)
+task 4: success 10%  mean iters/replan 30.00  (1174s)
+task 5: success 5%  mean iters/replan 30.00  (1509s)
+ "success": 26.0,
+ "iters_per_replan": 30.0,
+SWEEP_DONE 18:06:06

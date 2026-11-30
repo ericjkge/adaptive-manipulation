@@ -1,0 +1,34 @@
+=== fixed2 (--rule fixed --iters 2) 19:57:19
+task 1: success 15%  mean iters/replan 2.00  (92s)
+task 2: success 15%  mean iters/replan 2.00  (208s)
+task 3: success 40%  mean iters/replan 2.00  (292s)
+task 4: success 0%  mean iters/replan 2.00  (383s)
+task 5: success 5%  mean iters/replan 2.00  (472s)
+ "success": 15.0,
+ "iters_per_replan": 2.0,
+=== random_p11 (--rule random --iters 10 --k-low 1 --p-high 0.11) 20:05:23
+task 1: success 10%  mean iters/replan 1.90  (85s)
+task 2: success 15%  mean iters/replan 1.94  (168s)
+task 3: success 30%  mean iters/replan 2.04  (246s)
+task 4: success 0%  mean iters/replan 2.05  (337s)
+task 5: success 0%  mean iters/replan 2.09  (431s)
+ "success": 11.0,
+ "iters_per_replan": 2.0059251279288985,
+SWEEP_DONE 20:12:49
+=== fixed2 (--rule fixed --iters 2) 20:12:49
+task 1: success 10%  mean iters/replan 2.00  (86s)
+task 2: success 20%  mean iters/replan 2.00  (167s)
+task 3: success 30%  mean iters/replan 2.00  (244s)
+task 4: success 0%  mean iters/replan 2.00  (333s)
+task 5: success 0%  mean iters/replan 2.00  (425s)
+ "success": 12.0,
+ "iters_per_replan": 2.0,
+=== random_p11 (--rule random --iters 10 --k-low 1 --p-high 0.11) 20:20:10
+task 1: success 5%  mean iters/replan 1.92  (89s)
+task 2: success 10%  mean iters/replan 1.94  (173s)
+task 3: success 20%  mean iters/replan 2.08  (255s)
+task 4: success 0%  mean iters/replan 2.01  (345s)
+task 5: success 0%  mean iters/replan 2.10  (436s)
+ "success": 7.000000000000001,
+ "iters_per_replan": 2.0094117647058822,
+SWEEP_DONE 20:27:43

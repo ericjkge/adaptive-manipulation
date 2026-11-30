@@ -1,0 +1,3 @@
+flowgrip10m32 0 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32 40 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32 60 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32

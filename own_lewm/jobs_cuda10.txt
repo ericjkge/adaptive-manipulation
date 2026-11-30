@@ -1,0 +1,20 @@
+# Batch C: (P3) random allocation matched to the spread gate realised 48.8% K=10 on the same test episodes; fresh episodes 80-139
+# (never used for any choice) for the selected controller and its comparators.
+flowgrip10m32rand 0 --rule random --p-high 0.488 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32rand 40 --rule random --p-high 0.488 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32rand 60 --rule random --p-high 0.488 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpixfree10m32 80 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpix10m32 80 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32spread 80 --rule spread --spread-thresh 2.137 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+gripheld10 80 --rule fixed --iters 10 --policy-gripper held
+fixed0 80 --rule fixed --iters 0
+flowpixfree10m32 100 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpix10m32 100 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32spread 100 --rule spread --spread-thresh 2.137 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+gripheld10 100 --rule fixed --iters 10 --policy-gripper held
+fixed0 100 --rule fixed --iters 0
+flowpixfree10m32 120 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpix10m32 120 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32spread 120 --rule spread --spread-thresh 2.137 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+gripheld10 120 --rule fixed --iters 10 --policy-gripper held
+fixed0 120 --rule fixed --iters 0

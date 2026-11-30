@@ -1,0 +1,8 @@
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(

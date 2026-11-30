@@ -1,0 +1,14 @@
+# Next steps, batch 1: non-privileged "held" (gripper contact), deployable stack, noise repeat, latents for the learned held detector.
+gripheld10lat 20 --rule fixed --iters 10 --policy-gripper held --save-latents results/compute_cuda/lat_gripheld10_ep20.npz
+gripcontact10 0 --rule fixed --iters 10 --policy-gripper held --held-from contact
+gripcontact10 40 --rule fixed --iters 10 --policy-gripper held --held-from contact
+gripcontact10 60 --rule fixed --iters 10 --policy-gripper held --held-from contact
+gripheld10r1 0 --rule fixed --iters 10 --policy-gripper held --torch-seed 1
+gripheld10r1 40 --rule fixed --iters 10 --policy-gripper held --torch-seed 1
+gripheld10r1 60 --rule fixed --iters 10 --policy-gripper held --torch-seed 1
+deploy10 0 --rule lost_learned --lost-clf results/compute_cuda/lost_clf.pt --iters 10 --policy-gripper held --held-from contact
+deploy10 40 --rule lost_learned --lost-clf results/compute_cuda/lost_clf.pt --iters 10 --policy-gripper held --held-from contact
+deploy10 60 --rule lost_learned --lost-clf results/compute_cuda/lost_clf.pt --iters 10 --policy-gripper held --held-from contact
+deploy5 0 --rule lost_learned --lost-clf results/compute_cuda/lost_clf.pt --iters 5 --policy-gripper held --held-from contact
+deploy5 40 --rule lost_learned --lost-clf results/compute_cuda/lost_clf.pt --iters 5 --policy-gripper held --held-from contact
+deploy5 60 --rule lost_learned --lost-clf results/compute_cuda/lost_clf.pt --iters 5 --policy-gripper held --held-from contact

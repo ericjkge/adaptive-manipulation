@@ -1,0 +1,700 @@
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+task 1 ep 20: 17 hops, bad restores 0 (54s)
+task 1 ep 21: 35 hops, bad restores 0 (118s)
+task 1 ep 22: 52 hops, bad restores 0 (185s)
+task 1 ep 23: 69 hops, bad restores 0 (255s)
+task 1 ep 24: 87 hops, bad restores 0 (317s)
+task 1 ep 25: 104 hops, bad restores 0 (384s)
+task 1 ep 26: 121 hops, bad restores 0 (450s)
+task 1 ep 27: 138 hops, bad restores 0 (517s)
+task 1 ep 28: 156 hops, bad restores 0 (590s)
+task 1 ep 29: 174 hops, bad restores 0 (664s)
+task 1 ep 30: 191 hops, bad restores 0 (737s)
+task 1 ep 31: 208 hops, bad restores 0 (813s)
+task 1 ep 32: 225 hops, bad restores 0 (883s)
+task 1 ep 33: 242 hops, bad restores 0 (957s)
+task 1 ep 34: 260 hops, bad restores 0 (1036s)
+task 1 ep 36: 277 hops, bad restores 0 (1106s)
+task 1 ep 37: 294 hops, bad restores 0 (1182s)
+task 1 ep 38: 311 hops, bad restores 0 (1258s)
+task 1 ep 39: 328 hops, bad restores 0 (1334s)
+task 2 ep 20: 345 hops, bad restores 0 (1413s)
+task 2 ep 21: 362 hops, bad restores 0 (1493s)
+task 2 ep 22: 380 hops, bad restores 0 (1577s)
+task 2 ep 23: 397 hops, bad restores 0 (1656s)
+task 2 ep 24: 414 hops, bad restores 0 (1736s)
+task 2 ep 25: 431 hops, bad restores 0 (1815s)
+task 2 ep 26: 448 hops, bad restores 0 (1895s)
+task 2 ep 27: 466 hops, bad restores 0 (1980s)
+task 2 ep 28: 483 hops, bad restores 0 (2060s)
+task 2 ep 29: 500 hops, bad restores 0 (2133s)
+task 2 ep 30: 517 hops, bad restores 0 (2213s)
+task 2 ep 31: 535 hops, bad restores 0 (2300s)
+task 2 ep 32: 552 hops, bad restores 0 (2383s)
+task 2 ep 33: 569 hops, bad restores 0 (2463s)
+task 2 ep 34: 586 hops, bad restores 0 (2543s)
+task 2 ep 35: 603 hops, bad restores 0 (2615s)
+task 2 ep 36: 621 hops, bad restores 0 (2691s)
+task 2 ep 37: 638 hops, bad restores 0 (2771s)
+task 2 ep 38: 656 hops, bad restores 0 (2857s)
+task 2 ep 39: 673 hops, bad restores 0 (2939s)
+task 3 ep 20: 690 hops, bad restores 0 (3018s)
+task 3 ep 21: 707 hops, bad restores 0 (3099s)
+task 3 ep 22: 724 hops, bad restores 0 (3178s)
+task 3 ep 23: 741 hops, bad restores 0 (3262s)
+task 3 ep 24: 758 hops, bad restores 0 (3344s)
+task 3 ep 25: 775 hops, bad restores 0 (3416s)
+task 3 ep 26: 792 hops, bad restores 0 (3494s)
+task 3 ep 27: 809 hops, bad restores 0 (3569s)
+task 3 ep 28: 826 hops, bad restores 0 (3633s)
+task 3 ep 29: 843 hops, bad restores 0 (3684s)
+task 3 ep 30: 860 hops, bad restores 0 (3734s)
+task 3 ep 31: 877 hops, bad restores 0 (3783s)
+task 3 ep 32: 895 hops, bad restores 0 (3835s)
+task 3 ep 33: 912 hops, bad restores 0 (3886s)
+task 3 ep 34: 930 hops, bad restores 0 (3940s)
+task 3 ep 35: 947 hops, bad restores 0 (3993s)
+task 3 ep 36: 964 hops, bad restores 0 (4046s)
+task 3 ep 37: 981 hops, bad restores 0 (4100s)
+task 3 ep 38: 998 hops, bad restores 0 (4153s)
+task 3 ep 39: 1015 hops, bad restores 0 (4206s)
+task 4 ep 20: 1032 hops, bad restores 0 (4262s)
+task 4 ep 21: 1049 hops, bad restores 0 (4316s)
+task 4 ep 22: 1066 hops, bad restores 0 (4370s)
+task 4 ep 23: 1083 hops, bad restores 0 (4423s)
+task 4 ep 24: 1101 hops, bad restores 0 (4480s)
+task 4 ep 25: 1119 hops, bad restores 0 (4536s)
+task 4 ep 26: 1136 hops, bad restores 0 (4587s)
+task 4 ep 27: 1153 hops, bad restores 0 (4638s)
+task 4 ep 28: 1170 hops, bad restores 0 (4691s)
+task 4 ep 29: 1187 hops, bad restores 0 (4745s)
+task 4 ep 30: 1204 hops, bad restores 0 (4797s)
+task 4 ep 31: 1221 hops, bad restores 0 (4851s)
+task 4 ep 32: 1238 hops, bad restores 0 (4904s)
+task 4 ep 33: 1256 hops, bad restores 0 (4962s)
+task 4 ep 34: 1273 hops, bad restores 0 (5016s)
+task 4 ep 35: 1290 hops, bad restores 0 (5070s)
+task 4 ep 36: 1308 hops, bad restores 0 (5128s)
+task 4 ep 37: 1325 hops, bad restores 0 (5182s)
+task 4 ep 38: 1342 hops, bad restores 0 (5237s)
+task 4 ep 39: 1359 hops, bad restores 0 (5293s)
+task 5 ep 20: 1376 hops, bad restores 0 (5350s)
+task 5 ep 22: 1393 hops, bad restores 0 (5408s)
+task 5 ep 23: 1410 hops, bad restores 0 (5463s)
+task 5 ep 24: 1427 hops, bad restores 0 (5519s)
+task 5 ep 25: 1445 hops, bad restores 0 (5577s)
+task 5 ep 26: 1462 hops, bad restores 0 (5631s)
+task 5 ep 27: 1479 hops, bad restores 0 (5689s)
+task 5 ep 28: 1497 hops, bad restores 0 (5747s)
+task 5 ep 29: 1514 hops, bad restores 0 (5802s)
+task 5 ep 30: 1531 hops, bad restores 0 (5859s)
+task 5 ep 32: 1548 hops, bad restores 0 (5915s)
+task 5 ep 33: 1565 hops, bad restores 0 (5971s)
+task 5 ep 35: 1583 hops, bad restores 0 (6030s)
+task 5 ep 36: 1600 hops, bad restores 0 (6086s)
+task 5 ep 37: 1617 hops, bad restores 0 (6141s)
+task 5 ep 38: 1634 hops, bad restores 0 (6196s)
+
+== approach (n=474)
+  policy                 succ  59.9  pred    0.42  actual    0.31  model_err    0.19  cube  0.00cm  ee  1.42cm
+  mix300/final/1         succ  70.0  pred    0.12  actual    0.15  model_err    0.23  cube  0.00cm  ee  1.14cm
+  mix300/sofar/1         succ  70.0  pred    0.12  actual    0.15  model_err    0.23  cube  0.00cm  ee  1.14cm
+  mix300/final/2         succ  69.0  pred    0.11  actual    0.14  model_err    0.22  cube  0.00cm  ee  1.13cm
+  mix300/sofar/2         succ  67.7  pred    0.11  actual    0.15  model_err    0.23  cube  0.00cm  ee  1.14cm
+  mix300/final/3         succ  69.2  pred    0.10  actual    0.15  model_err    0.23  cube  0.00cm  ee  1.12cm
+  mix300/sofar/3         succ  68.6  pred    0.10  actual    0.15  model_err    0.23  cube  0.00cm  ee  1.13cm
+  mix300/final/5         succ  66.2  pred    0.10  actual    0.13  model_err    0.22  cube  0.00cm  ee  1.16cm
+  mix300/sofar/5         succ  65.4  pred    0.09  actual    0.14  model_err    0.23  cube  0.00cm  ee  1.16cm
+  mix300/final/10        succ  63.1  pred    0.09  actual    0.14  model_err    0.23  cube  0.00cm  ee  1.30cm
+  mix300/sofar/10        succ  62.0  pred    0.09  actual    0.14  model_err    0.24  cube  0.00cm  ee  1.33cm
+  mix300/final/20        succ  58.9  pred    0.09  actual    0.15  model_err    0.24  cube  0.00cm  ee  1.39cm
+  mix300/sofar/20        succ  58.9  pred    0.08  actual    0.16  model_err    0.23  cube  0.00cm  ee  1.32cm
+  mix300/final/30        succ  58.0  pred    0.08  actual    0.16  model_err    0.24  cube  0.00cm  ee  1.47cm
+  mix300/sofar/30        succ  58.0  pred    0.08  actual    0.16  model_err    0.24  cube  0.00cm  ee  1.47cm
+  mix100/final/1         succ  67.5  pred    0.14  actual    0.16  model_err    0.23  cube  0.00cm  ee  1.14cm
+  mix100/sofar/1         succ  67.5  pred    0.14  actual    0.16  model_err    0.23  cube  0.00cm  ee  1.14cm
+  mix100/final/2         succ  68.8  pred    0.12  actual    0.16  model_err    0.23  cube  0.00cm  ee  1.09cm
+  mix100/sofar/2         succ  69.0  pred    0.12  actual    0.14  model_err    0.22  cube  0.00cm  ee  1.06cm
+  mix100/final/3         succ  66.7  pred    0.11  actual    0.15  model_err    0.23  cube  0.00cm  ee  1.11cm
+  mix100/sofar/3         succ  67.1  pred    0.11  actual    0.14  model_err    0.22  cube  0.00cm  ee  1.07cm
+  mix100/final/5         succ  69.4  pred    0.11  actual    0.13  model_err    0.22  cube  0.00cm  ee  1.07cm
+  mix100/sofar/5         succ  67.7  pred    0.10  actual    0.14  model_err    0.22  cube  0.00cm  ee  1.08cm
+  mix100/final/10        succ  64.1  pred    0.10  actual    0.14  model_err    0.23  cube  0.00cm  ee  1.22cm
+  mix100/sofar/10        succ  63.3  pred    0.09  actual    0.15  model_err    0.23  cube  0.00cm  ee  1.20cm
+  mix100/final/20        succ  60.8  pred    0.09  actual    0.15  model_err    0.23  cube  0.00cm  ee  1.32cm
+  mix100/sofar/20        succ  61.4  pred    0.08  actual    0.15  model_err    0.22  cube  0.00cm  ee  1.31cm
+  mix100/final/30        succ  60.5  pred    0.09  actual    0.17  model_err    0.25  cube  0.00cm  ee  1.46cm
+  mix100/sofar/30        succ  60.8  pred    0.08  actual    0.16  model_err    0.23  cube  0.00cm  ee  1.47cm
+  mix30/final/1          succ  67.3  pred    0.17  actual    0.18  model_err    0.23  cube  0.00cm  ee  1.21cm
+  mix30/sofar/1          succ  67.3  pred    0.17  actual    0.18  model_err    0.23  cube  0.00cm  ee  1.21cm
+  mix30/final/2          succ  68.4  pred    0.14  actual    0.14  model_err    0.22  cube  0.00cm  ee  1.18cm
+  mix30/sofar/2          succ  67.7  pred    0.14  actual    0.14  model_err    0.22  cube  0.00cm  ee  1.18cm
+  mix30/final/3          succ  69.8  pred    0.13  actual    0.14  model_err    0.23  cube  0.00cm  ee  1.21cm
+  mix30/sofar/3          succ  69.4  pred    0.13  actual    0.14  model_err    0.23  cube  0.00cm  ee  1.18cm
+  mix30/final/5          succ  67.5  pred    0.12  actual    0.15  model_err    0.23  cube  0.00cm  ee  1.28cm
+  mix30/sofar/5          succ  68.4  pred    0.11  actual    0.15  model_err    0.23  cube  0.00cm  ee  1.18cm
+  mix30/final/10         succ  66.2  pred    0.10  actual    0.14  model_err    0.24  cube  0.00cm  ee  1.26cm
+  mix30/sofar/10         succ  66.0  pred    0.10  actual    0.14  model_err    0.23  cube  0.00cm  ee  1.23cm
+  mix30/final/20         succ  64.6  pred    0.09  actual    0.15  model_err    0.24  cube  0.00cm  ee  1.29cm
+  mix30/sofar/20         succ  64.8  pred    0.09  actual    0.14  model_err    0.24  cube  0.00cm  ee  1.31cm
+  mix30/final/30         succ  64.8  pred    0.09  actual    0.15  model_err    0.24  cube  0.00cm  ee  1.27cm
+  mix30/sofar/30         succ  64.8  pred    0.09  actual    0.15  model_err    0.25  cube  0.00cm  ee  1.29cm
+  cem300/final/1         succ  16.9  pred    0.32  actual    0.74  model_err    0.56  cube  0.00cm  ee  4.32cm
+  cem300/sofar/1         succ  16.9  pred    0.32  actual    0.74  model_err    0.56  cube  0.00cm  ee  4.32cm
+  cem300/final/2         succ  28.3  pred    0.16  actual    0.53  model_err    0.51  cube  0.00cm  ee  4.12cm
+  cem300/sofar/2         succ  26.4  pred    0.16  actual    0.52  model_err    0.51  cube  0.00cm  ee  4.16cm
+  cem300/final/3         succ  33.1  pred    0.12  actual    0.48  model_err    0.49  cube  0.00cm  ee  4.19cm
+  cem300/sofar/3         succ  31.9  pred    0.12  actual    0.47  model_err    0.50  cube  0.00cm  ee  4.16cm
+  cem300/final/5         succ  34.0  pred    0.10  actual    0.41  model_err    0.46  cube  0.00cm  ee  3.66cm
+  cem300/sofar/5         succ  35.2  pred    0.10  actual    0.37  model_err    0.39  cube  0.00cm  ee  3.61cm
+  cem300/final/10        succ  29.1  pred    0.08  actual    0.63  model_err    0.66  cube  0.00cm  ee  3.78cm
+  cem300/sofar/10        succ  33.5  pred    0.08  actual    0.48  model_err    0.53  cube  0.00cm  ee  3.77cm
+  cem300/final/20        succ  31.2  pred    0.08  actual    0.50  model_err    0.58  cube  0.00cm  ee  3.69cm
+  cem300/sofar/20        succ  32.3  pred    0.08  actual    0.52  model_err    0.60  cube  0.00cm  ee  3.66cm
+  cem300/final/30        succ  33.5  pred    0.07  actual    0.42  model_err    0.48  cube  0.00cm  ee  3.77cm
+  cem300/sofar/30        succ  32.9  pred    0.07  actual    0.42  model_err    0.48  cube  0.00cm  ee  3.75cm
+  bon300/final/1         succ  67.1  pred    0.12  actual    0.18  model_err    0.23  cube  0.00cm  ee  1.09cm
+  bon300/sofar/1         succ  67.1  pred    0.12  actual    0.18  model_err    0.23  cube  0.00cm  ee  1.09cm
+  bon300/final/2         succ  67.3  pred    0.13  actual    0.18  model_err    0.23  cube  0.00cm  ee  1.15cm
+  bon300/sofar/2         succ  67.9  pred    0.11  actual    0.17  model_err    0.23  cube  0.00cm  ee  1.12cm
+  bon300/final/3         succ  66.9  pred    0.12  actual    0.17  model_err    0.23  cube  0.00cm  ee  1.15cm
+  bon300/sofar/3         succ  66.7  pred    0.11  actual    0.18  model_err    0.23  cube  0.00cm  ee  1.12cm
+  bon300/final/5         succ  66.0  pred    0.13  actual    0.17  model_err    0.22  cube  0.00cm  ee  1.17cm
+  bon300/sofar/5         succ  65.2  pred    0.11  actual    0.18  model_err    0.23  cube  0.00cm  ee  1.15cm
+  bon300/final/10        succ  67.1  pred    0.12  actual    0.18  model_err    0.23  cube  0.00cm  ee  1.16cm
+  bon300/sofar/10        succ  63.7  pred    0.10  actual    0.17  model_err    0.24  cube  0.00cm  ee  1.16cm
+  bon300/final/20        succ  67.5  pred    0.13  actual    0.17  model_err    0.24  cube  0.00cm  ee  1.14cm
+  bon300/sofar/20        succ  61.4  pred    0.10  actual    0.18  model_err    0.23  cube  0.00cm  ee  1.28cm
+  bon300/final/30        succ  67.1  pred    0.12  actual    0.14  model_err    0.22  cube  0.00cm  ee  1.14cm
+  bon300/sofar/30        succ  61.6  pred    0.09  actual    0.18  model_err    0.23  cube  0.00cm  ee  1.24cm
+
+== grasp (n=64)
+  policy                 succ  60.9  pred    4.94  actual    5.73  model_err    3.00  cube  0.49cm  ee  1.57cm
+  mix300/final/1         succ  62.5  pred    0.66  actual    5.75  model_err    4.68  cube  0.68cm  ee  1.00cm
+  mix300/sofar/1         succ  62.5  pred    0.66  actual    5.75  model_err    4.68  cube  0.68cm  ee  1.00cm
+  mix300/final/2         succ  73.4  pred    0.49  actual    3.93  model_err    4.62  cube  0.57cm  ee  1.03cm
+  mix300/sofar/2         succ  71.9  pred    0.45  actual    4.09  model_err    4.68  cube  0.64cm  ee  1.08cm
+  mix300/final/3         succ  82.8  pred    0.39  actual    4.01  model_err    3.58  cube  0.57cm  ee  0.83cm
+  mix300/sofar/3         succ  76.6  pred    0.30  actual    3.68  model_err    4.02  cube  0.60cm  ee  0.86cm
+  mix300/final/5         succ  81.2  pred    0.38  actual    3.29  model_err    3.25  cube  0.46cm  ee  0.85cm
+  mix300/sofar/5         succ  85.9  pred    0.27  actual    3.01  model_err    3.30  cube  0.46cm  ee  0.85cm
+  mix300/final/10        succ  93.8  pred    0.33  actual    3.06  model_err    2.83  cube  0.50cm  ee  0.80cm
+  mix300/sofar/10        succ  89.1  pred    0.19  actual    2.63  model_err    2.27  cube  0.44cm  ee  0.79cm
+  mix300/final/20        succ  87.5  pred    0.26  actual    2.08  model_err    2.16  cube  0.41cm  ee  0.72cm
+  mix300/sofar/20        succ  92.2  pred    0.15  actual    2.37  model_err    2.31  cube  0.37cm  ee  0.54cm
+  mix300/final/30        succ  85.9  pred    0.26  actual    3.55  model_err    3.63  cube  0.54cm  ee  0.69cm
+  mix300/sofar/30        succ  95.3  pred    0.14  actual    2.13  model_err    2.13  cube  0.40cm  ee  0.51cm
+  mix100/final/1         succ  75.0  pred    1.11  actual    5.00  model_err    5.17  cube  0.54cm  ee  1.22cm
+  mix100/sofar/1         succ  75.0  pred    1.11  actual    5.00  model_err    5.17  cube  0.54cm  ee  1.22cm
+  mix100/final/2         succ  73.4  pred    1.02  actual    5.15  model_err    4.78  cube  0.54cm  ee  1.00cm
+  mix100/sofar/2         succ  75.0  pred    0.93  actual    5.14  model_err    4.87  cube  0.54cm  ee  1.08cm
+  mix100/final/3         succ  71.9  pred    0.67  actual    5.57  model_err    5.94  cube  0.54cm  ee  1.05cm
+  mix100/sofar/3         succ  73.4  pred    0.50  actual    5.26  model_err    6.97  cube  0.54cm  ee  1.06cm
+  mix100/final/5         succ  79.7  pred    0.60  actual    3.76  model_err    3.94  cube  0.47cm  ee  0.90cm
+  mix100/sofar/5         succ  76.6  pred    0.36  actual    5.41  model_err    4.87  cube  0.52cm  ee  0.94cm
+  mix100/final/10        succ  82.8  pred    0.53  actual    4.17  model_err    4.07  cube  0.53cm  ee  0.95cm
+  mix100/sofar/10        succ  78.1  pred    0.27  actual    2.97  model_err    3.51  cube  0.52cm  ee  0.81cm
+  mix100/final/20        succ  85.9  pred    0.39  actual    4.01  model_err    3.38  cube  0.58cm  ee  0.95cm
+  mix100/sofar/20        succ  87.5  pred    0.20  actual    2.78  model_err    2.69  cube  0.47cm  ee  0.71cm
+  mix100/final/30        succ  87.5  pred    0.35  actual    3.59  model_err    3.73  cube  0.48cm  ee  0.89cm
+  mix100/sofar/30        succ  89.1  pred    0.15  actual    2.95  model_err    2.84  cube  0.46cm  ee  0.71cm
+  mix30/final/1          succ  62.5  pred    1.53  actual    6.95  model_err    4.62  cube  0.61cm  ee  1.25cm
+  mix30/sofar/1          succ  62.5  pred    1.53  actual    6.95  model_err    4.62  cube  0.61cm  ee  1.25cm
+  mix30/final/2          succ  65.6  pred    1.37  actual    5.69  model_err    5.26  cube  0.53cm  ee  1.32cm
+  mix30/sofar/2          succ  64.1  pred    0.88  actual    5.51  model_err    4.98  cube  0.59cm  ee  1.16cm
+  mix30/final/3          succ  78.1  pred    1.06  actual    5.19  model_err    4.35  cube  0.59cm  ee  1.08cm
+  mix30/sofar/3          succ  71.9  pred    0.73  actual    4.53  model_err    3.68  cube  0.51cm  ee  1.00cm
+  mix30/final/5          succ  76.6  pred    0.84  actual    5.79  model_err    3.75  cube  0.62cm  ee  1.16cm
+  mix30/sofar/5          succ  71.9  pred    0.62  actual    5.11  model_err    3.71  cube  0.51cm  ee  1.12cm
+  mix30/final/10         succ  82.8  pred    0.75  actual    4.82  model_err    4.26  cube  0.61cm  ee  1.07cm
+  mix30/sofar/10         succ  70.3  pred    0.35  actual    3.88  model_err    4.48  cube  0.50cm  ee  1.08cm
+  mix30/final/20         succ  73.4  pred    0.44  actual    3.18  model_err    3.29  cube  0.61cm  ee  1.12cm
+  mix30/sofar/20         succ  75.0  pred    0.25  actual    4.11  model_err    4.03  cube  0.55cm  ee  1.05cm
+  mix30/final/30         succ  73.4  pred    0.30  actual    4.59  model_err    4.61  cube  0.59cm  ee  1.16cm
+  mix30/sofar/30         succ  78.1  pred    0.19  actual    3.80  model_err    3.68  cube  0.45cm  ee  1.07cm
+  cem300/final/1         succ  70.3  pred    1.00  actual    4.79  model_err    4.89  cube  0.71cm  ee  0.72cm
+  cem300/sofar/1         succ  70.3  pred    1.00  actual    4.79  model_err    4.89  cube  0.71cm  ee  0.72cm
+  cem300/final/2         succ  70.3  pred    0.90  actual    7.94  model_err    8.57  cube  0.73cm  ee  0.75cm
+  cem300/sofar/2         succ  67.2  pred    0.74  actual    6.68  model_err    7.73  cube  0.76cm  ee  0.72cm
+  cem300/final/3         succ  54.7  pred    0.78  actual   14.33  model_err   12.73  cube  0.86cm  ee  0.77cm
+  cem300/sofar/3         succ  59.4  pred    0.60  actual    8.89  model_err    7.96  cube  0.82cm  ee  0.86cm
+  cem300/final/5         succ  76.6  pred    0.69  actual   12.77  model_err   13.32  cube  0.72cm  ee  0.67cm
+  cem300/sofar/5         succ  67.2  pred    0.51  actual    9.78  model_err    9.03  cube  0.76cm  ee  0.70cm
+  cem300/final/10        succ  78.1  pred    0.52  actual   16.63  model_err   16.54  cube  0.77cm  ee  0.74cm
+  cem300/sofar/10        succ  76.6  pred    0.40  actual   10.97  model_err   11.42  cube  0.71cm  ee  0.69cm
+  cem300/final/20        succ  81.2  pred    0.38  actual   14.73  model_err   14.64  cube  0.66cm  ee  0.60cm
+  cem300/sofar/20        succ  84.4  pred    0.34  actual   12.25  model_err   12.97  cube  0.65cm  ee  0.57cm
+  cem300/final/30        succ  78.1  pred    0.29  actual   12.07  model_err   12.52  cube  0.62cm  ee  0.56cm
+  cem300/sofar/30        succ  79.7  pred    0.29  actual    9.26  model_err    9.53  cube  0.56cm  ee  0.56cm
+  bon300/final/1         succ  68.8  pred    0.62  actual    4.46  model_err    5.92  cube  0.61cm  ee  1.31cm
+  bon300/sofar/1         succ  68.8  pred    0.62  actual    4.46  model_err    5.92  cube  0.61cm  ee  1.31cm
+  bon300/final/2         succ  57.8  pred    0.67  actual    6.74  model_err    7.54  cube  0.63cm  ee  1.08cm
+  bon300/sofar/2         succ  64.1  pred    0.49  actual    5.29  model_err    6.26  cube  0.62cm  ee  1.18cm
+  bon300/final/3         succ  71.9  pred    0.58  actual    6.08  model_err    5.69  cube  0.59cm  ee  1.25cm
+  bon300/sofar/3         succ  68.8  pred    0.45  actual    6.16  model_err    6.45  cube  0.67cm  ee  1.19cm
+  bon300/final/5         succ  67.2  pred    0.60  actual    7.66  model_err    6.25  cube  0.70cm  ee  1.00cm
+  bon300/sofar/5         succ  71.9  pred    0.36  actual    6.59  model_err    6.25  cube  0.71cm  ee  1.10cm
+  bon300/final/10        succ  59.4  pred    0.62  actual    6.71  model_err    5.96  cube  0.73cm  ee  1.12cm
+  bon300/sofar/10        succ  76.6  pred    0.32  actual    5.00  model_err    4.84  cube  0.62cm  ee  0.95cm
+  bon300/final/20        succ  67.2  pred    0.62  actual    5.16  model_err    6.32  cube  0.61cm  ee  0.90cm
+  bon300/sofar/20        succ  62.5  pred    0.26  actual    4.37  model_err    4.45  cube  0.66cm  ee  0.97cm
+  bon300/final/30        succ  57.8  pred    0.63  actual    7.43  model_err    6.85  cube  0.70cm  ee  1.14cm
+  bon300/sofar/30        succ  71.9  pred    0.22  actual    3.91  model_err    3.98  cube  0.52cm  ee  0.92cm
+
+== lift (n=95)
+  policy                 succ  31.6  pred    4.99  actual    4.87  model_err    0.76  cube  1.52cm  ee  1.51cm
+  mix300/final/1         succ  56.8  pred    1.23  actual    2.22  model_err    0.76  cube  0.81cm  ee  0.82cm
+  mix300/sofar/1         succ  56.8  pred    1.23  actual    2.22  model_err    0.76  cube  0.81cm  ee  0.82cm
+  mix300/final/2         succ  58.9  pred    0.83  actual    2.36  model_err    0.61  cube  0.78cm  ee  0.87cm
+  mix300/sofar/2         succ  61.1  pred    0.69  actual    2.05  model_err    0.64  cube  0.75cm  ee  0.82cm
+  mix300/final/3         succ  64.2  pred    0.83  actual    1.31  model_err    0.64  cube  0.74cm  ee  0.74cm
+  mix300/sofar/3         succ  70.5  pred    0.56  actual    1.38  model_err    0.62  cube  0.64cm  ee  0.70cm
+  mix300/final/5         succ  70.5  pred    0.59  actual    1.52  model_err    0.74  cube  0.78cm  ee  0.80cm
+  mix300/sofar/5         succ  80.0  pred    0.40  actual    1.33  model_err    0.64  cube  0.56cm  ee  0.56cm
+  mix300/final/10        succ  74.7  pred    0.53  actual    1.53  model_err    0.69  cube  0.62cm  ee  0.63cm
+  mix300/sofar/10        succ  87.4  pred    0.26  actual    0.74  model_err    0.59  cube  0.48cm  ee  0.48cm
+  mix300/final/20        succ  88.4  pred    0.36  actual    0.93  model_err    0.62  cube  0.54cm  ee  0.50cm
+  mix300/sofar/20        succ  96.8  pred    0.16  actual    0.63  model_err    0.60  cube  0.40cm  ee  0.39cm
+  mix300/final/30        succ  91.6  pred    0.28  actual    0.86  model_err    0.60  cube  0.44cm  ee  0.40cm
+  mix300/sofar/30        succ  95.8  pred    0.13  actual    0.58  model_err    0.56  cube  0.32cm  ee  0.31cm
+  mix100/final/1         succ  44.2  pred    1.71  actual    2.66  model_err    1.00  cube  1.07cm  ee  1.07cm
+  mix100/sofar/1         succ  44.2  pred    1.71  actual    2.66  model_err    1.00  cube  1.07cm  ee  1.07cm
+  mix100/final/2         succ  52.6  pred    1.39  actual    2.27  model_err    0.65  cube  0.88cm  ee  0.96cm
+  mix100/sofar/2         succ  55.8  pred    1.19  actual    2.30  model_err    0.70  cube  0.82cm  ee  0.82cm
+  mix100/final/3         succ  56.8  pred    1.22  actual    2.32  model_err    0.86  cube  0.85cm  ee  0.80cm
+  mix100/sofar/3         succ  60.0  pred    0.88  actual    2.01  model_err    0.80  cube  0.74cm  ee  0.77cm
+  mix100/final/5         succ  61.1  pred    0.90  actual    2.04  model_err    0.66  cube  0.82cm  ee  0.74cm
+  mix100/sofar/5         succ  68.4  pred    0.55  actual    1.63  model_err    0.74  cube  0.67cm  ee  0.73cm
+  mix100/final/10        succ  65.3  pred    0.74  actual    1.45  model_err    0.57  cube  0.71cm  ee  0.73cm
+  mix100/sofar/10        succ  81.1  pred    0.34  actual    1.20  model_err    0.74  cube  0.50cm  ee  0.60cm
+  mix100/final/20        succ  80.0  pred    0.49  actual    1.16  model_err    0.75  cube  0.54cm  ee  0.52cm
+  mix100/sofar/20        succ  90.5  pred    0.20  actual    0.69  model_err    0.60  cube  0.42cm  ee  0.43cm
+  mix100/final/30        succ  84.2  pred    0.35  actual    0.82  model_err    0.63  cube  0.45cm  ee  0.44cm
+  mix100/sofar/30        succ  96.8  pred    0.15  actual    0.56  model_err    0.58  cube  0.37cm  ee  0.35cm
+  mix30/final/1          succ  36.8  pred    2.93  actual    3.75  model_err    0.76  cube  1.35cm  ee  1.22cm
+  mix30/sofar/1          succ  36.8  pred    2.93  actual    3.75  model_err    0.76  cube  1.35cm  ee  1.22cm
+  mix30/final/2          succ  42.1  pred    2.05  actual    2.65  model_err    0.83  cube  1.16cm  ee  1.13cm
+  mix30/sofar/2          succ  43.2  pred    1.89  actual    2.51  model_err    0.73  cube  1.18cm  ee  1.13cm
+  mix30/final/3          succ  47.4  pred    1.76  actual    2.76  model_err    0.76  cube  1.04cm  ee  1.00cm
+  mix30/sofar/3          succ  46.3  pred    1.26  actual    2.37  model_err    0.69  cube  1.04cm  ee  1.08cm
+  mix30/final/5          succ  53.7  pred    1.58  actual    2.33  model_err    0.71  cube  0.92cm  ee  0.93cm
+  mix30/sofar/5          succ  60.0  pred    0.87  actual    2.10  model_err    0.74  cube  0.86cm  ee  0.85cm
+  mix30/final/10         succ  61.1  pred    0.99  actual    1.80  model_err    0.77  cube  0.83cm  ee  0.82cm
+  mix30/sofar/10         succ  68.4  pred    0.42  actual    1.44  model_err    0.65  cube  0.71cm  ee  0.73cm
+  mix30/final/20         succ  67.4  pred    0.41  actual    1.25  model_err    0.66  cube  0.68cm  ee  0.66cm
+  mix30/sofar/20         succ  77.9  pred    0.26  actual    1.03  model_err    0.66  cube  0.52cm  ee  0.56cm
+  mix30/final/30         succ  78.9  pred    0.25  actual    1.22  model_err    0.66  cube  0.53cm  ee  0.56cm
+  mix30/sofar/30         succ  81.1  pred    0.21  actual    1.06  model_err    0.66  cube  0.52cm  ee  0.52cm
+  cem300/final/1         succ  11.6  pred   10.72  actual   15.79  model_err    2.89  cube  3.06cm  ee  2.77cm
+  cem300/sofar/1         succ  11.6  pred   10.72  actual   15.79  model_err    2.89  cube  3.06cm  ee  2.77cm
+  cem300/final/2         succ  16.8  pred   12.78  actual   17.23  model_err    3.38  cube  3.28cm  ee  3.20cm
+  cem300/sofar/2         succ  16.8  pred    9.74  actual   13.70  model_err    2.03  cube  2.82cm  ee  2.55cm
+  cem300/final/3         succ  20.0  pred    9.55  actual   15.29  model_err    2.61  cube  3.02cm  ee  2.99cm
+  cem300/sofar/3         succ  23.2  pred    7.37  actual   11.53  model_err    1.59  cube  2.56cm  ee  2.38cm
+  cem300/final/5         succ  16.8  pred    4.36  actual    8.86  model_err    1.33  cube  1.90cm  ee  1.53cm
+  cem300/sofar/5         succ  32.6  pred    3.06  actual    6.06  model_err    1.46  cube  1.46cm  ee  1.41cm
+  cem300/final/10        succ  45.3  pred    0.94  actual    1.93  model_err    0.84  cube  1.11cm  ee  0.89cm
+  cem300/sofar/10        succ  62.1  pred    0.71  actual    1.46  model_err    0.72  cube  0.82cm  ee  0.71cm
+  cem300/final/20        succ  72.6  pred    0.12  actual    0.61  model_err    0.67  cube  0.46cm  ee  0.41cm
+  cem300/sofar/20        succ  77.9  pred    0.12  actual    0.63  model_err    0.66  cube  0.41cm  ee  0.40cm
+  cem300/final/30        succ  74.7  pred    0.11  actual    0.57  model_err    0.69  cube  0.41cm  ee  0.36cm
+  cem300/sofar/30        succ  76.8  pred    0.11  actual    0.55  model_err    0.65  cube  0.39cm  ee  0.37cm
+  bon300/final/1         succ  48.4  pred    1.25  actual    2.43  model_err    0.71  cube  1.08cm  ee  1.00cm
+  bon300/sofar/1         succ  48.4  pred    1.25  actual    2.43  model_err    0.71  cube  1.08cm  ee  1.00cm
+  bon300/final/2         succ  49.5  pred    1.16  actual    2.47  model_err    0.84  cube  1.02cm  ee  0.98cm
+  bon300/sofar/2         succ  56.8  pred    0.98  actual    2.23  model_err    0.77  cube  0.92cm  ee  0.98cm
+  bon300/final/3         succ  62.1  pred    1.12  actual    1.90  model_err    0.82  cube  0.75cm  ee  0.79cm
+  bon300/sofar/3         succ  65.3  pred    0.70  actual    2.04  model_err    0.74  cube  0.72cm  ee  0.74cm
+  bon300/final/5         succ  54.7  pred    1.10  actual    1.98  model_err    0.86  cube  0.91cm  ee  0.91cm
+  bon300/sofar/5         succ  69.5  pred    0.59  actual    1.60  model_err    0.94  cube  0.66cm  ee  0.69cm
+  bon300/final/10        succ  50.5  pred    1.28  actual    2.26  model_err    0.64  cube  0.98cm  ee  1.02cm
+  bon300/sofar/10        succ  69.5  pred    0.42  actual    1.36  model_err    0.62  cube  0.65cm  ee  0.76cm
+  bon300/final/20        succ  52.6  pred    1.18  actual    2.41  model_err    0.96  cube  0.97cm  ee  0.98cm
+  bon300/sofar/20        succ  74.7  pred    0.32  actual    1.08  model_err    0.66  cube  0.60cm  ee  0.62cm
+  bon300/final/30        succ  58.9  pred    1.08  actual    1.84  model_err    0.66  cube  0.68cm  ee  0.75cm
+  bon300/sofar/30        succ  74.7  pred    0.28  actual    1.13  model_err    0.62  cube  0.60cm  ee  0.60cm
+
+== carry (n=573)
+  policy                 succ  16.4  pred  163.19  actual  160.18  model_err    0.60  cube  3.25cm  ee  3.22cm
+  mix300/final/1         succ  33.9  pred   40.58  actual   40.65  model_err    0.97  cube  2.03cm  ee  2.05cm
+  mix300/sofar/1         succ  33.9  pred   40.58  actual   40.65  model_err    0.97  cube  2.03cm  ee  2.05cm
+  mix300/final/2         succ  41.0  pred   11.96  actual   13.48  model_err    0.97  cube  1.37cm  ee  1.36cm
+  mix300/sofar/2         succ  41.7  pred   11.96  actual   13.31  model_err    0.98  cube  1.36cm  ee  1.35cm
+  mix300/final/3         succ  47.1  pred    6.55  actual    6.76  model_err    0.88  cube  1.17cm  ee  1.15cm
+  mix300/sofar/3         succ  49.2  pred    5.50  actual    6.52  model_err    0.95  cube  1.05cm  ee  1.08cm
+  mix300/final/5         succ  53.2  pred    2.24  actual    3.53  model_err    0.92  cube  0.93cm  ee  0.92cm
+  mix300/sofar/5         succ  55.5  pred    1.80  actual    3.06  model_err    0.89  cube  0.74cm  ee  0.72cm
+  mix300/final/10        succ  67.2  pred    0.73  actual    1.74  model_err    0.90  cube  0.58cm  ee  0.58cm
+  mix300/sofar/10        succ  68.9  pred    0.45  actual    1.54  model_err    0.76  cube  0.50cm  ee  0.49cm
+  mix300/final/20        succ  74.0  pred    0.37  actual    1.08  model_err    0.84  cube  0.44cm  ee  0.43cm
+  mix300/sofar/20        succ  75.2  pred    0.21  actual    0.87  model_err    0.80  cube  0.38cm  ee  0.37cm
+  mix300/final/30        succ  74.5  pred    0.25  actual    0.87  model_err    0.81  cube  0.41cm  ee  0.38cm
+  mix300/sofar/30        succ  76.3  pred    0.16  actual    0.78  model_err    0.76  cube  0.37cm  ee  0.35cm
+  mix100/final/1         succ  28.4  pred   49.86  actual   53.74  model_err    1.08  cube  2.12cm  ee  2.22cm
+  mix100/sofar/1         succ  28.4  pred   49.86  actual   53.74  model_err    1.08  cube  2.12cm  ee  2.22cm
+  mix100/final/2         succ  34.7  pred   19.59  actual   21.14  model_err    1.06  cube  1.75cm  ee  1.71cm
+  mix100/sofar/2         succ  35.6  pred   19.05  actual   20.87  model_err    1.06  cube  1.73cm  ee  1.71cm
+  mix100/final/3         succ  38.4  pred   11.24  actual   12.80  model_err    1.04  cube  1.49cm  ee  1.49cm
+  mix100/sofar/3         succ  40.3  pred    9.36  actual   11.42  model_err    0.98  cube  1.44cm  ee  1.43cm
+  mix100/final/5         succ  46.6  pred    4.27  actual    5.87  model_err    0.97  cube  1.16cm  ee  1.15cm
+  mix100/sofar/5         succ  49.7  pred    3.50  actual    4.23  model_err    1.02  cube  1.00cm  ee  0.98cm
+  mix100/final/10        succ  60.9  pred    1.23  actual    2.34  model_err    0.91  cube  0.78cm  ee  0.76cm
+  mix100/sofar/10        succ  63.0  pred    0.78  actual    1.93  model_err    0.95  cube  0.64cm  ee  0.61cm
+  mix100/final/20        succ  67.2  pred    0.59  actual    1.39  model_err    0.90  cube  0.59cm  ee  0.56cm
+  mix100/sofar/20        succ  69.5  pred    0.26  actual    1.24  model_err    0.91  cube  0.47cm  ee  0.44cm
+  mix100/final/30        succ  70.3  pred    0.43  actual    1.23  model_err    0.89  cube  0.51cm  ee  0.47cm
+  mix100/sofar/30        succ  71.6  pred    0.20  actual    1.09  model_err    0.93  cube  0.44cm  ee  0.40cm
+  mix30/final/1          succ  26.0  pred   69.94  actual   77.41  model_err    1.14  cube  2.53cm  ee  2.53cm
+  mix30/sofar/1          succ  26.0  pred   69.94  actual   77.41  model_err    1.14  cube  2.53cm  ee  2.53cm
+  mix30/final/2          succ  25.8  pred   39.04  actual   46.87  model_err    0.97  cube  2.31cm  ee  2.24cm
+  mix30/sofar/2          succ  28.4  pred   36.85  actual   40.22  model_err    0.98  cube  2.23cm  ee  2.21cm
+  mix30/final/3          succ  30.5  pred   24.33  actual   32.08  model_err    0.90  cube  1.98cm  ee  1.95cm
+  mix30/sofar/3          succ  33.3  pred   20.74  actual   23.12  model_err    0.92  cube  1.93cm  ee  1.88cm
+  mix30/final/5          succ  37.0  pred   12.09  actual   14.64  model_err    0.96  cube  1.55cm  ee  1.52cm
+  mix30/sofar/5          succ  38.7  pred   10.15  actual   14.35  model_err    0.95  cube  1.57cm  ee  1.51cm
+  mix30/final/10         succ  43.1  pred    3.55  actual    6.43  model_err    0.93  cube  1.27cm  ee  1.19cm
+  mix30/sofar/10         succ  46.6  pred    2.93  actual    5.29  model_err    0.91  cube  1.12cm  ee  1.03cm
+  mix30/final/20         succ  48.3  pred    2.19  actual    4.11  model_err    1.02  cube  1.06cm  ee  1.02cm
+  mix30/sofar/20         succ  50.6  pred    1.62  actual    3.86  model_err    1.00  cube  0.97cm  ee  0.87cm
+  mix30/final/30         succ  48.3  pred    2.10  actual    3.80  model_err    1.05  cube  1.05cm  ee  1.03cm
+  mix30/sofar/30         succ  51.3  pred    1.56  actual    3.62  model_err    1.05  cube  0.93cm  ee  0.83cm
+  cem300/final/1         succ   2.4  pred   76.02  actual  116.67  model_err    9.75  cube  5.46cm  ee  5.30cm
+  cem300/sofar/1         succ   2.4  pred   76.02  actual  116.67  model_err    9.75  cube  5.46cm  ee  5.30cm
+  cem300/final/2         succ   2.8  pred   38.62  actual   76.07  model_err   11.69  cube  4.44cm  ee  4.29cm
+  cem300/sofar/2         succ   3.7  pred   38.62  actual   71.91  model_err    8.24  cube  4.39cm  ee  4.27cm
+  cem300/final/3         succ   8.6  pred   23.76  actual   42.00  model_err    8.28  cube  3.66cm  ee  3.41cm
+  cem300/sofar/3         succ   9.2  pred   22.16  actual   39.13  model_err    6.03  cube  3.43cm  ee  3.38cm
+  cem300/final/5         succ  16.2  pred    7.13  actual   18.54  model_err    5.77  cube  2.34cm  ee  2.10cm
+  cem300/sofar/5         succ  18.2  pred    6.59  actual   15.09  model_err    3.74  cube  2.14cm  ee  2.01cm
+  cem300/final/10        succ  42.8  pred    1.43  actual    4.62  model_err    3.06  cube  1.26cm  ee  1.05cm
+  cem300/sofar/10        succ  46.9  pred    1.25  actual    4.10  model_err    2.48  cube  1.11cm  ee  0.96cm
+  cem300/final/20        succ  54.1  pred    0.32  actual    2.25  model_err    2.16  cube  0.74cm  ee  0.56cm
+  cem300/sofar/20        succ  54.8  pred    0.30  actual    2.02  model_err    1.79  cube  0.69cm  ee  0.51cm
+  cem300/final/30        succ  57.9  pred    0.19  actual    1.65  model_err    1.69  cube  0.60cm  ee  0.47cm
+  cem300/sofar/30        succ  58.3  pred    0.19  actual    1.60  model_err    1.51  cube  0.58cm  ee  0.46cm
+  bon300/final/1         succ  33.9  pred   35.03  actual   41.31  model_err    0.97  cube  2.02cm  ee  2.07cm
+  bon300/sofar/1         succ  33.9  pred   35.03  actual   41.31  model_err    0.97  cube  2.02cm  ee  2.07cm
+  bon300/final/2         succ  34.6  pred   38.08  actual   41.69  model_err    1.05  cube  2.04cm  ee  2.02cm
+  bon300/sofar/2         succ  36.3  pred   28.96  actual   31.49  model_err    0.93  cube  1.88cm  ee  1.94cm
+  bon300/final/3         succ  36.0  pred   39.68  actual   43.76  model_err    0.96  cube  1.98cm  ee  1.97cm
+  bon300/sofar/3         succ  37.3  pred   25.12  actual   26.66  model_err    0.93  cube  1.78cm  ee  1.83cm
+  bon300/final/5         succ  33.2  pred   35.37  actual   38.39  model_err    0.95  cube  1.98cm  ee  2.04cm
+  bon300/sofar/5         succ  39.4  pred   22.64  actual   22.23  model_err    0.95  cube  1.68cm  ee  1.65cm
+  bon300/final/10        succ  33.7  pred   29.88  actual   36.44  model_err    0.96  cube  2.01cm  ee  2.07cm
+  bon300/sofar/10        succ  42.2  pred   16.85  actual   18.17  model_err    0.93  cube  1.46cm  ee  1.44cm
+  bon300/final/20        succ  33.9  pred   35.50  actual   37.12  model_err    1.07  cube  1.97cm  ee  2.00cm
+  bon300/sofar/20        succ  43.6  pred   13.08  actual   14.08  model_err    1.00  cube  1.40cm  ee  1.36cm
+  bon300/final/30        succ  33.3  pred   37.67  actual   43.26  model_err    1.04  cube  2.09cm  ee  2.09cm
+  bon300/sofar/30        succ  44.9  pred   11.13  actual   12.55  model_err    0.94  cube  1.35cm  ee  1.30cm
+
+== place (n=95)
+  policy                 succ  94.7  pred    2.18  actual    2.16  model_err    0.81  cube  0.21cm  ee  0.26cm
+  mix300/final/1         succ  89.5  pred    0.38  actual    1.70  model_err    1.46  cube  0.31cm  ee  0.38cm
+  mix300/sofar/1         succ  89.5  pred    0.38  actual    1.70  model_err    1.46  cube  0.31cm  ee  0.38cm
+  mix300/final/2         succ  95.8  pred    0.37  actual    1.49  model_err    1.38  cube  0.32cm  ee  0.34cm
+  mix300/sofar/2         succ  95.8  pred    0.27  actual    1.53  model_err    1.41  cube  0.32cm  ee  0.36cm
+  mix300/final/3         succ  97.9  pred    0.34  actual    1.53  model_err    1.36  cube  0.30cm  ee  0.36cm
+  mix300/sofar/3         succ  96.8  pred    0.26  actual    1.58  model_err    1.66  cube  0.32cm  ee  0.35cm
+  mix300/final/5         succ  97.9  pred    0.34  actual    1.70  model_err    1.48  cube  0.32cm  ee  0.37cm
+  mix300/sofar/5         succ  96.8  pred    0.21  actual    1.53  model_err    1.56  cube  0.33cm  ee  0.33cm
+  mix300/final/10        succ  95.8  pred    0.31  actual    1.48  model_err    1.15  cube  0.33cm  ee  0.35cm
+  mix300/sofar/10        succ  94.7  pred    0.18  actual    1.61  model_err    1.65  cube  0.33cm  ee  0.34cm
+  mix300/final/20        succ 100.0  pred    0.29  actual    1.43  model_err    1.35  cube  0.30cm  ee  0.34cm
+  mix300/sofar/20        succ  96.8  pred    0.15  actual    1.59  model_err    1.68  cube  0.33cm  ee  0.33cm
+  mix300/final/30        succ 100.0  pred    0.32  actual    1.61  model_err    1.42  cube  0.30cm  ee  0.40cm
+  mix300/sofar/30        succ  96.8  pred    0.14  actual    1.54  model_err    1.68  cube  0.31cm  ee  0.36cm
+  mix100/final/1         succ  90.5  pred    0.75  actual    1.83  model_err    1.50  cube  0.32cm  ee  0.36cm
+  mix100/sofar/1         succ  90.5  pred    0.75  actual    1.83  model_err    1.50  cube  0.32cm  ee  0.36cm
+  mix100/final/2         succ  93.7  pred    0.59  actual    1.58  model_err    1.34  cube  0.30cm  ee  0.31cm
+  mix100/sofar/2         succ  93.7  pred    0.49  actual    1.57  model_err    1.56  cube  0.29cm  ee  0.34cm
+  mix100/final/3         succ  95.8  pred    0.52  actual    2.02  model_err    1.58  cube  0.31cm  ee  0.29cm
+  mix100/sofar/3         succ  94.7  pred    0.36  actual    1.54  model_err    1.56  cube  0.30cm  ee  0.36cm
+  mix100/final/5         succ  93.7  pred    0.44  actual    1.69  model_err    1.33  cube  0.32cm  ee  0.32cm
+  mix100/sofar/5         succ  94.7  pred    0.29  actual    1.33  model_err    1.43  cube  0.28cm  ee  0.32cm
+  mix100/final/10        succ  98.9  pred    0.45  actual    1.76  model_err    1.41  cube  0.28cm  ee  0.36cm
+  mix100/sofar/10        succ  97.9  pred    0.22  actual    1.53  model_err    1.62  cube  0.31cm  ee  0.36cm
+  mix100/final/20        succ  96.8  pred    0.45  actual    1.56  model_err    1.33  cube  0.34cm  ee  0.35cm
+  mix100/sofar/20        succ  98.9  pred    0.18  actual    1.48  model_err    1.65  cube  0.30cm  ee  0.35cm
+  mix100/final/30        succ  96.8  pred    0.43  actual    1.39  model_err    1.34  cube  0.30cm  ee  0.32cm
+  mix100/sofar/30        succ  98.9  pred    0.16  actual    1.45  model_err    1.53  cube  0.31cm  ee  0.38cm
+  mix30/final/1          succ  91.6  pred    1.30  actual    2.33  model_err    1.12  cube  0.29cm  ee  0.28cm
+  mix30/sofar/1          succ  91.6  pred    1.30  actual    2.33  model_err    1.12  cube  0.29cm  ee  0.28cm
+  mix30/final/2          succ  94.7  pred    0.82  actual    1.49  model_err    1.14  cube  0.27cm  ee  0.29cm
+  mix30/sofar/2          succ  94.7  pred    0.72  actual    1.63  model_err    1.28  cube  0.29cm  ee  0.30cm
+  mix30/final/3          succ  94.7  pred    0.87  actual    1.64  model_err    1.30  cube  0.29cm  ee  0.30cm
+  mix30/sofar/3          succ  95.8  pred    0.60  actual    1.47  model_err    1.40  cube  0.32cm  ee  0.33cm
+  mix30/final/5          succ  94.7  pred    0.79  actual    1.70  model_err    1.31  cube  0.26cm  ee  0.32cm
+  mix30/sofar/5          succ  96.8  pred    0.44  actual    1.48  model_err    1.28  cube  0.31cm  ee  0.40cm
+  mix30/final/10         succ  94.7  pred    0.64  actual    1.25  model_err    1.22  cube  0.28cm  ee  0.33cm
+  mix30/sofar/10         succ  97.9  pred    0.29  actual    1.64  model_err    1.51  cube  0.28cm  ee  0.36cm
+  mix30/final/20         succ  94.7  pred    0.54  actual    1.83  model_err    1.10  cube  0.26cm  ee  0.30cm
+  mix30/sofar/20         succ  95.8  pred    0.21  actual    1.41  model_err    1.38  cube  0.27cm  ee  0.36cm
+  mix30/final/30         succ  96.8  pred    0.48  actual    1.79  model_err    1.15  cube  0.28cm  ee  0.34cm
+  mix30/sofar/30         succ  95.8  pred    0.19  actual    1.44  model_err    1.36  cube  0.27cm  ee  0.36cm
+  cem300/final/1         succ  42.1  pred    1.72  actual   15.31  model_err   12.49  cube  1.00cm  ee  1.61cm
+  cem300/sofar/1         succ  42.1  pred    1.72  actual   15.31  model_err   12.49  cube  1.00cm  ee  1.61cm
+  cem300/final/2         succ  36.8  pred    1.21  actual   20.17  model_err   16.36  cube  1.05cm  ee  1.85cm
+  cem300/sofar/2         succ  44.2  pred    1.06  actual   18.74  model_err   15.28  cube  0.98cm  ee  1.56cm
+  cem300/final/3         succ  37.9  pred    1.04  actual   26.49  model_err   27.22  cube  1.18cm  ee  1.45cm
+  cem300/sofar/3         succ  45.3  pred    0.85  actual   18.74  model_err   16.11  cube  1.06cm  ee  1.40cm
+  cem300/final/5         succ  45.3  pred    0.72  actual   30.91  model_err   29.42  cube  1.01cm  ee  1.34cm
+  cem300/sofar/5         succ  47.4  pred    0.66  actual   25.30  model_err   23.58  cube  1.03cm  ee  1.32cm
+  cem300/final/10        succ  49.5  pred    0.57  actual   28.96  model_err   31.56  cube  0.97cm  ee  1.02cm
+  cem300/sofar/10        succ  60.0  pred    0.54  actual   16.53  model_err   17.04  cube  0.75cm  ee  1.00cm
+  cem300/final/20        succ  58.9  pred    0.42  actual   10.76  model_err   11.17  cube  0.84cm  ee  0.82cm
+  cem300/sofar/20        succ  54.7  pred    0.42  actual   12.08  model_err   12.86  cube  0.82cm  ee  0.82cm
+  cem300/final/30        succ  62.1  pred    0.35  actual   11.91  model_err   12.03  cube  0.85cm  ee  0.75cm
+  cem300/sofar/30        succ  61.1  pred    0.35  actual   12.20  model_err   12.25  cube  0.85cm  ee  0.76cm
+  bon300/final/1         succ  95.8  pred    0.38  actual    1.88  model_err    1.35  cube  0.30cm  ee  0.32cm
+  bon300/sofar/1         succ  95.8  pred    0.38  actual    1.88  model_err    1.35  cube  0.30cm  ee  0.32cm
+  bon300/final/2         succ  95.8  pred    0.42  actual    1.77  model_err    1.80  cube  0.34cm  ee  0.41cm
+  bon300/sofar/2         succ  95.8  pred    0.31  actual    1.72  model_err    1.71  cube  0.34cm  ee  0.36cm
+  bon300/final/3         succ  95.8  pred    0.43  actual    1.72  model_err    1.70  cube  0.34cm  ee  0.43cm
+  bon300/sofar/3         succ  96.8  pred    0.28  actual    1.75  model_err    1.71  cube  0.34cm  ee  0.40cm
+  bon300/final/5         succ  92.6  pred    0.44  actual    1.28  model_err    1.26  cube  0.30cm  ee  0.36cm
+  bon300/sofar/5         succ  97.9  pred    0.24  actual    1.90  model_err    1.78  cube  0.34cm  ee  0.37cm
+  bon300/final/10        succ  94.7  pred    0.37  actual    1.30  model_err    1.30  cube  0.39cm  ee  0.38cm
+  bon300/sofar/10        succ  98.9  pred    0.19  actual    1.43  model_err    1.31  cube  0.35cm  ee  0.38cm
+  bon300/final/20        succ  93.7  pred    0.42  actual    1.62  model_err    1.43  cube  0.31cm  ee  0.33cm
+  bon300/sofar/20        succ  98.9  pred    0.17  actual    1.28  model_err    1.16  cube  0.31cm  ee  0.33cm
+  bon300/final/30        succ  92.6  pred    0.41  actual    1.72  model_err    1.57  cube  0.35cm  ee  0.36cm
+  bon300/sofar/30        succ  98.9  pred    0.15  actual    1.23  model_err    1.35  cube  0.30cm  ee  0.40cm
+
+== release (n=30)
+  policy                 succ  96.7  pred    1.74  actual    1.18  model_err    0.72  cube  0.12cm  ee  0.15cm
+  mix300/final/1         succ  93.3  pred    0.51  actual    2.80  model_err    2.46  cube  0.30cm  ee  0.41cm
+  mix300/sofar/1         succ  93.3  pred    0.51  actual    2.80  model_err    2.46  cube  0.30cm  ee  0.41cm
+  mix300/final/2         succ 100.0  pred    0.46  actual    2.74  model_err    2.01  cube  0.22cm  ee  0.45cm
+  mix300/sofar/2         succ  96.7  pred    0.38  actual    3.19  model_err    3.08  cube  0.28cm  ee  0.51cm
+  mix300/final/3         succ 100.0  pred    0.34  actual    1.41  model_err    1.82  cube  0.23cm  ee  0.56cm
+  mix300/sofar/3         succ  96.7  pred    0.28  actual    2.63  model_err    2.06  cube  0.24cm  ee  0.51cm
+  mix300/final/5         succ 100.0  pred    0.35  actual    1.95  model_err    1.59  cube  0.22cm  ee  0.45cm
+  mix300/sofar/5         succ 100.0  pred    0.20  actual    2.11  model_err    1.84  cube  0.24cm  ee  0.40cm
+  mix300/final/10        succ 100.0  pred    0.33  actual    1.26  model_err    1.08  cube  0.20cm  ee  0.37cm
+  mix300/sofar/10        succ 100.0  pred    0.18  actual    1.43  model_err    1.24  cube  0.26cm  ee  0.34cm
+  mix300/final/20        succ 100.0  pred    0.29  actual    1.27  model_err    1.53  cube  0.19cm  ee  0.35cm
+  mix300/sofar/20        succ 100.0  pred    0.15  actual    1.48  model_err    1.49  cube  0.21cm  ee  0.30cm
+  mix300/final/30        succ 100.0  pred    0.26  actual    1.60  model_err    1.59  cube  0.21cm  ee  0.41cm
+  mix300/sofar/30        succ 100.0  pred    0.14  actual    1.53  model_err    1.59  cube  0.21cm  ee  0.32cm
+  mix100/final/1         succ  93.3  pred    0.96  actual    1.58  model_err    1.20  cube  0.22cm  ee  0.23cm
+  mix100/sofar/1         succ  93.3  pred    0.96  actual    1.58  model_err    1.20  cube  0.22cm  ee  0.23cm
+  mix100/final/2         succ 100.0  pred    0.57  actual    2.10  model_err    1.68  cube  0.22cm  ee  0.40cm
+  mix100/sofar/2         succ  96.7  pred    0.53  actual    2.06  model_err    1.79  cube  0.22cm  ee  0.37cm
+  mix100/final/3         succ 100.0  pred    0.65  actual    2.24  model_err    1.52  cube  0.22cm  ee  0.42cm
+  mix100/sofar/3         succ 100.0  pred    0.37  actual    2.34  model_err    1.82  cube  0.20cm  ee  0.44cm
+  mix100/final/5         succ 100.0  pred    0.45  actual    2.14  model_err    1.84  cube  0.19cm  ee  0.34cm
+  mix100/sofar/5         succ 100.0  pred    0.27  actual    2.53  model_err    2.29  cube  0.20cm  ee  0.50cm
+  mix100/final/10        succ 100.0  pred    0.49  actual    1.90  model_err    1.63  cube  0.21cm  ee  0.37cm
+  mix100/sofar/10        succ 100.0  pred    0.24  actual    1.61  model_err    1.55  cube  0.17cm  ee  0.29cm
+  mix100/final/20        succ 100.0  pred    0.46  actual    2.10  model_err    1.61  cube  0.19cm  ee  0.48cm
+  mix100/sofar/20        succ 100.0  pred    0.17  actual    1.42  model_err    1.66  cube  0.18cm  ee  0.46cm
+  mix100/final/30        succ 100.0  pred    0.38  actual    1.65  model_err    1.78  cube  0.20cm  ee  0.50cm
+  mix100/sofar/30        succ 100.0  pred    0.15  actual    1.77  model_err    1.89  cube  0.20cm  ee  0.47cm
+  mix30/final/1          succ  96.7  pred    1.32  actual    1.24  model_err    0.99  cube  0.15cm  ee  0.21cm
+  mix30/sofar/1          succ  96.7  pred    1.32  actual    1.24  model_err    0.99  cube  0.15cm  ee  0.21cm
+  mix30/final/2          succ 100.0  pred    1.01  actual    1.59  model_err    1.11  cube  0.18cm  ee  0.30cm
+  mix30/sofar/2          succ 100.0  pred    0.93  actual    1.25  model_err    1.28  cube  0.18cm  ee  0.36cm
+  mix30/final/3          succ 100.0  pred    0.74  actual    1.96  model_err    1.58  cube  0.18cm  ee  0.32cm
+  mix30/sofar/3          succ 100.0  pred    0.65  actual    1.51  model_err    1.74  cube  0.19cm  ee  0.33cm
+  mix30/final/5          succ 100.0  pred    0.64  actual    1.56  model_err    1.48  cube  0.14cm  ee  0.24cm
+  mix30/sofar/5          succ 100.0  pred    0.54  actual    1.21  model_err    1.21  cube  0.14cm  ee  0.30cm
+  mix30/final/10         succ 100.0  pred    0.47  actual    2.32  model_err    1.48  cube  0.22cm  ee  0.33cm
+  mix30/sofar/10         succ 100.0  pred    0.34  actual    1.43  model_err    1.78  cube  0.16cm  ee  0.32cm
+  mix30/final/20         succ 100.0  pred    0.44  actual    1.56  model_err    1.19  cube  0.17cm  ee  0.26cm
+  mix30/sofar/20         succ 100.0  pred    0.22  actual    1.20  model_err    1.33  cube  0.17cm  ee  0.33cm
+  mix30/final/30         succ 100.0  pred    0.23  actual    1.25  model_err    1.28  cube  0.13cm  ee  0.34cm
+  mix30/sofar/30         succ 100.0  pred    0.16  actual    0.96  model_err    1.48  cube  0.14cm  ee  0.33cm
+  cem300/final/1         succ  40.0  pred    1.02  actual   16.97  model_err   15.47  cube  1.04cm  ee  1.45cm
+  cem300/sofar/1         succ  40.0  pred    1.02  actual   16.97  model_err   15.47  cube  1.04cm  ee  1.45cm
+  cem300/final/2         succ  50.0  pred    0.78  actual   17.14  model_err   17.32  cube  0.83cm  ee  1.18cm
+  cem300/sofar/2         succ  46.7  pred    0.73  actual   13.21  model_err   13.49  cube  0.92cm  ee  1.18cm
+  cem300/final/3         succ  66.7  pred    0.60  actual   15.81  model_err   14.06  cube  0.69cm  ee  0.64cm
+  cem300/sofar/3         succ  66.7  pred    0.54  actual   10.08  model_err   10.33  cube  0.63cm  ee  0.64cm
+  cem300/final/5         succ  86.7  pred    0.58  actual   12.27  model_err   12.09  cube  0.42cm  ee  0.69cm
+  cem300/sofar/5         succ  73.3  pred    0.39  actual    9.42  model_err   10.31  cube  0.59cm  ee  0.60cm
+  cem300/final/10        succ  86.7  pred    0.46  actual   10.56  model_err   10.18  cube  0.53cm  ee  0.66cm
+  cem300/sofar/10        succ  73.3  pred    0.35  actual    7.59  model_err    8.59  cube  0.63cm  ee  0.62cm
+  cem300/final/20        succ  80.0  pred    0.31  actual    8.92  model_err    9.88  cube  0.66cm  ee  0.59cm
+  cem300/sofar/20        succ  76.7  pred    0.29  actual    7.94  model_err    8.49  cube  0.57cm  ee  0.53cm
+  cem300/final/30        succ  86.7  pred    0.23  actual    8.26  model_err    9.03  cube  0.60cm  ee  0.67cm
+  cem300/sofar/30        succ  86.7  pred    0.23  actual    7.28  model_err    7.68  cube  0.59cm  ee  0.67cm
+  bon300/final/1         succ  93.3  pred    0.57  actual    2.27  model_err    2.19  cube  0.23cm  ee  0.39cm
+  bon300/sofar/1         succ  93.3  pred    0.57  actual    2.27  model_err    2.19  cube  0.23cm  ee  0.39cm
+  bon300/final/2         succ  96.7  pred    0.49  actual    1.71  model_err    1.48  cube  0.27cm  ee  0.46cm
+  bon300/sofar/2         succ 100.0  pred    0.39  actual    2.27  model_err    1.99  cube  0.29cm  ee  0.39cm
+  bon300/final/3         succ  96.7  pred    0.50  actual    1.67  model_err    1.37  cube  0.26cm  ee  0.30cm
+  bon300/sofar/3         succ  96.7  pred    0.39  actual    2.44  model_err    2.42  cube  0.32cm  ee  0.45cm
+  bon300/final/5         succ  96.7  pred    0.55  actual    2.21  model_err    1.77  cube  0.22cm  ee  0.43cm
+  bon300/sofar/5         succ  93.3  pred    0.37  actual    2.21  model_err    2.32  cube  0.36cm  ee  0.43cm
+  bon300/final/10        succ  93.3  pred    0.46  actual    2.10  model_err    1.74  cube  0.24cm  ee  0.47cm
+  bon300/sofar/10        succ  96.7  pred    0.25  actual    3.40  model_err    4.18  cube  0.27cm  ee  0.71cm
+  bon300/final/20        succ  93.3  pred    0.50  actual    2.02  model_err    1.77  cube  0.24cm  ee  0.52cm
+  bon300/sofar/20        succ  96.7  pred    0.24  actual    3.13  model_err    2.68  cube  0.25cm  ee  0.56cm
+  bon300/final/30        succ  93.3  pred    0.54  actual    2.43  model_err    2.08  cube  0.24cm  ee  0.42cm
+  bon300/sofar/30        succ  96.7  pred    0.21  actual    2.34  model_err    2.70  cube  0.26cm  ee  0.50cm
+
+== retreat (n=303)
+  policy                 succ  54.5  pred    0.50  actual    0.30  model_err    0.19  cube  0.00cm  ee  1.57cm
+  mix300/final/1         succ  64.0  pred    0.16  actual    0.13  model_err    0.18  cube  0.00cm  ee  1.01cm
+  mix300/sofar/1         succ  64.0  pred    0.16  actual    0.13  model_err    0.18  cube  0.00cm  ee  1.01cm
+  mix300/final/2         succ  66.0  pred    0.13  actual    0.10  model_err    0.17  cube  0.00cm  ee  0.96cm
+  mix300/sofar/2         succ  65.7  pred    0.13  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.96cm
+  mix300/final/3         succ  64.7  pred    0.12  actual    0.11  model_err    0.18  cube  0.00cm  ee  0.94cm
+  mix300/sofar/3         succ  64.4  pred    0.12  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.94cm
+  mix300/final/5         succ  65.3  pred    0.12  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.92cm
+  mix300/sofar/5         succ  65.3  pred    0.11  actual    0.10  model_err    0.17  cube  0.00cm  ee  0.88cm
+  mix300/final/10        succ  65.3  pred    0.10  actual    0.09  model_err    0.16  cube  0.00cm  ee  0.84cm
+  mix300/sofar/10        succ  65.3  pred    0.10  actual    0.09  model_err    0.16  cube  0.00cm  ee  0.85cm
+  mix300/final/20        succ  66.7  pred    0.10  actual    0.09  model_err    0.17  cube  0.00cm  ee  0.87cm
+  mix300/sofar/20        succ  66.7  pred    0.09  actual    0.09  model_err    0.15  cube  0.00cm  ee  0.83cm
+  mix300/final/30        succ  66.0  pred    0.09  actual    0.09  model_err    0.16  cube  0.00cm  ee  0.90cm
+  mix300/sofar/30        succ  66.0  pred    0.09  actual    0.08  model_err    0.15  cube  0.00cm  ee  0.85cm
+  mix100/final/1         succ  62.7  pred    0.19  actual    0.13  model_err    0.18  cube  0.00cm  ee  1.00cm
+  mix100/sofar/1         succ  62.7  pred    0.19  actual    0.13  model_err    0.18  cube  0.00cm  ee  1.00cm
+  mix100/final/2         succ  64.4  pred    0.16  actual    0.12  model_err    0.17  cube  0.00cm  ee  0.99cm
+  mix100/sofar/2         succ  64.7  pred    0.15  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.98cm
+  mix100/final/3         succ  65.0  pred    0.14  actual    0.13  model_err    0.17  cube  0.00cm  ee  0.92cm
+  mix100/sofar/3         succ  65.7  pred    0.14  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.88cm
+  mix100/final/5         succ  64.7  pred    0.13  actual    0.12  model_err    0.17  cube  0.00cm  ee  0.95cm
+  mix100/sofar/5         succ  64.7  pred    0.12  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.90cm
+  mix100/final/10        succ  64.7  pred    0.11  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.90cm
+  mix100/sofar/10        succ  65.7  pred    0.10  actual    0.09  model_err    0.17  cube  0.00cm  ee  0.87cm
+  mix100/final/20        succ  65.3  pred    0.10  actual    0.10  model_err    0.16  cube  0.00cm  ee  0.91cm
+  mix100/sofar/20        succ  64.4  pred    0.09  actual    0.09  model_err    0.16  cube  0.00cm  ee  0.90cm
+  mix100/final/30        succ  65.7  pred    0.10  actual    0.09  model_err    0.16  cube  0.00cm  ee  0.87cm
+  mix100/sofar/30        succ  65.3  pred    0.09  actual    0.09  model_err    0.16  cube  0.00cm  ee  0.89cm
+  mix30/final/1          succ  61.1  pred    0.24  actual    0.16  model_err    0.18  cube  0.00cm  ee  1.13cm
+  mix30/sofar/1          succ  61.1  pred    0.24  actual    0.16  model_err    0.18  cube  0.00cm  ee  1.13cm
+  mix30/final/2          succ  62.7  pred    0.18  actual    0.14  model_err    0.19  cube  0.00cm  ee  1.04cm
+  mix30/sofar/2          succ  62.7  pred    0.18  actual    0.14  model_err    0.19  cube  0.00cm  ee  1.01cm
+  mix30/final/3          succ  65.7  pred    0.16  actual    0.13  model_err    0.17  cube  0.00cm  ee  1.09cm
+  mix30/sofar/3          succ  65.7  pred    0.15  actual    0.13  model_err    0.17  cube  0.00cm  ee  1.04cm
+  mix30/final/5          succ  65.0  pred    0.15  actual    0.12  model_err    0.17  cube  0.00cm  ee  0.99cm
+  mix30/sofar/5          succ  64.7  pred    0.13  actual    0.11  model_err    0.16  cube  0.00cm  ee  1.00cm
+  mix30/final/10         succ  65.0  pred    0.12  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.97cm
+  mix30/sofar/10         succ  64.7  pred    0.12  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.91cm
+  mix30/final/20         succ  65.0  pred    0.11  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.97cm
+  mix30/sofar/20         succ  65.0  pred    0.11  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.89cm
+  mix30/final/30         succ  65.0  pred    0.11  actual    0.11  model_err    0.16  cube  0.00cm  ee  0.93cm
+  mix30/sofar/30         succ  65.0  pred    0.10  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.86cm
+  cem300/final/1         succ  14.2  pred    1.52  actual    1.61  model_err    0.55  cube  0.00cm  ee  4.11cm
+  cem300/sofar/1         succ  14.2  pred    1.52  actual    1.61  model_err    0.55  cube  0.00cm  ee  4.11cm
+  cem300/final/2         succ  27.1  pred    0.45  actual    0.63  model_err    0.35  cube  0.00cm  ee  2.78cm
+  cem300/sofar/2         succ  27.4  pred    0.45  actual    0.59  model_err    0.34  cube  0.00cm  ee  2.75cm
+  cem300/final/3         succ  38.6  pred    0.21  actual    0.33  model_err    0.26  cube  0.00cm  ee  2.36cm
+  cem300/sofar/3         succ  38.3  pred    0.21  actual    0.33  model_err    0.27  cube  0.00cm  ee  2.31cm
+  cem300/final/5         succ  49.2  pred    0.13  actual    0.18  model_err    0.26  cube  0.00cm  ee  1.88cm
+  cem300/sofar/5         succ  50.8  pred    0.12  actual    0.16  model_err    0.26  cube  0.00cm  ee  1.81cm
+  cem300/final/10        succ  44.6  pred    0.10  actual    0.15  model_err    0.25  cube  0.00cm  ee  2.18cm
+  cem300/sofar/10        succ  46.2  pred    0.10  actual    0.13  model_err    0.22  cube  0.00cm  ee  2.10cm
+  cem300/final/20        succ  52.1  pred    0.09  actual    0.15  model_err    0.27  cube  0.00cm  ee  1.89cm
+  cem300/sofar/20        succ  52.8  pred    0.09  actual    0.15  model_err    0.26  cube  0.00cm  ee  1.89cm
+  cem300/final/30        succ  54.1  pred    0.09  actual    0.15  model_err    0.23  cube  0.00cm  ee  1.78cm
+  cem300/sofar/30        succ  54.5  pred    0.09  actual    0.14  model_err    0.23  cube  0.00cm  ee  1.73cm
+  bon300/final/1         succ  62.7  pred    0.16  actual    0.13  model_err    0.18  cube  0.00cm  ee  1.06cm
+  bon300/sofar/1         succ  62.7  pred    0.16  actual    0.13  model_err    0.18  cube  0.00cm  ee  1.06cm
+  bon300/final/2         succ  64.0  pred    0.17  actual    0.13  model_err    0.17  cube  0.00cm  ee  0.97cm
+  bon300/sofar/2         succ  64.4  pred    0.15  actual    0.12  model_err    0.17  cube  0.00cm  ee  0.97cm
+  bon300/final/3         succ  62.7  pred    0.16  actual    0.12  model_err    0.18  cube  0.00cm  ee  0.94cm
+  bon300/sofar/3         succ  64.4  pred    0.14  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.97cm
+  bon300/final/5         succ  63.0  pred    0.16  actual    0.13  model_err    0.18  cube  0.00cm  ee  0.97cm
+  bon300/sofar/5         succ  64.7  pred    0.13  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.95cm
+  bon300/final/10        succ  62.4  pred    0.16  actual    0.13  model_err    0.17  cube  0.00cm  ee  0.99cm
+  bon300/sofar/10        succ  64.7  pred    0.13  actual    0.10  model_err    0.17  cube  0.00cm  ee  0.93cm
+  bon300/final/20        succ  63.0  pred    0.16  actual    0.12  model_err    0.18  cube  0.00cm  ee  0.97cm
+  bon300/sofar/20        succ  64.7  pred    0.12  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.89cm
+  bon300/final/30        succ  62.4  pred    0.17  actual    0.12  model_err    0.18  cube  0.00cm  ee  0.96cm
+  bon300/sofar/30        succ  63.7  pred    0.12  actual    0.11  model_err    0.17  cube  0.00cm  ee  0.93cm
+
+== all (n=1634)
+  policy                 succ  44.7  pred    1.90  actual    1.72  model_err    0.38  cube  0.10cm  ee  1.74cm
+  mix300/final/1         succ  56.7  pred    0.35  actual    0.89  model_err    0.50  cube  0.17cm  ee  1.09cm
+  mix300/sofar/1         succ  56.7  pred    0.35  actual    0.89  model_err    0.50  cube  0.17cm  ee  1.09cm
+  mix300/final/2         succ  60.3  pred    0.28  actual    0.77  model_err    0.46  cube  0.15cm  ee  0.99cm
+  mix300/sofar/2         succ  60.2  pred    0.25  actual    0.75  model_err    0.48  cube  0.15cm  ee  0.99cm
+  mix300/final/3         succ  63.1  pred    0.26  actual    0.75  model_err    0.48  cube  0.16cm  ee  0.91cm
+  mix300/sofar/3         succ  63.6  pred    0.21  actual    0.71  model_err    0.48  cube  0.15cm  ee  0.88cm
+  mix300/final/5         succ  64.8  pred    0.24  actual    0.66  model_err    0.48  cube  0.14cm  ee  0.87cm
+  mix300/sofar/5         succ  66.0  pred    0.18  actual    0.60  model_err    0.47  cube  0.15cm  ee  0.79cm
+  mix300/final/10        succ  69.4  pred    0.20  actual    0.55  model_err    0.48  cube  0.14cm  ee  0.72cm
+  mix300/sofar/10        succ  70.2  pred    0.15  actual    0.47  model_err    0.44  cube  0.14cm  ee  0.69cm
+  mix300/final/20        succ  71.6  pred    0.17  actual    0.47  model_err    0.47  cube  0.11cm  ee  0.66cm
+  mix300/sofar/20        succ  72.5  pred    0.12  actual    0.39  model_err    0.46  cube  0.11cm  ee  0.56cm
+  mix300/final/30        succ  71.5  pred    0.14  actual    0.44  model_err    0.48  cube  0.11cm  ee  0.62cm
+  mix300/sofar/30        succ  72.6  pred    0.11  actual    0.38  model_err    0.43  cube  0.10cm  ee  0.54cm
+  mix100/final/1         succ  53.7  pred    0.56  actual    1.12  model_err    0.52  cube  0.17cm  ee  1.21cm
+  mix100/sofar/1         succ  53.7  pred    0.56  actual    1.12  model_err    0.52  cube  0.17cm  ee  1.21cm
+  mix100/final/2         succ  57.3  pred    0.38  actual    0.87  model_err    0.47  cube  0.16cm  ee  1.09cm
+  mix100/sofar/2         succ  57.9  pred    0.34  actual    0.87  model_err    0.49  cube  0.15cm  ee  1.07cm
+  mix100/final/3         succ  58.4  pred    0.35  actual    0.87  model_err    0.52  cube  0.16cm  ee  1.03cm
+  mix100/sofar/3         succ  59.5  pred    0.28  actual    0.79  model_err    0.50  cube  0.15cm  ee  0.97cm
+  mix100/final/5         succ  62.4  pred    0.31  actual    0.79  model_err    0.50  cube  0.15cm  ee  0.93cm
+  mix100/sofar/5         succ  63.4  pred    0.22  actual    0.68  model_err    0.50  cube  0.15cm  ee  0.88cm
+  mix100/final/10        succ  66.6  pred    0.26  actual    0.63  model_err    0.48  cube  0.13cm  ee  0.83cm
+  mix100/sofar/10        succ  67.9  pred    0.18  actual    0.57  model_err    0.48  cube  0.14cm  ee  0.74cm
+  mix100/final/20        succ  68.8  pred    0.20  actual    0.57  model_err    0.49  cube  0.13cm  ee  0.73cm
+  mix100/sofar/20        succ  70.4  pred    0.14  actual    0.47  model_err    0.48  cube  0.13cm  ee  0.65cm
+  mix100/final/30        succ  70.2  pred    0.16  actual    0.51  model_err    0.49  cube  0.11cm  ee  0.68cm
+  mix100/sofar/30        succ  71.5  pred    0.12  actual    0.45  model_err    0.48  cube  0.12cm  ee  0.60cm
+  mix30/final/1          succ  51.7  pred    0.90  actual    1.28  model_err    0.49  cube  0.16cm  ee  1.34cm
+  mix30/sofar/1          succ  51.7  pred    0.90  actual    1.28  model_err    0.49  cube  0.16cm  ee  1.34cm
+  mix30/final/2          succ  52.9  pred    0.63  actual    1.00  model_err    0.48  cube  0.16cm  ee  1.26cm
+  mix30/sofar/2          succ  53.6  pred    0.56  actual    0.99  model_err    0.47  cube  0.17cm  ee  1.21cm
+  mix30/final/3          succ  56.3  pred    0.54  actual    1.06  model_err    0.48  cube  0.16cm  ee  1.21cm
+  mix30/sofar/3          succ  56.9  pred    0.42  actual    0.90  model_err    0.46  cube  0.17cm  ee  1.17cm
+  mix30/final/5          succ  58.1  pred    0.46  actual    0.90  model_err    0.49  cube  0.15cm  ee  1.11cm
+  mix30/sofar/5          succ  59.2  pred    0.31  actual    0.76  model_err    0.49  cube  0.14cm  ee  1.04cm
+  mix30/final/10         succ  60.5  pred    0.35  actual    0.76  model_err    0.49  cube  0.16cm  ee  0.99cm
+  mix30/sofar/10         succ  61.8  pred    0.21  actual    0.67  model_err    0.49  cube  0.14cm  ee  0.91cm
+  mix30/final/20         succ  61.9  pred    0.21  actual    0.63  model_err    0.48  cube  0.14cm  ee  0.94cm
+  mix30/sofar/20         succ  63.5  pred    0.16  actual    0.58  model_err    0.50  cube  0.13cm  ee  0.86cm
+  mix30/final/30         succ  62.7  pred    0.18  actual    0.64  model_err    0.51  cube  0.12cm  ee  0.90cm
+  mix30/sofar/30         succ  64.0  pred    0.15  actual    0.55  model_err    0.50  cube  0.11cm  ee  0.83cm
+  cem300/final/1         succ  15.0  pred    1.97  actual   11.69  model_err    3.04  cube  0.89cm  ee  4.08cm
+  cem300/sofar/1         succ  15.0  pred    1.97  actual   11.69  model_err    3.04  cube  0.89cm  ee  4.08cm
+  cem300/final/2         succ  21.0  pred    1.04  actual    9.78  model_err    2.73  cube  0.73cm  ee  3.42cm
+  cem300/sofar/2         succ  21.1  pred    0.94  actual    9.66  model_err    2.40  cube  0.72cm  ee  3.32cm
+  cem300/final/3         succ  26.5  pred    0.73  actual    7.60  model_err    2.25  cube  0.64cm  ee  2.84cm
+  cem300/sofar/3         succ  27.1  pred    0.62  actual    6.36  model_err    1.92  cube  0.62cm  ee  2.71cm
+  cem300/final/5         succ  32.9  pred    0.54  actual    4.43  model_err    1.65  cube  0.49cm  ee  2.05cm
+  cem300/sofar/5         succ  34.6  pred    0.43  actual    3.58  model_err    1.35  cube  0.47cm  ee  1.93cm
+  cem300/final/10        succ  41.9  pred    0.30  actual    2.01  model_err    1.45  cube  0.32cm  ee  1.52cm
+  cem300/sofar/10        succ  46.2  pred    0.25  actual    1.69  model_err    1.22  cube  0.26cm  ee  1.38cm
+  cem300/final/20        succ  50.0  pred    0.15  actual    1.12  model_err    1.16  cube  0.17cm  ee  1.24cm
+  cem300/sofar/20        succ  50.8  pred    0.14  actual    1.07  model_err    1.14  cube  0.17cm  ee  1.22cm
+  cem300/final/30        succ  52.7  pred    0.12  actual    0.91  model_err    1.00  cube  0.15cm  ee  1.12cm
+  cem300/sofar/30        succ  52.8  pred    0.12  actual    0.91  model_err    0.99  cube  0.15cm  ee  1.11cm
+  bon300/final/1         succ  55.8  pred    0.36  actual    0.97  model_err    0.50  cube  0.18cm  ee  1.17cm
+  bon300/sofar/1         succ  55.8  pred    0.36  actual    0.97  model_err    0.50  cube  0.18cm  ee  1.17cm
+  bon300/final/2         succ  56.0  pred    0.37  actual    0.98  model_err    0.50  cube  0.19cm  ee  1.13cm
+  bon300/sofar/2         succ  57.6  pred    0.29  actual    0.90  model_err    0.49  cube  0.18cm  ee  1.08cm
+  bon300/final/3         succ  57.4  pred    0.36  actual    0.87  model_err    0.51  cube  0.17cm  ee  1.10cm
+  bon300/sofar/3         succ  58.3  pred    0.26  actual    0.84  model_err    0.51  cube  0.18cm  ee  1.05cm
+  bon300/final/5         succ  55.4  pred    0.37  actual    0.92  model_err    0.51  cube  0.15cm  ee  1.12cm
+  bon300/sofar/5         succ  59.0  pred    0.23  actual    0.78  model_err    0.51  cube  0.17cm  ee  1.02cm
+  bon300/final/10        succ  55.3  pred    0.35  actual    0.85  model_err    0.51  cube  0.19cm  ee  1.15cm
+  bon300/sofar/10        succ  59.9  pred    0.20  actual    0.72  model_err    0.49  cube  0.16cm  ee  0.98cm
+  bon300/final/20        succ  56.0  pred    0.35  actual    0.89  model_err    0.52  cube  0.16cm  ee  1.13cm
+  bon300/sofar/20        succ  59.4  pred    0.17  actual    0.67  model_err    0.50  cube  0.15cm  ee  0.93cm
+  bon300/final/30        succ  55.5  pred    0.35  actual    0.88  model_err    0.50  cube  0.16cm  ee  1.15cm
+  bon300/sofar/30        succ  60.1  pred    0.16  actual    0.63  model_err    0.50  cube  0.15cm  ee  0.92cm
+bad restores: 0
+COMPUTE_HOPS_DONE
+Exception ignored in: <function Renderer.__del__ at 0x121da5630>
+Traceback (most recent call last):
+  File "/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 349, in __del__
+  File "/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 338, in close
+  File "/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/mujoco/glfw/__init__.py", line 35, in free
+TypeError: 'NoneType' object is not callable
+Exception ignored in: <function GLContext.__del__ at 0x121da4e50>
+Traceback (most recent call last):
+  File "/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/mujoco/glfw/__init__.py", line 41, in __del__
+  File "/Users/shaur/Library/Application Support/Claude/scratch-workspaces/f69b27e7-964a-4eb5-84e9-4af82995c246/06f88a99-9105-4941-a8cf-87e6b02aff65/scratch-2026-11-04-b15dd3/le-wm/.venv/lib/python3.10/site-packages/mujoco/glfw/__init__.py", line 35, in free
+TypeError: 'NoneType' object is not callable

@@ -1,0 +1,15 @@
+gripheld3 0 --rule fixed --iters 3 --policy-gripper held
+gripheld5 0 --rule fixed --iters 5 --policy-gripper held
+gripheld20 0 --rule fixed --iters 20 --policy-gripper held
+gripheldlost10 0 --rule lost --iters 10 --lost-dist 100 --policy-gripper held
+gripheldrec10 0 --rule fixed --iters 10 --policy-gripper held --recover-waypoints --lost-dist 100
+gripheld3 40 --rule fixed --iters 3 --policy-gripper held
+gripheld5 40 --rule fixed --iters 5 --policy-gripper held
+gripheld20 40 --rule fixed --iters 20 --policy-gripper held
+gripheldlost10 40 --rule lost --iters 10 --lost-dist 100 --policy-gripper held
+gripheldrec10 40 --rule fixed --iters 10 --policy-gripper held --recover-waypoints --lost-dist 100
+gripheld3 60 --rule fixed --iters 3 --policy-gripper held
+gripheld5 60 --rule fixed --iters 5 --policy-gripper held
+gripheld20 60 --rule fixed --iters 20 --policy-gripper held
+gripheldlost10 60 --rule lost --iters 10 --lost-dist 100 --policy-gripper held
+gripheldrec10 60 --rule fixed --iters 10 --policy-gripper held --recover-waypoints --lost-dist 100

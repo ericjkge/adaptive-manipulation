@@ -1,0 +1,99 @@
+n hops 1301 from 95 episodes; phases: {'approach': 474, 'grasp': 64, 'lift': 95, 'carry': 573, 'place': 95}
+
+1) hop success (%) vs iterations, rule=final  [rollouts = iters x samples]
+setting   phase      n   policy      1      2      3      5     10     20     30
+mix300    approach   474    59.9   70.0   69.0   69.2   66.2   63.1   58.9   58.0
+mix300    grasp       64    60.9   62.5   73.4   82.8   81.2   93.8   87.5   85.9
+mix300    lift        95    31.6   56.8   58.9   64.2   70.5   74.7   88.4   91.6
+mix300    carry      573    16.4   33.9   41.0   47.1   53.2   67.2   74.0   74.5
+mix300    place       95    94.7   89.5   95.8   97.9   97.9   95.8  100.0  100.0
+mix300    all       1301    41.3   54.2   58.1   61.9   63.9   69.6   72.1   72.2
+mix100    approach   474    59.9   67.5   68.8   66.7   69.4   64.1   60.8   60.5
+mix100    grasp       64    60.9   75.0   73.4   71.9   79.7   82.8   85.9   87.5
+mix100    lift        95    31.6   44.2   52.6   56.8   61.1   65.3   80.0   84.2
+mix100    carry      573    16.4   28.4   34.7   38.4   46.6   60.9   67.2   70.3
+mix100    place       95    94.7   90.5   93.7   95.8   93.7   98.9   96.8   96.8
+mix100    all       1301    41.3   50.7   54.7   55.9   61.0   66.3   68.9   70.6
+mix30     approach   474    59.9   67.3   68.4   69.8   67.5   66.2   64.6   64.8
+mix30     grasp       64    60.9   62.5   65.6   78.1   76.6   82.8   73.4   73.4
+mix30     lift        95    31.6   36.8   42.1   47.4   53.7   61.1   67.4   78.9
+mix30     carry      573    16.4   26.0   25.8   30.5   37.0   43.1   48.3   48.3
+mix30     place       95    94.7   91.6   94.7   94.7   94.7   94.7   94.7   96.8
+mix30     all       1301    41.3   48.4   49.5   53.1   55.5   58.6   60.3   61.3
+cem300    approach   474    59.9   16.9   28.3   33.1   34.0   29.1   31.2   33.5
+cem300    grasp       64    60.9   70.3   70.3   54.7   76.6   78.1   81.2   78.1
+cem300    lift        95    31.6   11.6   16.8   20.0   16.8   45.3   72.6   74.7
+cem300    carry      573    16.4    2.4    2.8    8.6   16.2   42.8   54.1   57.9
+cem300    place       95    94.7   42.1   36.8   37.9   45.3   49.5   58.9   62.1
+cem300    all       1301    41.3   14.6   18.9   22.8   27.8   40.2   48.8   51.6
+bon300    approach   474    59.9   67.1   67.3   66.9   66.0   67.1   67.5   67.1
+bon300    grasp       64    60.9   68.8   57.8   71.9   67.2   59.4   67.2   57.8
+bon300    lift        95    31.6   48.4   49.5   62.1   54.7   50.5   52.6   58.9
+bon300    carry      573    16.4   33.9   34.6   36.0   33.2   33.7   33.9   33.3
+bon300    place       95    94.7   95.8   95.8   95.8   92.6   94.7   93.7   92.6
+bon300    all       1301    41.3   53.3   53.2   55.3   52.7   52.8   53.5   53.0
+
+   paired differences (mix300/final), percentage points, 95% episode-bootstrap CI
+   approach  policy->1: +10.1 [ +6.1,+14.1]  1->3:  -0.8 [ -3.6, +1.9]  3->10:  -6.1 [ -8.9, -3.4]  10->30:  -5.1 [ -8.0, -2.1]
+   grasp     policy->1:  +1.6 [-12.1,+15.9]  1->3: +20.3 [ +7.7,+32.8]  3->10: +10.9 [ +1.5,+21.1]  10->30:  -7.8 [-18.5, +1.7]
+   lift      policy->1: +25.3 [+16.8,+35.8]  1->3:  +7.4 [ -3.2,+16.9]  3->10: +10.5 [ +2.1,+18.9]  10->30: +16.8 [ +8.4,+26.3]
+   carry     policy->1: +17.5 [+14.5,+20.6]  1->3: +13.3 [+10.4,+16.1]  3->10: +20.1 [+17.1,+23.1]  10->30:  +7.3 [ +4.5,+10.4]
+   place     policy->1:  -5.3 [-11.6, +1.1]  1->3:  +8.4 [ +2.1,+14.7]  3->10:  -2.1 [ -6.3, +2.1]  10->30:  +4.2 [ +1.1, +8.4]
+   all       policy->1: +12.9 [+10.7,+15.0]  1->3:  +7.7 [ +5.9, +9.6]  3->10:  +7.8 [ +5.9, +9.6]  10->30:  +2.5 [ +0.6, +4.5]
+
+   CEM refit (mix300/final, mix300/sofar) vs best-of-N without refit (bon300/sofar), same rollouts:
+   approach  K1:   70/  70/  67  K2:   69/  68/  68  K3:   69/  69/  67  K5:   66/  65/  65  K10:   63/  62/  64  K20:   59/  59/  61  K30:   58/  58/  62
+   grasp     K1:   62/  62/  69  K2:   73/  72/  64  K3:   83/  77/  69  K5:   81/  86/  72  K10:   94/  89/  77  K20:   88/  92/  62  K30:   86/  95/  72
+   lift      K1:   57/  57/  48  K2:   59/  61/  57  K3:   64/  71/  65  K5:   71/  80/  69  K10:   75/  87/  69  K20:   88/  97/  75  K30:   92/  96/  75
+   carry     K1:   34/  34/  34  K2:   41/  42/  36  K3:   47/  49/  37  K5:   53/  55/  39  K10:   67/  69/  42  K20:   74/  75/  44  K30:   75/  76/  45
+   place     K1:   89/  89/  96  K2:   96/  96/  96  K3:   98/  97/  97  K5:   98/  97/  98  K10:   96/  95/  99  K20:  100/  97/  99  K30:  100/  97/  99
+   all       K1:   54/  54/  53  K2:   58/  58/  55  K3:   62/  63/  56  K5:   64/  65/  57  K10:   70/  71/  58  K20:   72/  73/  57  K30:   72/  73/  58
+
+2) predicted vs actual latent cost and model error (medians), mix300/final and cem300/final
+   mix300  approach  policy,K1,K3,K10,K30 pred/actual/model_err:   0.42/  0.31/ 0.19    0.12/  0.15/ 0.23    0.10/  0.15/ 0.23    0.09/  0.14/ 0.23    0.08/  0.16/ 0.24
+   mix300  grasp     policy,K1,K3,K10,K30 pred/actual/model_err:   4.94/  5.73/ 3.00    0.66/  5.75/ 4.68    0.39/  4.01/ 3.58    0.33/  3.06/ 2.83    0.26/  3.55/ 3.63
+   mix300  lift      policy,K1,K3,K10,K30 pred/actual/model_err:   4.99/  4.87/ 0.76    1.23/  2.22/ 0.76    0.83/  1.31/ 0.64    0.53/  1.53/ 0.69    0.28/  0.86/ 0.60
+   mix300  carry     policy,K1,K3,K10,K30 pred/actual/model_err: 163.19/160.18/ 0.60   40.58/ 40.65/ 0.97    6.55/  6.76/ 0.88    0.73/  1.74/ 0.90    0.25/  0.87/ 0.81
+   mix300  all       policy,K1,K3,K10,K30 pred/actual/model_err:   3.36/  3.82/ 0.44    0.54/  1.53/ 0.63    0.36/  1.13/ 0.62    0.27/  0.85/ 0.60    0.16/  0.58/ 0.60
+   mix300: lowest-predicted-cost budget is also the lowest true-error budget on 25% of hops (chance 12%)
+   cem300  approach  policy,K1,K3,K10,K30 pred/actual/model_err:   0.42/  0.31/ 0.19    0.32/  0.74/ 0.56    0.12/  0.48/ 0.49    0.08/  0.63/ 0.66    0.07/  0.42/ 0.48
+   cem300  grasp     policy,K1,K3,K10,K30 pred/actual/model_err:   4.94/  5.73/ 3.00    1.00/  4.79/ 4.89    0.78/ 14.33/12.73    0.52/ 16.63/16.54    0.29/ 12.07/12.52
+   cem300  lift      policy,K1,K3,K10,K30 pred/actual/model_err:   4.99/  4.87/ 0.76   10.72/ 15.79/ 2.89    9.55/ 15.29/ 2.61    0.94/  1.93/ 0.84    0.11/  0.57/ 0.69
+   cem300  carry     policy,K1,K3,K10,K30 pred/actual/model_err: 163.19/160.18/ 0.60   76.02/116.67/ 9.75   23.76/ 42.00/ 8.28    1.43/  4.62/ 3.06    0.19/  1.65/ 1.69
+   cem300  all       policy,K1,K3,K10,K30 pred/actual/model_err:   3.36/  3.82/ 0.44    2.49/ 15.11/ 3.65    1.63/ 11.18/ 3.03    0.44/  2.58/ 1.91    0.13/  1.20/ 1.26
+   cem300: lowest-predicted-cost budget is also the lowest true-error budget on 26% of hops (chance 12%)
+
+3) offline allocations on the same hops (mix300/final); cost = mean iterations per hop
+   fixed      K0: 41.3  K1: 54.2  K2: 58.1  K3: 61.9  K5: 63.9  K10: 69.6  K20: 72.1  K30: 72.2
+   per-hop oracle (cheapest succeeding budget): success 83.2% at 7.30 iters/hop  (ceiling over budgets; NB optimistic: picks lucky CEM draws)
+   phase schedule (privileged phase, best in-sample per cost cap; optimistic):
+     cap  1 iters/hop: success  54.6% at  0.93  vs best fixed within cap  54.2%   {'approach': 1, 'grasp': 1, 'lift': 1, 'carry': 1, 'place': 0}
+     cap  2 iters/hop: success  61.4% at  1.91  vs best fixed within cap  58.1%   {'approach': 1, 'grasp': 3, 'lift': 1, 'carry': 3, 'place': 0}
+     cap  3 iters/hop: success  63.3% at  2.91  vs best fixed within cap  61.9%   {'approach': 1, 'grasp': 10, 'lift': 10, 'carry': 3, 'place': 0}
+     cap  5 iters/hop: success  70.3% at  4.99  vs best fixed within cap  63.9%   {'approach': 1, 'grasp': 3, 'lift': 1, 'carry': 10, 'place': 0}
+     cap 10 iters/hop: success  73.7% at  9.64  vs best fixed within cap  69.6%   {'approach': 1, 'grasp': 10, 'lift': 30, 'carry': 10, 'place': 30}
+     cap 30 iters/hop: success  76.9% at 18.45  vs best fixed within cap  72.2%   {'approach': 1, 'grasp': 10, 'lift': 30, 'carry': 30, 'place': 30}
+
+4) gate feasibility: does a decision-time signal predict that K30 succeeds where K1 fails?
+   AUROC d_wp                 0.771   (base rate of "compute helps": 24.9%)
+   AUROC c_pol                0.794   (base rate of "compute helps": 24.9%)
+   AUROC mix300_c1            0.815   (base rate of "compute helps": 24.9%)
+   AUROC mix300_elite_std1    0.565   (base rate of "compute helps": 24.9%)
+   AUROC privileged "cube held"  0.666
+   threshold gate K1->K30 on each signal (escalate top q% by signal):
+     d_wp                 q10: 59.2%@ 4.0  q25: 67.8%@ 8.5  q50: 74.6%@16.0  q75: 75.2%@23.5   | random: q10: 56.0%  q25: 58.7%  q50: 63.2%  q75: 67.7%
+     c_pol                q10: 58.0%@ 4.0  q25: 68.0%@ 8.5  q50: 75.9%@16.0  q75: 75.9%@23.5   | random: q10: 56.0%  q25: 58.7%  q50: 63.2%  q75: 67.7%
+     mix300_c1            q10: 56.5%@ 4.0  q25: 68.9%@ 8.5  q50: 76.5%@16.0  q75: 75.7%@23.5   | random: q10: 56.0%  q25: 58.7%  q50: 63.2%  q75: 67.7%
+     mix300_elite_std1    q10: 56.8%@ 4.0  q25: 63.0%@ 8.5  q50: 66.0%@16.0  q75: 68.2%@23.5   | random: q10: 56.0%  q25: 58.7%  q50: 63.2%  q75: 67.7%
+
+5) d_wp-binned schedules (tertiles; best in-sample per cost cap) vs fixed:
+   bins: d_wp < 10.44 | < 71.39 | rest;  n per bin [434, 433, 434]
+   bin 0: success by level K0:  52 K1:  61 K2:  62 K3:  64 K5:  61 K10:  58 K20:  53 K30:  53
+   bin 1: success by level K0:  69 K1:  85 K2:  87 K3:  88 K5:  90 K10:  92 K20:  95 K30:  95
+   bin 2: success by level K0:   3 K1:  17 K2:  25 K3:  33 K5:  41 K10:  59 K20:  68 K30:  69
+     cap  1: success  54.2% at  1.00 iters/hop vs best fixed within cap  54.2%   K per bin [1, 1, 1]
+     cap  2: success  60.6% at  2.00 iters/hop vs best fixed within cap  58.1%   K per bin [1, 2, 3]
+     cap  3: success  63.5% at  3.00 iters/hop vs best fixed within cap  61.9%   K per bin [1, 3, 5]
+     cap  5: success  69.4% at  4.67 iters/hop vs best fixed within cap  63.9%   K per bin [1, 3, 10]
+     cap 10: success  73.9% at  9.34 iters/hop vs best fixed within cap  69.6%   K per bin [3, 5, 20]
+     cap 30: success  76.0% at 17.66 iters/hop vs best fixed within cap  72.2%   K per bin [3, 20, 30]

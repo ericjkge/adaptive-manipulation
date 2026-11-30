@@ -1,0 +1,22 @@
+# Batch A (learned waypoints, round 2). Pre-registered primary tests: (P1) flowgrip10m32r1 vs flowgrip10m8r1 (32 vs 8 samples,
+# seed 1); (P2) flowpixlost10m8r1 vs flowpix10m8r1 (policy fallback vs none, seed 1); (P3, batch B/C) spread gate vs random
+# at matched realised compute. Everything else is exploratory.
+flowgrip10m32r1 0 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32 --torch-seed 1
+flowgrip10m32r1 40 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32 --torch-seed 1
+flowgrip10m32r1 60 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32 --torch-seed 1
+flowpixlost10m8r1 0 --rule lost_learned --lost-clf results/compute_cuda/lost_clf_flow.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8 --torch-seed 1
+flowpixlost10m8r1 40 --rule lost_learned --lost-clf results/compute_cuda/lost_clf_flow.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8 --torch-seed 1
+flowpixlost10m8r1 60 --rule lost_learned --lost-clf results/compute_cuda/lost_clf_flow.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8 --torch-seed 1
+flowpix10m8r1 0 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8 --torch-seed 1
+flowpix10m8r1 40 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8 --torch-seed 1
+flowpix10m8r1 60 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8 --torch-seed 1
+flowpixphase10m8r1 0 --rule phase --phase-iters 10 10 0 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8 --torch-seed 1
+flowpixphase10m8r1 40 --rule phase --phase-iters 10 10 0 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8 --torch-seed 1
+flowpixphase10m8r1 60 --rule phase --phase-iters 10 10 0 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8 --torch-seed 1
+flowgrip10med16 0 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32 --flow-select medoid --flow-topk 16
+flowgrip10med16 40 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32 --flow-select medoid --flow-topk 16
+flowgrip10med16 60 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32 --flow-select medoid --flow-topk 16
+flowgrip3m32 0 --rule fixed --iters 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip3m32 40 --rule fixed --iters 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip3m32 60 --rule fixed --iters 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32cal 20 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32 --save-latents results/compute_cuda/lat_flowgrip10m32_ep20.npz

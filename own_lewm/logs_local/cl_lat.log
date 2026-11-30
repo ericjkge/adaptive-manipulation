@@ -1,0 +1,4 @@
+=== fixed10lat (--rule fixed --iters 10 --seed-per-episode --save-latents results/compute/lat_fixed10_ep20-39.npz) 21:56:06
+task 1: success 20%  mean iters/replan 10.00  (89s)
+FAILED fixed10lat exit 143 (see logs_local/cl_fixed10lat_ep20.log)
+SWEEP_DONE 21:58:26

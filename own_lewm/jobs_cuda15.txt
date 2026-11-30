@@ -1,0 +1,9 @@
+# Batch H: does more planning where it is used pay off? Batch E found K=20 in the near/held phases (free space handed to
+# the policy) +5.7 over the two K=10 runs on the test blocks (p=0.04, exploratory). Confirm K=20 on the fresh blocks;
+# K=30 on the test blocks to see whether it saturates.
+flowpixfree20m32 80 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 20 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpixfree20m32 100 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 20 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpixfree20m32 120 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 20 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpixfree30m32 0 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 30 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpixfree30m32 40 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 30 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowpixfree30m32 60 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 30 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32

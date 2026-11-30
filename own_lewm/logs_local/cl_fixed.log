@@ -1,0 +1,66 @@
+=== fixed0 (--rule fixed --iters 0) 17:00:06
+task 1: success 20%  mean iters/replan 0.00  (25s)
+task 2: success 20%  mean iters/replan 0.00  (52s)
+task 3: success 0%  mean iters/replan 0.00  (79s)
+task 4: success 5%  mean iters/replan 0.00  (106s)
+task 5: success 15%  mean iters/replan 0.00  (132s)
+ "success": 12.0,
+ "iters_per_replan": 0.0,
+ "plan_sec_per_episode": 0.07344714164733887,
+Traceback (most recent call last):
+TypeError: 'NoneType' object is not callable
+Traceback (most recent call last):
+TypeError: 'NoneType' object is not callable
+=== fixed1 (--rule fixed --iters 1) 17:02:28
+task 1: success 10%  mean iters/replan 1.00  (49s)
+task 2: success 15%  mean iters/replan 1.00  (99s)
+task 3: success 30%  mean iters/replan 1.00  (148s)
+task 4: success 0%  mean iters/replan 1.00  (196s)
+task 5: success 0%  mean iters/replan 1.00  (249s)
+ "success": 11.0,
+ "iters_per_replan": 1.0,
+ "plan_sec_per_episode": 0.8054932260513306,
+Traceback (most recent call last):
+TypeError: 'NoneType' object is not callable
+Traceback (most recent call last):
+TypeError: 'NoneType' object is not callable
+=== fixed3 (--rule fixed --iters 3) 17:06:47
+task 1: success 25%  mean iters/replan 3.00  (68s)
+task 2: success 25%  mean iters/replan 3.00  (144s)
+task 3: success 45%  mean iters/replan 3.00  (208s)
+task 4: success 0%  mean iters/replan 3.00  (287s)
+task 5: success 5%  mean iters/replan 3.00  (370s)
+ "success": 20.0,
+ "iters_per_replan": 3.0,
+ "plan_sec_per_episode": 1.6281646251678468,
+Traceback (most recent call last):
+TypeError: 'NoneType' object is not callable
+Traceback (most recent call last):
+TypeError: 'NoneType' object is not callable
+=== fixed10 (--rule fixed --iters 10) 17:13:08
+task 1: success 50%  mean iters/replan 10.00  (103s)
+task 2: success 55%  mean iters/replan 10.00  (204s)
+task 3: success 45%  mean iters/replan 10.00  (319s)
+task 4: success 5%  mean iters/replan 10.00  (468s)
+task 5: success 5%  mean iters/replan 10.00  (622s)
+ "success": 32.0,
+ "iters_per_replan": 10.0,
+ "plan_sec_per_episode": 4.0419442749023435,
+Traceback (most recent call last):
+TypeError: 'NoneType' object is not callable
+Traceback (most recent call last):
+TypeError: 'NoneType' object is not callable
+=== fixed30 (--rule fixed --iters 30) 17:23:44
+task 1: success 20%  mean iters/replan 30.00  (301s)
+task 2: success 30%  mean iters/replan 30.00  (590s)
+task 3: success 65%  mean iters/replan 30.00  (803s)
+task 4: success 5%  mean iters/replan 30.00  (1155s)
+task 5: success 5%  mean iters/replan 30.00  (1517s)
+ "success": 25.0,
+ "iters_per_replan": 30.0,
+ "plan_sec_per_episode": 12.756784710884094,
+Traceback (most recent call last):
+TypeError: 'NoneType' object is not callable
+Traceback (most recent call last):
+TypeError: 'NoneType' object is not callable
+SWEEP_DONE 17:49:14

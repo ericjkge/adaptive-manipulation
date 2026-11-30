@@ -1,0 +1,3 @@
+lostlearned10 0 --rule lost_learned --iters 10 --lost-clf results/compute_cuda/lost_clf.pt
+lostlearned10 40 --rule lost_learned --iters 10 --lost-clf results/compute_cuda/lost_clf.pt
+lostlearned10 60 --rule lost_learned --iters 10 --lost-clf results/compute_cuda/lost_clf.pt

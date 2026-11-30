@@ -1,0 +1,23 @@
+# Batch D (after independent review of batches A-C): all on fresh episodes 80-139.
+# (1) P3 replication: random K=10/3 at the spread gate's realised 48.8%, vs flowgrip10m32spread on the same fresh episodes.
+# (2) Fair privileged references: expert waypoints + sim held with the free-space hand-off (free_clf_m32), with the
+#     lost fallback, and with oracle recovery. (3) Seed-1 repeat of flowpixfree10m32. (4) Ablation: the hand-off driven by
+#     the privileged phase (policy in free, K=10 near/held) instead of the learned free detector.
+flowgrip10m32rand 80 --rule random --p-high 0.488 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+gripheldfree10 80 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held
+gripheldlost10 80 --rule lost --iters 10 --lost-dist 100 --policy-gripper held
+gripheldrec10 80 --rule fixed --iters 10 --policy-gripper held --recover-waypoints --lost-dist 100
+flowpixfree10m32r1 80 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32 --torch-seed 1
+flowpixphase0m32 80 --rule phase --phase-iters 10 10 0 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32rand 100 --rule random --p-high 0.488 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+gripheldfree10 100 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held
+gripheldlost10 100 --rule lost --iters 10 --lost-dist 100 --policy-gripper held
+gripheldrec10 100 --rule fixed --iters 10 --policy-gripper held --recover-waypoints --lost-dist 100
+flowpixfree10m32r1 100 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32 --torch-seed 1
+flowpixphase0m32 100 --rule phase --phase-iters 10 10 0 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+flowgrip10m32rand 120 --rule random --p-high 0.488 --iters 10 --k-low 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32
+gripheldfree10 120 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held
+gripheldlost10 120 --rule lost --iters 10 --lost-dist 100 --policy-gripper held
+gripheldrec10 120 --rule fixed --iters 10 --policy-gripper held --recover-waypoints --lost-dist 100
+flowpixfree10m32r1 120 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32 --torch-seed 1
+flowpixphase0m32 120 --rule phase --phase-iters 10 10 0 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 32

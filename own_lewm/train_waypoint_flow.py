@@ -93,6 +93,8 @@ def main():
     ap.add_argument('--wd', type=float, default=1e-4)
     ap.add_argument('--ema', type=float, default=0.9999)
     ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--goal-max', type=int, default=0, help='hindsight goal uniform over the next N steps of the same '
+                    'trajectory (0: the whole remaining trajectory, the original setting)')
     a = ap.parse_args()
     dev = 'cuda'
     torch.manual_seed(a.seed)
@@ -140,7 +142,8 @@ def main():
         widx = t[:, None] + FS * torch.arange(1, W + 1, device=dev)[None]
         end = d['ep_end'][t]
         u = torch.rand(B, device=dev, generator=gen)
-        g = t + 1 + (u * (end - t).float()).long().clamp(max=(end - t - 1))
+        span = (end - t) if a.goal_max <= 0 else (end - t).clamp(max=a.goal_max)
+        g = t + 1 + (u * span.float()).long().clamp(max=(span - 1))
         n = lambda z: (z - zmean) / zstd
         return n(d['z'][hidx]), n(d['z'][g]), n(d['z'][widx])
 

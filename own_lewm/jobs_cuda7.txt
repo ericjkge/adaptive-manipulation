@@ -1,0 +1,17 @@
+# Learned (flow) waypoints, batch 2. Batch 1's first task showed averaging 8 flow samples (m8) far above single samples, so
+# these use m8. Detectors: train_lost_clf.py on lat_flowgrip10_ep20.npz -> held_clf_flow.pt (--zonly, latent only: does not
+# depend on the waypoint source) and lost_clf_flow.pt (exploratory: label = off the expert path).
+flowpix10m8 0 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowpix10m8 40 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowpix10m8 60 --rule fixed --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowpixlost10m8 0 --rule lost_learned --lost-clf results/compute_cuda/lost_clf_flow.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowpixlost10m8 40 --rule lost_learned --lost-clf results/compute_cuda/lost_clf_flow.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowpixlost10m8 60 --rule lost_learned --lost-clf results/compute_cuda/lost_clf_flow.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_flow.pt --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowgrip10m8r1 0 --rule fixed --iters 10 --policy-gripper held --torch-seed 1 --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowgrip10m8r1 40 --rule fixed --iters 10 --policy-gripper held --torch-seed 1 --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowgrip10m8r1 60 --rule fixed --iters 10 --policy-gripper held --torch-seed 1 --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowgrip3m8 0 --rule fixed --iters 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowgrip3m8 40 --rule fixed --iters 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowgrip3m8 60 --rule fixed --iters 3 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+# exact comparison with the README's 8% (eval_hierarchical: K=30, single flow sample, no gripper fix, episodes 0-19)
+flow30 0 --rule fixed --iters 30 --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt

@@ -1,0 +1,14 @@
+# Learned (flow) waypoints, batch 1: the full hierarchy with Eric's waypoint model instead of the scripted expert's path.
+flowgrip10lat 20 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --save-latents results/compute_cuda/lat_flowgrip10_ep20.npz
+flow10 0 --rule fixed --iters 10 --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt
+flow10 40 --rule fixed --iters 10 --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt
+flow10 60 --rule fixed --iters 10 --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt
+flowgrip10 0 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt
+flowgrip10 40 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt
+flowgrip10 60 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt
+flowgrip10m8 0 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowgrip10m8 40 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowgrip10m8 60 --rule fixed --iters 10 --policy-gripper held --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --flow-samples 8
+flowgripC10 0 --rule fixed --iters 10 --policy-gripper held --held-from contact --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt
+flowgripC10 40 --rule fixed --iters 10 --policy-gripper held --held-from contact --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt
+flowgripC10 60 --rule fixed --iters 10 --policy-gripper held --held-from contact --waypoints flow --flow /workspace/ckpt/own_lewm/waypoint_flow.pt

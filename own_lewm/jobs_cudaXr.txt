@@ -1,0 +1,20 @@
+# Batch Xr (REDUCED second-environment eval), written 2026-11-30 ~07:45 UTC after calibration and before any test episode.
+# Calibration (episodes 20-39, flow g50 + goal-anywhere GCBC, K=10, held from sim) solved 0 of 100 episodes; the arm reached a cube
+# in about half of them but never lifted one, so every calibration replan was labelled free and the held/free detectors are
+# degenerate (one class). H2 (hand-off vs plan everywhere) and H3 (score gate vs random) of jobs_cudaX.txt cannot be tested
+# meaningfully, and their thresholds are undefined in a useful sense. To document the negative result at modest cost, only
+# configurations that do not depend on the detectors are run, on the pre-registered test blocks 0/40/60:
+#   the image policy alone; planning everywhere with g50 and with g0 waypoints (held phase from SIM, a privileged upper bound
+#   on the gripper fix, since the learned held detector is degenerate). H1 (g50 vs g0) is kept, using these plan-everywhere rows.
+xgcbcalone 0 --rule fixed --iters 0 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt
+xplanallsimg50 0 --rule fixed --iters 10 --policy-gripper held --held-from sim --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt
+xplanallsimg0 0 --rule fixed --iters 10 --policy-gripper held --held-from sim --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g0/flow_100000.pt
+xmixalone 0 --rule fixed --iters 0 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --gcbc /workspace/runs/gcbc_mix.pt
+xgcbcalone 40 --rule fixed --iters 0 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt
+xplanallsimg50 40 --rule fixed --iters 10 --policy-gripper held --held-from sim --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt
+xplanallsimg0 40 --rule fixed --iters 10 --policy-gripper held --held-from sim --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g0/flow_100000.pt
+xmixalone 40 --rule fixed --iters 0 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --gcbc /workspace/runs/gcbc_mix.pt
+xgcbcalone 60 --rule fixed --iters 0 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt
+xplanallsimg50 60 --rule fixed --iters 10 --policy-gripper held --held-from sim --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt
+xplanallsimg0 60 --rule fixed --iters 10 --policy-gripper held --held-from sim --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g0/flow_100000.pt
+xmixalone 60 --rule fixed --iters 0 --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --gcbc /workspace/runs/gcbc_mix.pt

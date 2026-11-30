@@ -1,7 +1,7 @@
 # Side results: the latent policy (set aside; not part of the main report)
 
 This file keeps the latent-policy work out of the main story. The final report is based on
-[`FINAL_REPORT_BRIEF.md`](FINAL_REPORT_BRIEF.md) (image policy + learned waypoints + phase detectors + score gate).
+[`FINAL_REPORT_BRIEF.md`](../FINAL_REPORT_BRIEF.md) (image policy + learned waypoints + score gate).
 
 **Why it is set aside (decision, 2026-11-30):**
 - It complicates the narrative "policies are fast but unreliable, planning is reliable but expensive". With latent
@@ -18,7 +18,7 @@ Use this file only to answer "why not a latent policy?" or for an appendix.
   - Every play frame t of `visual-cube-single-play-v0` is a training example with target z_{t+5}; the label is the 5
     actions actually taken.
   - 100k steps, batch 1024, AdamW with cosine decay, about 4 minutes on a 4090.
-  - Script `own_lewm/train_latent_policy.py`; checkpoint `ckpt/own_lewm/latent_policy_offset5.pt` (md5 76ac7813…).
+  - Script `own_lewm/train_latent_policy.py`; checkpoint `side_latent_policy/checkpoints/latent_policy_offset5.pt` (md5 76ac7813…).
     Second seed `latent_policy_offset5_seed1.pt` (17849c44…).
 - **Use:** at each replan it is aimed at the current flow waypoint (5 steps ahead), and its chunk replaces the image
   policy's chunk as the CEM seed. "latplan" = it seeds CEM only where CEM runs (near the cube and while holding). The

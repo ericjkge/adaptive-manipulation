@@ -63,11 +63,15 @@ class GCBCPolicy(nn.Module):
         return (self(obs_u8, goal_u8) * self.astd + self.amean).clamp(-1, 1)
 
 
-def sample(d, starts, B, dev, chunk=CHUNK):
+def sample(d, starts, B, dev, chunk=CHUNK, goal_max=0, goal_mix=1.0):
     t = starts[torch.randint(len(starts), (B,), device=dev)]
     end = d['ep_end'][t]
-    # goal uniformly in (t, end] of the same trajectory
-    g = t + 1 + (torch.rand(B, device=dev) * (end - t).float()).long().clamp(max=(end - t - 1))
+    # goal uniformly in (t, end] of the same trajectory, or in (t, t + goal_max] when goal_max > 0; with goal_mix < 1, each
+    # sample uses the near window with probability goal_mix and the whole remaining trajectory otherwise
+    span = (end - t) if goal_max <= 0 else (end - t).clamp(max=goal_max)
+    if goal_max > 0 and goal_mix < 1:
+        span = torch.where(torch.rand(B, device=dev) < goal_mix, span, end - t)
+    g = t + 1 + (torch.rand(B, device=dev) * span.float()).long().clamp(max=(span - 1))
     acts = d['act'][t[:, None] + torch.arange(chunk, device=dev)[None]]
     return d['obs'][t], d['obs'][g], acts
 
@@ -83,6 +87,9 @@ def main():
     ap.add_argument('--ckpt-every', type=int, default=100_000)
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--chunk', type=int, default=CHUNK)
+    ap.add_argument('--goal-mix', type=float, default=1.0, help='with --goal-max: probability of a near goal per sample')
+    ap.add_argument('--goal-max', type=int, default=0, help='hindsight goal uniform over the next N steps of the same '
+                    'trajectory (0: the whole remaining trajectory, the original setting)')
     a = ap.parse_args()
     C = a.chunk
     dev = 'cuda'
@@ -109,13 +116,13 @@ def main():
     def val():
         pol.eval(); torch.manual_seed(1); ls = []
         for _ in range(20):
-            o, g, ac = sample(va, va_starts, 512, dev, C)
+            o, g, ac = sample(va, va_starts, 512, dev, C, a.goal_max, a.goal_mix)
             ls.append(F.mse_loss(pol(o, g), (ac - amean) / astd).item())
         pol.train(); return float(np.mean(ls))
 
     t0 = time.time()
     for step in range(1, a.steps + 1):
-        o, g, ac = sample(tr, tr_starts, a.batch, dev, C)
+        o, g, ac = sample(tr, tr_starts, a.batch, dev, C, a.goal_max, a.goal_mix)
         if torch.rand(()) < a.p_aug:  # same shift for obs and goal of a sample, as in OGBench
             both = random_shift(torch.cat([o, g], -1))
             o, g = both[..., :3], both[..., 3:]

@@ -1,0 +1,12 @@
+# Batch Q, PRE-REGISTERED 2026-11-29 19:18 UTC, after batch P results (test+fresh) and before any run on these blocks.
+# PRIMARY: on the untouched blocks 140/160/180 (300 episodes), flowg50latplanpixfree10m32 (latent waypoint-following policy as the
+#   CEM prior where CEM plans, image GCBC for the free-space hand-off) vs flowg50rtpixfree10m32 (same flow, Eric's policy; already run
+#   on these blocks, 88.0%). Two-sided exact McNemar, alpha 0.05. On test+fresh it was 95.8% vs 88.7% (47 vs 4); this variant was
+#   designed after seeing the all-replans latent policy fail, so this block is its confirmation.
+# SECONDARY: pol50alone (image GCBC trained with goals within 50 steps, no planning) vs Eric's policy alone (fixed0, 20.7% here).
+flowg50latplanpixfree10m32 140 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --latent-policy /workspace/runs/latpol/latpol.pt --latent-policy-where plan
+pol50alone 140 --rule fixed --iters 0 --gcbc /workspace/runs/pol_g50/gcbc_500000.pt
+flowg50latplanpixfree10m32 160 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --latent-policy /workspace/runs/latpol/latpol.pt --latent-policy-where plan
+pol50alone 160 --rule fixed --iters 0 --gcbc /workspace/runs/pol_g50/gcbc_500000.pt
+flowg50latplanpixfree10m32 180 --rule lost_learned --lost-clf results/compute_cuda/free_clf_m32.pt --iters 10 --policy-gripper held --held-from learned --held-clf results/compute_cuda/held_clf_m32.pt --waypoints flow --flow-samples 32 --flow /workspace/runs/flow_g50/flow_100000.pt --latent-policy /workspace/runs/latpol/latpol.pt --latent-policy-where plan
+pol50alone 180 --rule fixed --iters 0 --gcbc /workspace/runs/pol_g50/gcbc_500000.pt

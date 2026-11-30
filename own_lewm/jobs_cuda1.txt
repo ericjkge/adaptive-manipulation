@@ -1,0 +1,17 @@
+fixed10lat 20 --rule fixed --iters 10 --save-latents results/compute_cuda/lat_fixed10_ep20-39.npz
+fixed0 0 --rule fixed --iters 0
+fixed0 40 --rule fixed --iters 0
+fixed0 60 --rule fixed --iters 0
+fixed10 0 --rule fixed --iters 10 --save-latents results/compute_cuda/lat_fixed10_ep0-19.npz
+fixed10 40 --rule fixed --iters 10 --save-latents results/compute_cuda/lat_fixed10_ep40-59.npz
+fixed10 60 --rule fixed --iters 10 --save-latents results/compute_cuda/lat_fixed10_ep60-79.npz
+fixed10rep 0 --rule fixed --iters 10
+lost10 0 --rule lost --iters 10 --lost-dist 100
+lost10 40 --rule lost --iters 10 --lost-dist 100
+lost10 60 --rule lost --iters 10 --lost-dist 100
+gripheld10 0 --rule fixed --iters 10 --policy-gripper held
+gripheld10 40 --rule fixed --iters 10 --policy-gripper held
+gripheld10 60 --rule fixed --iters 10 --policy-gripper held
+recover10 0 --rule fixed --iters 10 --recover-waypoints --lost-dist 100
+recover10 40 --rule fixed --iters 10 --recover-waypoints --lost-dist 100
+recover10 60 --rule fixed --iters 10 --recover-waypoints --lost-dist 100
