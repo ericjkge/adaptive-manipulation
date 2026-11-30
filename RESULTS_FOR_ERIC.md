@@ -1,7 +1,7 @@
 # Results update for Eric: what changed in the hierarchy, and what to check next
 
 > **Superseded for the report (2026-11-30).** Following Eric's framing, the final report is based on
-> [`FINAL_REPORT_BRIEF.md`](FINAL_REPORT_BRIEF.md): image policy + learned waypoints + phase detectors + score gate.
+> [`FINAL_REPORT_BRIEF.md`](FINAL_REPORT_BRIEF.md): image policy + learned waypoints + the score gate.
 > The latent policy (sections 3a–3b below) is set aside in [`SIDE_RESULTS_latent_policy.md`](SIDE_RESULTS_latent_policy.md).
 > The score gate has since been confirmed on new, pre-registered episodes (brief, section 5.5). This file is kept as a
 > record.
