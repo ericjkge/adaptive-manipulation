@@ -14,11 +14,11 @@ report should use, how each was measured, what is and is not new, and the caveat
   97%), but it is close to existing work and complicates the story. It is documented separately in
   [`SIDE_RESULTS_latent_policy.md`](SIDE_RESULTS_latent_policy.md). **Do not use it in the main report.** No number
   below uses it.
-- **Still running:**
-  - Batch Z, a pre-registered confirmation of the gate on new episodes, with and without the held detector (section 5.1).
-  - A reduced two-cube run (section 5.8).
-
-  Both say "PENDING" until filled in.
+- **Headline (pre-registered, batch Z, 300 new episodes):**
+  - score gate 90.3%;
+  - random gate at the same planning rate 43.7%;
+  - planning at every decision 28.0%, at 5.5× the gate's CEM iterations.
+- **Still running:** a reduced two-cube run (section 5.8), marked "PENDING" until filled in.
 - **Long-form record:** `own_lewm/results/compute/README.md` (Updates 1–10) has every run and test in detail. This brief
   is self-contained; the README is for checking.
 
@@ -44,9 +44,11 @@ The key compute finding is that **planning everywhere is both expensive and harm
 
 The **score gate** exploits this. It spends one world-model call to check whether the policy's own guess already
 reaches the waypoint, and runs CEM only if it does not. With no training and no extra network, it:
-- reaches **90%** while planning on about a third of decisions, at a quarter of plan-everywhere's CEM iterations;
-- plans on 0.1% of free-space decisions, 4% near the cube and 70% while carrying, without being told about phases;
-- beats a random gate with the same planning rate by **21 points** (pre-registered, 300 new episodes).
+- reaches **90%** while planning on about a third of decisions;
+- plans on about 1% of free-space decisions, 4% near the cube and 70% while carrying, without being told about phases;
+- on 300 new, pre-registered episodes:
+  - beats a random gate with the same planning rate by **47 points** (90.3% vs 43.7%);
+  - beats planning at every decision by **62 points** (vs 28.0%), using 18% of its CEM iterations.
 
 ---
 
@@ -114,7 +116,8 @@ The controller decides every 5 actions (a "decision"; about 15–30 per episode)
      action bounds.
    - **Gripper:** while the **held detector** says the cube is in the gripper, every candidate copies the policy's
      gripper command and CEM searches only the arm motion. Otherwise the search can "optimise" the gripper open and drop
-     the cube. The held detector is a logistic regression on the 192-d latent of the current image (section 3.3).
+     the cube. The held detector is a logistic regression on the 192-d latent of the current image (section 3.3). With the gate
+     on it is optional: copying the gripper on every decision gives the same success (batch Z).
    - Each candidate is scored by rolling it through the world model: cost = ‖ẑ − w‖².
    - The 30 best (elites) refit the mean and std. After K iterations, the best candidate of the last iteration is
      executed.
@@ -167,8 +170,9 @@ planning while the hand moved through free space. Several results in sections 5.
 in place.
 - **Batch Y** showed it is redundant once the score gate is on: same success (90.0% vs 90.0%, 24 vs 24 paired) and the
   same CEM iterations. The gate skips free space by itself.
-- So the final method has only the held detector, for the gripper. Details on the free-space detector are in the
-  long-form README (Updates 4 and 10) if anyone asks.
+- So the final method has only the held detector, for the gripper. Batch Z shows even that is optional once the gate is
+  on: copying the policy's gripper on every decision gives the same 90.3%.
+- Details on the free-space detector are in the long-form README (Updates 4 and 10) if anyone asks.
 
 ---
 
@@ -179,7 +183,7 @@ in place.
 | LeWM training, image GCBC, flow waypoint model, the policy-proposes + CEM hierarchy, phase definitions and failure analysis | Eric | foundation |
 | Waypoint sample averaging (1 → 32 samples) and the gripper fix | Shaurya | established (section 5.5) |
 | Waypoint model trained on nearby goals (the largest gain) | Shaurya | established: the pre-registered test was goals within 100 vs Eric's model; 50 steps was then selected as the best of four windows and replicated on all blocks (section 5.3) |
-| The score gate: when (and where) to plan | Shaurya | gate vs random pre-registered and confirmed (section 5.2); gate vs plan everywhere (section 5.1) |
+| The score gate: when (and where) to plan | Shaurya | pre-registered twice: vs random +21 (batch W) and +47 (batch Z); vs plan everywhere +62 (batch Z) |
 | Second environment replication | Shaurya | negative: 0% on two cubes (section 5.8) |
 | Report | Lovick | in progress |
 
@@ -195,7 +199,6 @@ in place.
 |---|---|---|---|
 | Plan at every decision | 59.0% | 281 | free 100%, near 100%, carrying 100% |
 | **Score gate, τ = 66.1** | **90.0%** | **68** | **free 0.1% (3 of 2,273), near 4%, carrying 70%** |
-| *Reference until batch Z lands: random gate p = 0.5 in batch W's setting (section 5.2)* | *68.7%* | *89* | *about half of near and carry decisions* |
 
 - Score gate vs planning everywhere: **107 vs 14 paired, p < 10⁻¹⁰**, at a quarter of the CEM iterations.
 - On the test blocks 0/40/60, planning everywhere scores 57.3% (a second 300 episodes); over 600 episodes, 58.2%.
@@ -206,13 +209,31 @@ in place.
   carrying. With τ = 66.1 it skips nearly all free-space and near-cube decisions and plans on most carry decisions.
 - Both runs use the held detector for the gripper (section 3.3); this is exactly the final method.
 
-**Batch Z, pre-registered** (`own_lewm/jobs_cudaZ.txt`; new episodes 380–439, never used). The primary rows copy
-the policy's gripper on every decision (no detector at all), as a robustness check:
-- H1: score gate (τ = 66.1) beats a random gate with the same planning rate (p = 0.32, fixed from batch Y).
-- H2: score gate beats planning everywhere.
-- Exploratory: the final method (gate + held detector) on the same new episodes.
+**Batch Z: the pre-registered confirmation** (`own_lewm/jobs_cudaZ.txt`; new episodes 380–439, never used before;
+300 paired episodes per row; τ = 66.1 and the random p = 0.32 both fixed beforehand from batch Y):
+- The primary rows copy the policy's gripper on every decision, so they use no detector at all.
+- The last row is the final method, with the held detector.
 
-Results: PENDING.
+| Controller | Success | CEM iters / episode | Share of decisions planned (free / near / carrying) | Paired |
+|---|---|---|---|---|
+| **Score gate** | **90.3%** | **65** | 31% (1% / 4% / 69%) | |
+| Random gate, same planning rate | 43.7% | 105 | 32% (32% / 30% / 32%) | **gate vs random: 144 vs 4, p < 10⁻³⁶, +46.7 [40.7, 52.7]** |
+| Plan at every decision | 28.0% | 356 | 100% | **gate vs plan everywhere: 196 vs 9, p < 10⁻⁴⁶, +62.3 [56.0, 68.7]** |
+| Score gate + held detector (final method) | 90.3% | 63 | 30% (0.5% / 6% / 68%) | vs gate alone: 18 vs 18, p = 1.0 |
+
+- **H1 (gate beats random at matched compute): supported.** The two gates plan on the same share of decisions (31.3%
+  vs 31.6%), so the 47-point gap is entirely about *which* decisions get planned.
+- **H2 (gate beats planning everywhere): supported**, with 18% of the CEM iterations.
+- Wall-clock decision time per episode on the same pod: gate 2.7 s, random 3.0 s, plan everywhere 5.6 s.
+- **Where the failures are:**
+  - Planning everywhere mostly fails before lifting the cube (175 of 216 failures at approach or grasp).
+  - The random gate fails all over, mostly mid-carry (106 of 169).
+  - The gate's 29 failures are mostly late carry drops.
+- **The held detector makes no difference once the gate is on** (90.3% vs 90.3%). It can be kept for the gripper or
+  dropped; the report can say either.
+  - Planning everywhere does need it: 28.0% here without it vs 58–59% with it in batch Y, because then CEM searches
+    the gripper during grasps.
+  - The gate rarely plans during grasps, so the gripper question mostly disappears.
 
 ### 5.2 Score gate vs random gate, and vs always planning (pre-registered confirmation)
 
@@ -337,12 +358,13 @@ the last two use the camera-based held detector (section 3.3).
 | + average 8 flow samples per waypoint | 34.0% |
 | + average 32 flow samples | 42.7% |
 | + waypoint model trained on goals within 50 steps, planning everywhere (camera-only) | 57.3% |
-| **+ score gate, τ = 66.1** (episodes 320–379) | **90.0%** at a quarter of the CEM iterations |
+| **+ score gate, τ = 66.1** (episodes 320–379; 90.3% on new episodes 380–439) | **90.0%** at a quarter of the CEM iterations |
 
 - **Sample averaging** works because single flow samples are noisy; averaging 32 gives a stable waypoint. 32 vs 8
   samples, on the runs in this table: 66 vs 40 paired, p = 0.015. The pre-registered version used a second run: 63 vs
   42, p = 0.050, which fails a 3-test correction. Pooled over both runs (post hoc): +7.8, p = 0.002.
-- The last row is on different episodes from the others; batch Z (section 5.1) adds a same-episode comparison.
+- The last row is on different episodes from the others. Batch Z (section 5.1) gives the clean same-episode
+  comparison against planning everywhere.
 
 ### 5.6 Image-policy variants (exploratory; optional for the report)
 
@@ -426,16 +448,16 @@ final claims.
 **Defensible claims (worded carefully):**
 1. **A training-free gate for when to plan.**
    - It reuses the planner's own world model to check the policy's guess with one predictor call.
-   - It beats a matched random gate: pre-registered, +21 points at 50% planning; exploratory, ahead at all three
-     budgets and significant at two.
+   - It beats a matched random gate in two pre-registered runs: +21 points (batch W, 50% planning) and +47 points
+     (batch Z, 31% planning, no detectors). In an exploratory sweep it is ahead at all three budgets, significant at
+     two.
    - It matches always-planning (within the planning phases) at about half the CEM iterations.
    - Unlike Gao et al., it needs no learned predictor or failure labels.
 2. **The same check decides where to plan.**
-   - Planning at every decision is harmful as well as expensive (58–59%).
-   - The gate alone recovers 90% at a quarter of the iterations, planning almost only while carrying, without any
-     phase information.
+   - Planning at every decision is harmful as well as expensive: 28% with no detector, 58–59% with a held detector.
+   - The gate alone reaches 90%, planning almost only while carrying, without any phase information. Pre-registered
+     in batch Z: +62 points over planning everywhere at 18% of its iterations.
    - A hand-written phase rule is no better than the score and uses more compute.
-   - Status: exploratory in batch Y; pre-registered confirmation pending in batch Z.
 3. **Goal-blindness of subgoal generators trained on far goals, and the fix.**
    - The fix: train on goals within the distance the controller actually faces, which takes 57% to 88%.
    - Measured offline as true-goal vs wrong-goal error.
