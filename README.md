@@ -4,8 +4,8 @@ MIT 6.4212 final project (Fall 2026). Can a hierarchical planner solve long-hori
 pixels on OGBench `visual-cube-single`?
 
 > **Final report: start with [`FINAL_REPORT_BRIEF.md`](FINAL_REPORT_BRIEF.md).** It covers the image policy, learned
-> waypoints and the score gate (one world-model check of the policy's proposed action decides whether to plan), with
-> every number the report should use. Latent-policy results are set aside in [`SIDE_RESULTS_latent_policy.md`](SIDE_RESULTS_latent_policy.md).
+> waypoints and the score gate (one world-model check of the policy's proposed action decides whether to plan; a basic
+> held detector keeps the gripper closed while carrying), with every number the report should use. Latent-policy results are set aside in [`SIDE_RESULTS_latent_policy.md`](SIDE_RESULTS_latent_policy.md).
 > The rest of this README is the original proof of concept (oracle waypoints, up to 23%).
 
 **The hierarchy:**
