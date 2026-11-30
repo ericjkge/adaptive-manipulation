@@ -1,0 +1,1852 @@
+{
+ "1380": {
+  "vpolicy": {
+   "success": true,
+   "steps": 151,
+   "cem_iters": 0,
+   "decisions": 31,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 104,
+   "cem_iters": 60,
+   "decisions": 21,
+   "planned": 6
+  },
+  "vgate": {
+   "success": true,
+   "steps": 63,
+   "cem_iters": 30,
+   "decisions": 13,
+   "planned": 3
+  }
+ },
+ "1381": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": true,
+   "steps": 52,
+   "cem_iters": 110,
+   "decisions": 11,
+   "planned": 11
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 150,
+   "decisions": 40,
+   "planned": 15
+  },
+  "vgate": {
+   "success": true,
+   "steps": 68,
+   "cem_iters": 50,
+   "decisions": 14,
+   "planned": 5
+  }
+ },
+ "1382": {
+  "vpolicy": {
+   "success": true,
+   "steps": 68,
+   "cem_iters": 0,
+   "decisions": 14,
+   "planned": 0
+  },
+  "veric": {
+   "success": true,
+   "steps": 66,
+   "cem_iters": 140,
+   "decisions": 14,
+   "planned": 14
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 75,
+   "cem_iters": 150,
+   "decisions": 15,
+   "planned": 15
+  },
+  "vrand": {
+   "success": true,
+   "steps": 69,
+   "cem_iters": 40,
+   "decisions": 14,
+   "planned": 4
+  },
+  "vgate": {
+   "success": true,
+   "steps": 65,
+   "cem_iters": 30,
+   "decisions": 13,
+   "planned": 3
+  }
+ },
+ "1383": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 87,
+   "cem_iters": 180,
+   "decisions": 18,
+   "planned": 18
+  },
+  "vrand": {
+   "success": true,
+   "steps": 131,
+   "cem_iters": 100,
+   "decisions": 27,
+   "planned": 10
+  },
+  "vgate": {
+   "success": true,
+   "steps": 151,
+   "cem_iters": 40,
+   "decisions": 31,
+   "planned": 4
+  }
+ },
+ "1384": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 147,
+   "cem_iters": 110,
+   "decisions": 30,
+   "planned": 11
+  },
+  "vgate": {
+   "success": true,
+   "steps": 64,
+   "cem_iters": 30,
+   "decisions": 13,
+   "planned": 3
+  }
+ },
+ "1385": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 140,
+   "decisions": 40,
+   "planned": 14
+  },
+  "vgate": {
+   "success": true,
+   "steps": 71,
+   "cem_iters": 50,
+   "decisions": 15,
+   "planned": 5
+  }
+ },
+ "1386": {
+  "vpolicy": {
+   "success": true,
+   "steps": 72,
+   "cem_iters": 0,
+   "decisions": 15,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 148,
+   "cem_iters": 70,
+   "decisions": 30,
+   "planned": 7
+  },
+  "vgate": {
+   "success": true,
+   "steps": 71,
+   "cem_iters": 40,
+   "decisions": 15,
+   "planned": 4
+  }
+ },
+ "1387": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 124,
+   "cem_iters": 250,
+   "decisions": 25,
+   "planned": 25
+  },
+  "vrand": {
+   "success": true,
+   "steps": 119,
+   "cem_iters": 70,
+   "decisions": 24,
+   "planned": 7
+  },
+  "vgate": {
+   "success": true,
+   "steps": 64,
+   "cem_iters": 30,
+   "decisions": 13,
+   "planned": 3
+  }
+ },
+ "1388": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 172,
+   "cem_iters": 350,
+   "decisions": 35,
+   "planned": 35
+  },
+  "vrand": {
+   "success": true,
+   "steps": 76,
+   "cem_iters": 60,
+   "decisions": 16,
+   "planned": 6
+  },
+  "vgate": {
+   "success": true,
+   "steps": 63,
+   "cem_iters": 40,
+   "decisions": 13,
+   "planned": 4
+  }
+ },
+ "1389": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 144,
+   "cem_iters": 80,
+   "decisions": 29,
+   "planned": 8
+  },
+  "vgate": {
+   "success": true,
+   "steps": 107,
+   "cem_iters": 40,
+   "decisions": 22,
+   "planned": 4
+  }
+ },
+ "2380": {
+  "vpolicy": {
+   "success": true,
+   "steps": 72,
+   "cem_iters": 0,
+   "decisions": 15,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 160,
+   "decisions": 40,
+   "planned": 16
+  },
+  "vgate": {
+   "success": true,
+   "steps": 75,
+   "cem_iters": 40,
+   "decisions": 15,
+   "planned": 4
+  }
+ },
+ "2381": {
+  "vpolicy": {
+   "success": true,
+   "steps": 152,
+   "cem_iters": 0,
+   "decisions": 31,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 170,
+   "cem_iters": 130,
+   "decisions": 34,
+   "planned": 13
+  },
+  "vgate": {
+   "success": true,
+   "steps": 65,
+   "cem_iters": 40,
+   "decisions": 13,
+   "planned": 4
+  }
+ },
+ "2382": {
+  "vpolicy": {
+   "success": true,
+   "steps": 104,
+   "cem_iters": 0,
+   "decisions": 21,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 106,
+   "cem_iters": 90,
+   "decisions": 22,
+   "planned": 9
+  },
+  "vgate": {
+   "success": true,
+   "steps": 64,
+   "cem_iters": 40,
+   "decisions": 13,
+   "planned": 4
+  }
+ },
+ "2383": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 64,
+   "cem_iters": 60,
+   "decisions": 13,
+   "planned": 6
+  },
+  "vgate": {
+   "success": true,
+   "steps": 64,
+   "cem_iters": 40,
+   "decisions": 13,
+   "planned": 4
+  }
+ },
+ "2384": {
+  "vpolicy": {
+   "success": true,
+   "steps": 193,
+   "cem_iters": 0,
+   "decisions": 39,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 179,
+   "cem_iters": 360,
+   "decisions": 36,
+   "planned": 36
+  },
+  "vrand": {
+   "success": true,
+   "steps": 66,
+   "cem_iters": 60,
+   "decisions": 14,
+   "planned": 6
+  },
+  "vgate": {
+   "success": true,
+   "steps": 61,
+   "cem_iters": 40,
+   "decisions": 13,
+   "planned": 4
+  }
+ },
+ "2385": {
+  "vpolicy": {
+   "success": true,
+   "steps": 191,
+   "cem_iters": 0,
+   "decisions": 39,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 150,
+   "decisions": 40,
+   "planned": 15
+  },
+  "vgate": {
+   "success": true,
+   "steps": 60,
+   "cem_iters": 40,
+   "decisions": 12,
+   "planned": 4
+  }
+ },
+ "2386": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 181,
+   "cem_iters": 130,
+   "decisions": 37,
+   "planned": 13
+  },
+  "vgate": {
+   "success": true,
+   "steps": 70,
+   "cem_iters": 40,
+   "decisions": 14,
+   "planned": 4
+  }
+ },
+ "2387": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 65,
+   "cem_iters": 130,
+   "decisions": 13,
+   "planned": 13
+  },
+  "vrand": {
+   "success": true,
+   "steps": 160,
+   "cem_iters": 80,
+   "decisions": 32,
+   "planned": 8
+  },
+  "vgate": {
+   "success": true,
+   "steps": 111,
+   "cem_iters": 40,
+   "decisions": 23,
+   "planned": 4
+  }
+ },
+ "2388": {
+  "vpolicy": {
+   "success": true,
+   "steps": 145,
+   "cem_iters": 0,
+   "decisions": 29,
+   "planned": 0
+  },
+  "veric": {
+   "success": true,
+   "steps": 145,
+   "cem_iters": 290,
+   "decisions": 29,
+   "planned": 29
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 120,
+   "decisions": 40,
+   "planned": 12
+  },
+  "vgate": {
+   "success": true,
+   "steps": 62,
+   "cem_iters": 40,
+   "decisions": 13,
+   "planned": 4
+  }
+ },
+ "2389": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 140,
+   "decisions": 40,
+   "planned": 14
+  },
+  "vgate": {
+   "success": true,
+   "steps": 65,
+   "cem_iters": 30,
+   "decisions": 13,
+   "planned": 3
+  }
+ },
+ "3380": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 152,
+   "cem_iters": 310,
+   "decisions": 31,
+   "planned": 31
+  },
+  "vrand": {
+   "success": true,
+   "steps": 173,
+   "cem_iters": 100,
+   "decisions": 35,
+   "planned": 10
+  },
+  "vgate": {
+   "success": true,
+   "steps": 187,
+   "cem_iters": 90,
+   "decisions": 38,
+   "planned": 9
+  }
+ },
+ "3381": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": true,
+   "steps": 154,
+   "cem_iters": 310,
+   "decisions": 31,
+   "planned": 31
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 120,
+   "decisions": 40,
+   "planned": 12
+  },
+  "vgate": {
+   "success": true,
+   "steps": 65,
+   "cem_iters": 40,
+   "decisions": 13,
+   "planned": 4
+  }
+ },
+ "3382": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": true,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 62,
+   "cem_iters": 130,
+   "decisions": 13,
+   "planned": 13
+  },
+  "vrand": {
+   "success": true,
+   "steps": 131,
+   "cem_iters": 110,
+   "decisions": 27,
+   "planned": 11
+  },
+  "vgate": {
+   "success": true,
+   "steps": 101,
+   "cem_iters": 50,
+   "decisions": 21,
+   "planned": 5
+  }
+ },
+ "3383": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": true,
+   "steps": 62,
+   "cem_iters": 130,
+   "decisions": 13,
+   "planned": 13
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 125,
+   "cem_iters": 250,
+   "decisions": 25,
+   "planned": 25
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 130,
+   "decisions": 40,
+   "planned": 13
+  },
+  "vgate": {
+   "success": true,
+   "steps": 100,
+   "cem_iters": 40,
+   "decisions": 20,
+   "planned": 4
+  }
+ },
+ "3384": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 120,
+   "decisions": 40,
+   "planned": 12
+  },
+  "vgate": {
+   "success": true,
+   "steps": 81,
+   "cem_iters": 40,
+   "decisions": 17,
+   "planned": 4
+  }
+ },
+ "3385": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 63,
+   "cem_iters": 40,
+   "decisions": 13,
+   "planned": 4
+  },
+  "vgate": {
+   "success": true,
+   "steps": 62,
+   "cem_iters": 40,
+   "decisions": 13,
+   "planned": 4
+  }
+ },
+ "3386": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": true,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 110,
+   "decisions": 40,
+   "planned": 11
+  },
+  "vgate": {
+   "success": true,
+   "steps": 105,
+   "cem_iters": 40,
+   "decisions": 21,
+   "planned": 4
+  }
+ },
+ "3387": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 130,
+   "decisions": 40,
+   "planned": 13
+  },
+  "vgate": {
+   "success": true,
+   "steps": 73,
+   "cem_iters": 50,
+   "decisions": 15,
+   "planned": 5
+  }
+ },
+ "3388": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": true,
+   "steps": 105,
+   "cem_iters": 210,
+   "decisions": 21,
+   "planned": 21
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 120,
+   "cem_iters": 240,
+   "decisions": 24,
+   "planned": 24
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 140,
+   "decisions": 40,
+   "planned": 14
+  },
+  "vgate": {
+   "success": true,
+   "steps": 72,
+   "cem_iters": 40,
+   "decisions": 15,
+   "planned": 4
+  }
+ },
+ "3389": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": true,
+   "steps": 168,
+   "cem_iters": 340,
+   "decisions": 34,
+   "planned": 34
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 100,
+   "decisions": 40,
+   "planned": 10
+  },
+  "vgate": {
+   "success": true,
+   "steps": 65,
+   "cem_iters": 30,
+   "decisions": 13,
+   "planned": 3
+  }
+ },
+ "4380": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 130,
+   "decisions": 40,
+   "planned": 13
+  },
+  "vgate": {
+   "success": true,
+   "steps": 76,
+   "cem_iters": 60,
+   "decisions": 16,
+   "planned": 6
+  }
+ },
+ "4381": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 140,
+   "decisions": 40,
+   "planned": 14
+  },
+  "vgate": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 240,
+   "decisions": 40,
+   "planned": 24
+  }
+ },
+ "4382": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 186,
+   "cem_iters": 110,
+   "decisions": 38,
+   "planned": 11
+  },
+  "vgate": {
+   "success": true,
+   "steps": 87,
+   "cem_iters": 80,
+   "decisions": 18,
+   "planned": 8
+  }
+ },
+ "4383": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 141,
+   "cem_iters": 290,
+   "decisions": 29,
+   "planned": 29
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 170,
+   "decisions": 40,
+   "planned": 17
+  },
+  "vgate": {
+   "success": true,
+   "steps": 187,
+   "cem_iters": 230,
+   "decisions": 38,
+   "planned": 23
+  }
+ },
+ "4384": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 80,
+   "decisions": 40,
+   "planned": 8
+  },
+  "vgate": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  }
+ },
+ "4385": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 90,
+   "cem_iters": 100,
+   "decisions": 18,
+   "planned": 10
+  },
+  "vgate": {
+   "success": true,
+   "steps": 84,
+   "cem_iters": 90,
+   "decisions": 17,
+   "planned": 9
+  }
+ },
+ "4386": {
+  "vpolicy": {
+   "success": true,
+   "steps": 188,
+   "cem_iters": 0,
+   "decisions": 38,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 149,
+   "cem_iters": 300,
+   "decisions": 30,
+   "planned": 30
+  },
+  "vrand": {
+   "success": true,
+   "steps": 160,
+   "cem_iters": 80,
+   "decisions": 32,
+   "planned": 8
+  },
+  "vgate": {
+   "success": true,
+   "steps": 116,
+   "cem_iters": 70,
+   "decisions": 24,
+   "planned": 7
+  }
+ },
+ "4387": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 110,
+   "decisions": 40,
+   "planned": 11
+  },
+  "vgate": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 90,
+   "decisions": 40,
+   "planned": 9
+  }
+ },
+ "4388": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 170,
+   "decisions": 40,
+   "planned": 17
+  },
+  "vgate": {
+   "success": true,
+   "steps": 121,
+   "cem_iters": 120,
+   "decisions": 25,
+   "planned": 12
+  }
+ },
+ "4389": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 68,
+   "cem_iters": 140,
+   "decisions": 14,
+   "planned": 14
+  },
+  "vrand": {
+   "success": true,
+   "steps": 99,
+   "cem_iters": 50,
+   "decisions": 20,
+   "planned": 5
+  },
+  "vgate": {
+   "success": true,
+   "steps": 183,
+   "cem_iters": 280,
+   "decisions": 37,
+   "planned": 28
+  }
+ },
+ "5380": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 100,
+   "decisions": 40,
+   "planned": 10
+  },
+  "vgate": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 90,
+   "decisions": 40,
+   "planned": 9
+  }
+ },
+ "5381": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 160,
+   "decisions": 40,
+   "planned": 16
+  },
+  "vgate": {
+   "success": true,
+   "steps": 105,
+   "cem_iters": 120,
+   "decisions": 21,
+   "planned": 12
+  }
+ },
+ "5382": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 172,
+   "cem_iters": 90,
+   "decisions": 35,
+   "planned": 9
+  },
+  "vgate": {
+   "success": true,
+   "steps": 127,
+   "cem_iters": 110,
+   "decisions": 26,
+   "planned": 11
+  }
+ },
+ "5383": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 150,
+   "cem_iters": 110,
+   "decisions": 30,
+   "planned": 11
+  },
+  "vgate": {
+   "success": true,
+   "steps": 178,
+   "cem_iters": 260,
+   "decisions": 36,
+   "planned": 26
+  }
+ },
+ "5384": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 100,
+   "decisions": 40,
+   "planned": 10
+  },
+  "vgate": {
+   "success": true,
+   "steps": 70,
+   "cem_iters": 40,
+   "decisions": 14,
+   "planned": 4
+  }
+ },
+ "5385": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 80,
+   "decisions": 40,
+   "planned": 8
+  },
+  "vgate": {
+   "success": true,
+   "steps": 121,
+   "cem_iters": 70,
+   "decisions": 25,
+   "planned": 7
+  }
+ },
+ "5386": {
+  "vpolicy": {
+   "success": true,
+   "steps": 150,
+   "cem_iters": 0,
+   "decisions": 30,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": true,
+   "steps": 72,
+   "cem_iters": 50,
+   "decisions": 15,
+   "planned": 5
+  },
+  "vgate": {
+   "success": true,
+   "steps": 80,
+   "cem_iters": 90,
+   "decisions": 16,
+   "planned": 9
+  }
+ },
+ "5387": {
+  "vpolicy": {
+   "success": true,
+   "steps": 108,
+   "cem_iters": 0,
+   "decisions": 22,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 70,
+   "cem_iters": 140,
+   "decisions": 14,
+   "planned": 14
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 140,
+   "decisions": 40,
+   "planned": 14
+  },
+  "vgate": {
+   "success": true,
+   "steps": 99,
+   "cem_iters": 100,
+   "decisions": 20,
+   "planned": 10
+  }
+ },
+ "5388": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 180,
+   "decisions": 40,
+   "planned": 18
+  },
+  "vgate": {
+   "success": true,
+   "steps": 101,
+   "cem_iters": 120,
+   "decisions": 21,
+   "planned": 12
+  }
+ },
+ "5389": {
+  "vpolicy": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 0,
+   "decisions": 40,
+   "planned": 0
+  },
+  "veric": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 400,
+   "decisions": 40,
+   "planned": 40
+  },
+  "vplanall": {
+   "success": true,
+   "steps": 140,
+   "cem_iters": 280,
+   "decisions": 28,
+   "planned": 28
+  },
+  "vrand": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 140,
+   "decisions": 40,
+   "planned": 14
+  },
+  "vgate": {
+   "success": false,
+   "steps": 200,
+   "cem_iters": 50,
+   "decisions": 40,
+   "planned": 5
+  }
+ }
+}

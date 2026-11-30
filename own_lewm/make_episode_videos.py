@@ -18,6 +18,7 @@ ap.add_argument('root'); ap.add_argument('out')
 ap.add_argument('--configs', nargs='+', required=True, help='dir=Label pairs, in display order')
 ap.add_argument('--fps', type=int, default=20)
 ap.add_argument('--hold', type=int, default=30, help='frames to hold the final frame')
+ap.add_argument('--upscale', type=int, default=1, help='nearest-neighbour upscale of the render (for 192 px renders)')
 a = ap.parse_args()
 CFG = [c.split('=', 1) for c in a.configs]
 
@@ -39,31 +40,35 @@ PLAN, SKIP, OK, BAD, INK, BG = (230, 120, 20), (120, 120, 120), (30, 150, 70), (
 
 def annotate(ep, label):
     hi, iters, succ = ep['hi'], ep['iters'], bool(ep['success'])
-    n, S = len(hi), hi.shape[1]
+    if a.upscale > 1:
+        hi = hi.repeat(a.upscale, axis=1).repeat(a.upscale, axis=2)
+    n, S, H = len(hi), hi.shape[1], 96
     goal = Image.fromarray(ep['goal']).resize((S // 4, S // 4), Image.NEAREST) if 'goal' in ep else None
     cum = np.concatenate([[0], np.cumsum(iters)])
     out = []
     for i in range(n):
         d = max(0, (i - 1) // 5); d = min(d, len(iters) - 1)
         planned = iters[d] > 0
-        im = Image.new('RGB', (S, S + 74), BG)
-        im.paste(Image.fromarray(hi[i]), (0, 74))
+        im = Image.new('RGB', (S, S + H), BG)
+        im.paste(Image.fromarray(hi[i]), (0, H))
         dr = ImageDraw.Draw(im)
         dr.text((8, 6), label, font=F1, fill=INK)
+        dr.text((8, 34), f'step {i}   |   CEM iterations so far: {int(cum[d + 1] if planned else cum[d])}', font=F2,
+                fill=(90, 90, 90))
         tag = f'CEM planning ({iters[d]} iters)' if planned else 'policy action, no planning'
-        dr.rectangle([0, 36, S, 72], fill=PLAN if planned else (225, 225, 222))
-        dr.text((8, 44), tag, font=F2, fill=(255, 255, 255) if planned else (70, 70, 70))
-        dr.text((S - 8, 10), f'step {i} | CEM iters {int(cum[d + 1] if planned else cum[d])}', font=F2, fill=(70, 70, 70),
-                anchor='ra')
+        dr.rectangle([0, 58, S, H - 2], fill=PLAN if planned else (225, 225, 222))
+        dr.text((8, 66), tag, font=F2, fill=(255, 255, 255) if planned else (70, 70, 70))
         if goal is not None:
-            im.paste(goal, (S - goal.width - 4, 78)); dr.rectangle([S - goal.width - 5, 77, S - 4, 78 + goal.height], outline=INK)
-            dr.text((S - goal.width // 2 - 4, 80 + goal.height), 'goal', font=F2, fill=INK, anchor='ma')
+            im.paste(goal, (S - goal.width - 4, H + 4))
+            dr.rectangle([S - goal.width - 5, H + 3, S - 4, H + 4 + goal.height], outline=INK)
+            dr.text((S - goal.width // 2 - 4, H + 6 + goal.height), 'goal', font=F2, fill=(255, 255, 255), anchor='ma')
         out.append(np.asarray(im))
     last = Image.fromarray(out[-1]).copy(); dr = ImageDraw.Draw(last)
     msg = 'SUCCESS' if succ else 'FAILED (time limit)'
     w = dr.textlength(msg, font=F1)
-    dr.rectangle([S / 2 - w / 2 - 10, S / 2 + 40, S / 2 + w / 2 + 10, S / 2 + 74], fill=OK if succ else BAD)
-    dr.text((S / 2, S / 2 + 44), msg, font=F1, fill=(255, 255, 255), anchor='ma')
+    y = H + S - 56
+    dr.rectangle([S / 2 - w / 2 - 12, y, S / 2 + w / 2 + 12, y + 36], fill=OK if succ else BAD)
+    dr.text((S / 2, y + 6), msg, font=F1, fill=(255, 255, 255), anchor='ma')
     out += [np.asarray(last)] * a.hold
     return out
 
