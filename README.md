@@ -3,6 +3,11 @@
 MIT 6.4212 final project (Fall 2026). Can a hierarchical planner solve long-horizon (200-step) pick-and-place from
 pixels on OGBench `visual-cube-single`?
 
+> **Final report: start with [`FINAL_REPORT_BRIEF.md`](FINAL_REPORT_BRIEF.md).** It covers the image policy, learned
+> waypoints and the learned "where and when to plan" decisions (phase detectors + score gate), with every number the
+> report should use. Latent-policy results are set aside in [`SIDE_RESULTS_latent_policy.md`](SIDE_RESULTS_latent_policy.md).
+> The rest of this README is the original proof of concept (oracle waypoints, up to 23%).
+
 **The hierarchy:**
 - **High level:** a waypoint generator proposes a latent subgoal 5 or 10 steps ahead.
 - **Low level:** CEM in [LeWM](https://arxiv.org/abs/2603.19312) latent space picks the action chunk whose predicted
