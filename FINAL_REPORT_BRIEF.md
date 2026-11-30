@@ -18,7 +18,7 @@ report should use, how each was measured, what is and is not new, and the caveat
   - score gate 90.3%;
   - random gate at the same planning rate 43.7%;
   - planning at every decision 28.0%, at 5.5× the gate's CEM iterations.
-- **Still running:** a reduced two-cube run (section 5.8), marked "PENDING" until filled in.
+- **Second environment (two cubes):** negative. Best 8% (a policy alone); planning everywhere 0–3% (section 5.8).
 - **Long-form record:** `own_lewm/results/compute/README.md` (Updates 1–10) has every run and test in detail. This brief
   is self-contained; the README is for checking.
 
@@ -184,7 +184,7 @@ in place.
 | Waypoint sample averaging (1 → 32 samples) and the gripper fix | Shaurya | established (section 5.5) |
 | Waypoint model trained on nearby goals (the largest gain) | Shaurya | established: the pre-registered test was goals within 100 vs Eric's model; 50 steps was then selected as the best of four windows and replicated on all blocks (section 5.3) |
 | The score gate: when (and where) to plan | Shaurya | pre-registered twice: vs random +21 (batch W) and +47 (batch Z); vs plan everywhere +62 (batch Z) |
-| Second environment replication | Shaurya | negative: 0% on two cubes (section 5.8) |
+| Second environment replication | Shaurya | negative: at most 8% on two cubes, and planning does not help there (section 5.8) |
 | Report | Lovick | in progress |
 
 ---
@@ -415,7 +415,25 @@ Retraining the image policy on near goals, as for the waypoint model (`train_pol
   - a mixed-goal policy alone;
   - planning everywhere with 50-step and with goal-anywhere waypoints.
 
-  Results: PENDING.
+  - Held phase for the plan-everywhere rows came from the simulator (a privileged upper bound), because the learned held
+    detector had nothing to learn from when calibration never lifted a cube.
+
+  | Controller (test blocks 0/40/60, 300 episodes each) | Success | Task 1 | Tasks 2–5 | CEM iters / episode |
+  |---|---|---|---|---|
+  | Image policy alone (Eric's recipe) | 2.0% (6) | 4/60 | 2/240 | 0 |
+  | Mixed-goal image policy alone | **8.0% (24)** | 21/60 | 3/240 | 0 |
+  | Plan everywhere, 50-step waypoints | 0.0% (0) | 0/60 | 0/240 | 1000 |
+  | Plan everywhere, goal-anywhere waypoints | 3.0% (9) | 7/60 | 2/240 | 987 |
+
+  - **Paired tests (exact McNemar):** mixed policy vs Eric's policy 23 vs 5 (p < 0.001); goal-anywhere vs 50-step
+    waypoints 9 vs 0 (p = 0.004); planning with goal-anywhere waypoints vs the policy alone 9 vs 6 (p = 0.61, no
+    difference); mixed policy vs the best planner 22 vs 7 (p = 0.008).
+  - **Where it fails (furthest phase reached):** planning with 50-step waypoints never lifts a cube (164 episodes stop
+    at approach, 136 at grasp), matching the calibration. The policies and the goal-anywhere planner do lift: most
+    episodes end in carry or place, then time out.
+  - **The single-cube ordering reverses:** 50-step waypoints were the largest single-cube gain but are the worst here,
+    and planning adds nothing over the policy. Nearly all successes are on task 1, the easiest task; tasks 2–5 are
+    at most 3 of 240.
 - **For the report:** state this as a limitation. The ingredients the method relies on (an image policy that reliably
   grasps, waypoints that carry the task) do not transfer to two cubes at this data and training scale. OGBench
   reports low success for goal-conditioned BC on cube-double too (check the exact numbers in the OGBench paper before
@@ -468,7 +486,7 @@ final claims.
    - the waypoint-disagreement gate reduces to a phase rule;
    - a better image policy alone (70–74%) does not make the full system better;
    - planning two chunks ahead hurts;
-   - two cubes: 0%.
+   - two cubes: at most 8% (a policy alone); planning everywhere 0–3%, no better than the policy.
 
 **Do not claim:** a new architecture, a new world model, or state-of-the-art on OGBench. Our protocol (official
 200-step tasks from pixels, unlabelled play data) is harder than LeWM's 50-step near-goal Cube protocol, so numbers are
