@@ -11,6 +11,28 @@ code review. Update 6 is which policy to pair with the 50-step waypoints. Update
 finding. Update 4 corrects two Update 3 claims: the lost fallback did not replicate (P2), and the "waypoint quality
 is the largest gap" framing is replaced by the goal-horizon finding of Update 5.
 
+## Update 11: batch Z2, strong baselines, a second CEM seed and waypoint × gate (300 episodes, 2026-12-01)
+
+`jobs_cudaZ2.txt`, pre-registered (commit `bef71f4`) on batch Z's episodes 380–439, final-method settings (gripper
+always copied, K = 10, 32 waypoint samples). One RTX 4090, about 25 minutes of runs. Paired against batch Z's `zgate`.
+
+| Row | Success | Iters / ep | vs zgate (row only vs gate only) |
+|---|---|---|---|
+| `z2gate_s1` score gate, `--torch-seed 1` | 89.7% | 62 | 15 vs 17, p = 0.86 |
+| `z2held` plan only while held (simulator phase) | 91.3% | 90 | 17 vs 14, p = 0.72, +1.0 [−2.7, 4.7] |
+| `z2nearheld` plan near or while held (simulator phase, `--rule phase --phase-iters 10 10 0`) | 80.7% | 146 | 17 vs 46, p = 0.0003 |
+| `z2rand_s1` random gate p = 0.32, `--torch-seed 1` | 39.0% | 106 | 4 vs 158 |
+| `z2policy` image policy alone | 16.7% | 0 | 1 vs 222 |
+| `z2ericgate` Eric's waypoints + gate | 50.0% | 70 | 8 vs 129 |
+| `z2ericplanall` Eric's waypoints, plan everywhere | 33.0% | 350 | 3 vs 175 |
+
+- H3 (gate within 3 points of each privileged rule, fewer iterations): point estimates yes; vs plan-while-held the CI
+  reaches −4.7 from the gate's side.
+- H4 (gate beats random, second seed): 158 vs 6, p < 10⁻³⁸, +50.7 [44.7, 56.7].
+- Eric's waypoints: gate vs plan everywhere 85 vs 34, p < 10⁻⁵ (+17.0). 50-step vs Eric's waypoints under planning
+  everywhere: 50 vs 65, p = 0.19 (n.s.).
+- Compact per-episode results are merged into `../compute_cuda/compact_cuda.json` (keys `z2*`).
+
 ## Update 10: report framing, where-to-plan check (batch Y) and the second environment (batch X)
 
 **Framing for the final report (agreed with Eric, 2026-11-30).** The report covers:

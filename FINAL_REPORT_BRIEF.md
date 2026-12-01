@@ -19,8 +19,13 @@ report should use, how each was measured, what is and is not new, and the caveat
   - score gate 90.3%;
   - random gate at the same planning rate 43.7%;
   - planning at every decision 28.0%, at 5.5× the gate's CEM iterations.
+- **Strong baselines and a second CEM seed (pre-registered, batch Z2, same 300 episodes, section 5.1):**
+  - the gate matches a rule that plans only while the simulator says the cube is held (90.3% vs 91.3%, n.s.) with 28%
+    fewer CEM iterations and without seeing the phase;
+  - it beats a rule that plans near the cube or while held (80.7%) by 9.7 points;
+  - with a second CEM seed: gate 89.7% vs random gate 39.0%.
 - **Second environment (two cubes):** negative. Best 8% (a policy alone); planning everywhere 0–3% (section 5.8).
-- **Long-form record:** `own_lewm/results/compute/README.md` (Updates 1–10) has every run and test in detail. This brief
+- **Long-form record:** `own_lewm/results/compute/README.md` (Updates 1–11) has every run and test in detail. This brief
   is self-contained; the README is for checking.
 
 ---
@@ -222,6 +227,55 @@ matters.
   batch Y, where CEM could also search the gripper except while the cube was held, vs 28.0% here. The gate rarely plans
   during the grasp, so the rule does not matter for it: a run with batch Y's rule gave the same 90.3% (18 vs 18).
 
+**Batch Z2: strong baselines, a second CEM seed and the waypoint × gate 2×2** (`own_lewm/jobs_cudaZ2.txt`,
+pre-registered 2026-12-01, commit `bef71f4`). It uses the same episodes 380–439 as batch Z, so every row is paired with
+batch Z's rows, and the same final-method settings: gripper always copied from the policy, K = 10, 32 waypoint samples.
+The two privileged rows read the phase from the simulator, which the gate never sees; they are upper-bound baselines,
+not deployable methods.
+
+| Controller | Success [95% CI] | CEM iters / episode | Paired vs the score gate (batch Z, 90.3%) |
+|---|---|---|---|
+| **Score gate** (batch Z) | **90.3%** [86.5, 93.2] | **65** | |
+| Score gate, second CEM seed | 89.7% [85.7, 92.6] | 62 | 15 vs 17, p = 0.86, −0.7 [−4.3, 3.0] |
+| Privileged: plan only while the cube is held | 91.3% [87.6, 94.0] | 90 | 17 vs 14, p = 0.72, +1.0 [−2.7, 4.7] |
+| Privileged: plan near the cube or while held | 80.7% [75.8, 84.7] | 146 | 17 vs 46, p = 0.0003, −9.7 [−14.7, −4.7] |
+| Random gate p = 0.32, second CEM seed | 39.0% [33.7, 44.6] | 106 | 4 vs 158 |
+| Image policy alone (no waypoints, no CEM) | 16.7% [12.9, 21.3] | 0 | 1 vs 222 |
+| Eric's waypoints (goal anywhere) + score gate | 50.0% [44.4, 55.6] | 70 | 8 vs 129, p < 10⁻²⁸, −40.3 [−46.3, −34.0] |
+| Eric's waypoints + plan at every decision | 33.0% [27.9, 38.5] | 350 | 3 vs 175 |
+
+"a vs b" counts episodes only that row solves vs only the score gate solves. Differences are row minus gate, with 95%
+paired bootstrap CIs.
+
+- **H3, the gate is within 3 points of each privileged rule with fewer CEM iterations: supported on the point
+  estimates, and the CI is only partly inside the margin.**
+  - Against "plan only while held", the gate is 1.0 point lower at 72% of the CEM iterations. The CI's lower end
+    (−4.7 from the gate's side) is past the 3-point margin, so report it as "matches", not as a non-inferiority proof.
+    The same comparison with the second gate seed gives 15 vs 20, p = 0.50, −1.7 [−5.3, 2.0].
+  - Against "plan near or held" the gate is better: +9.7 points with 44% of the iterations.
+  - **Planning near the cube hurts even with a perfect phase signal** (91.3% → 80.7% when near-cube decisions are
+    added). This is why the gate's near-cube skipping matters: it plans on 4% of them.
+- **H4, the gate beats the random gate with a second CEM seed: supported.** 89.7% vs 39.0%, 158 vs 6,
+  p < 10⁻³⁸, +50.7 [44.7, 56.7].
+- **Seed-to-seed spread:** the gate moves by 0.7 points between CEM seeds (90.3 → 89.7), and the random gate by 4.7
+  (43.7 → 39.0, p = 0.24).
+- **Image policy alone on these episodes: 16.7%.** This is the single policy-alone number to quote. The earlier blocks
+  gave 14.0–20.3%.
+- **Waypoint model × gate (exploratory 2×2, with batch Z's rows):**
+
+  | | Plan at every decision | Score gate |
+  |---|---|---|
+  | Eric's waypoints (goal anywhere) | 33.0% | 50.0% |
+  | **Waypoints on goals within 50** | 28.0% | **90.3%** |
+
+  - The gate helps with either waypoint model: +17.0 points with Eric's (85 vs 34, p < 10⁻⁵).
+  - The near-goal waypoints only pay off once the gate is on: +40.3 with the gate, −5.0 (n.s.) when planning
+    everywhere. Planning everywhere fails before the grasp with either model, so the waypoint quality never gets used.
+  - The threshold 66.1 was set for the 50-step model and was not re-tuned for Eric's, so its 50.0% may be a slight
+    underestimate.
+- **Wall-clock** in this batch is not comparable to batch Z's: 12 jobs of different cost shared one GPU. Within the
+  batch, decision time per episode was 4.3 s for the gate, 4.7 s for plan-while-held and 5.8 s for plan-near-or-held.
+
 ### 5.2 Score gate vs random gate, and vs always planning (pre-registered confirmation)
 
 Batch W (`own_lewm/jobs_cudaW.txt`): new episodes 320–379, 300 episodes per row. Thresholds were fixed beforehand
@@ -314,7 +368,7 @@ that controller.
 
 | Configuration | Success | Episodes |
 |---|---|---|
-| Image policy alone, task goal image (no waypoints, no planning) | 14.0% (test), 15.0% (test + fresh), 20.3% (320–379) | 300 / 600 / 300 |
+| Image policy alone, task goal image (no waypoints, no planning) | 14.0% (test), 15.0% (test + fresh), 20.3% (320–379), **16.7% (380–439, batch Z2; quote this one)** | 300 / 600 / 300 / 300 |
 | Waypoint controller, CEM never runs (policy chunk executed directly) | 15.0% | 200–259, 300 |
 | Waypoint controller with CEM | 89.7% | same 300 |
 
@@ -488,8 +542,9 @@ not directly comparable with papers using that protocol.
 
 - **One task family.** The two-cube replication failed at the system level (section 5.8), so every positive result
   here is on single-cube pick-and-place only.
-- **One CEM seed per row** except the three-seed check in section 5.3 and the repeated main configuration (1,800
-  episodes). A repeat of the same configuration moves by about ±2–4 points; paired tests account for this.
+- **One CEM seed per row** except the three-seed check in section 5.3, the repeated main configuration (1,800
+  episodes), and the gate and random gate in batch Z2 (two seeds each: gate 90.3 / 89.7%, random 43.7 / 39.0%). A
+  repeat of the same configuration moves by about ±2–5 points; paired tests account for this.
 - **Paired seeds are not exact repeats.** OGBench takes two unseeded random actions before rendering the goal image,
   so goal images differ slightly between runs of the same seed. This adds noise to paired tests but does not bias
   them.
@@ -497,11 +552,13 @@ not directly comparable with papers using that protocol.
   saves about 35% of decision time vs planning everywhere, and about 10% vs always planning within the planning
   phases (section 3.4).
 - **The gate's non-inferiority to always-planning** is shown on the pooled 600 episodes (post hoc), not by the single
-  pre-registered run's CI.
+  pre-registered run's CI. Against the privileged "plan only while held" rule (batch Z2) the gate is 1.0 point lower,
+  n.s., but the CI reaches −4.7: say "matches", not "non-inferior".
 - **The gate threshold** was fixed from earlier episodes, never from the episodes it is reported on. One threshold
   (66.1) was used for all main results; a sweep is in section 5.2.
 - **Earlier controller versions had a free-space detector and a held detector** (section 3.5). Several tables were
-  measured with them; the gate's result was shown not to depend on either.
+  measured with them; the gate's result was shown not to depend on either. Batch Z2 re-measures the strong
+  baselines (plan while held, plan near or held) with the final method's settings.
 - **The image policies see the task goal image, not the waypoint.** Section 5.6 shows that feeding near goal images
   helps. A generated near-goal image (SuSIE-style) or a policy that takes the latent waypoint is the general version,
   and is future work.
@@ -520,7 +577,9 @@ not directly comparable with papers using that protocol.
    - 3.3 the score gate.
 4. **Experiments:**
    - 4.1 protocol (section 2);
-   - 4.2 main result: score gate vs plan everywhere vs random (section 5.1), with the per-phase planning table;
+   - 4.2 main result: score gate vs random gate at matched planning rate (lead with this), vs the privileged
+     plan-while-held rule, and vs planning everywhere (section 5.1, batches Z and Z2), with the per-phase planning
+     table and the waypoint × gate 2×2;
    - 4.3 gate vs random across budgets and vs always planning (section 5.2): the success-vs-compute figure;
    - 4.4 why it works: guess cost by phase (section 5.4);
    - 4.5 waypoint goal horizon (section 5.3; line plot of success vs goal window: anywhere / 200 / 100 / 50 / 25);
