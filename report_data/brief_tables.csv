@@ -1,0 +1,50 @@
+brief_section,row,config,episode_blocks,n,success_pct,ci95_low,ci95_high,cem_iters_per_episode,brief_says,matches
+5.1 batch Z (headline),Score gate,zgate,380/400/420,300,90.3,86.5,93.2,64.6,90.3,1
+5.1 batch Z (headline),Random gate p=0.32,zrand,380/400/420,300,43.7,38.2,49.3,104.8,43.7,1
+5.1 batch Z (headline),Plan at every decision,zplanall,380/400/420,300,28.0,23.2,33.3,355.9,28.0,1
+5.1 batch Z (headline),Score gate + held detector,zgateheld,380/400/420,300,90.3,86.5,93.2,63.4,90.3,1
+5.1 batch Z2,"Score gate, second CEM seed",z2gate_s1,380/400/420,300,89.7,85.7,92.6,61.7,89.7,1
+5.1 batch Z2,Privileged: plan only while held,z2held,380/400/420,300,91.3,87.6,94.0,89.9,91.3,1
+5.1 batch Z2,Privileged: plan near or while held,z2nearheld,380/400/420,300,80.7,75.8,84.7,146.0,80.7,1
+5.1 batch Z2,"Random gate, second CEM seed",z2rand_s1,380/400/420,300,39.0,33.7,44.6,105.5,39.0,1
+5.1 batch Z2,Image policy alone,z2policy,380/400/420,300,16.7,12.9,21.3,0.0,16.7,1
+5.1 batch Z2,Eric's waypoints + score gate,z2ericgate,380/400/420,300,50.0,44.4,55.6,70.3,50.0,1
+5.1 batch Z2,Eric's waypoints + plan everywhere,z2ericplanall,380/400/420,300,33.0,27.9,38.5,349.8,33.0,1
+5.1 batch Y,Plan at every decision (held-detector gripper rule),yplanall,320/340/360,300,59.0,53.4,64.4,280.8,59.0,1
+5.1 batch Y,Score gate tau=66.1 (held-detector gripper rule),yplanallgate66,320/340/360,300,90.0,86.1,92.9,68.0,90.0,1
+5.1 batch Y,"Plan at every decision, test blocks",yplanall,0/40/60,300,57.3,51.7,62.8,284.0,57.3,1
+5.2 batch W,Always plan (free-space detector),flowg50rtpixfree10m32,320/340/360,300,90.3,86.5,93.2,128.6,90.3,1
+5.2 batch W,Score gate tau=66.1,ericgate66,320/340/360,300,90.0,86.1,92.9,68.4,90.0,1
+5.2 batch W,Random gate p=0.5,ericgaterand50,320/340/360,300,68.7,63.2,73.7,88.5,68.7,1
+5.2 batch W,Score gate tau=6.65,ericgate7,320/340/360,300,89.0,85.0,92.1,96.6,89.0,1
+5.2 batch W,Random gate p=0.75,ericgaterand75,320/340/360,300,84.0,79.4,87.7,111.4,84.0,1
+5.2 batch W,Score gate tau=274.7,ericgate275,320/340/360,300,81.7,76.9,85.6,45.7,81.7,1
+5.2 batch W,Random gate p=0.25,ericgaterand25,320/340/360,300,52.7,47.0,58.2,49.8,52.7,1
+5.2 batch W,Hand-written rule: plan only while held,ericgateheld,320/340/360,300,87.3,83.1,90.6,93.1,87.3,1
+5.2 exploratory,"Score gate tau=66.1, episodes 260-319",ericgate66,260/280/300,300,92.0,88.4,94.6,61.0,92.0,1
+5.2 exploratory,"Random gate p=0.5, episodes 260-319",ericgaterand,260/280/300,300,71.7,66.3,76.5,85.7,71.7,1
+5.3 goal horizon,"Eric's checkpoint (goal anywhere), test",flowpixfree10m32,0/40/60,300,55.7,50.0,61.2,188.1,55.7,1
+5.3 goal horizon,"Eric's checkpoint, fresh",flowpixfree10m32,80/100/120,300,59.0,53.4,64.4,187.0,59.0,1
+5.3 goal horizon,"Eric's checkpoint, untouched",flowpixfree10m32,140/160/180,300,55.0,49.3,60.5,183.3,55.0,1
+5.3 goal horizon,"Goal anywhere retrained, test",flowg0pixfree10m32,0/40/60,300,52.0,46.4,57.6,188.9,52.0,1
+5.3 goal horizon,"Goals within 200, test",flowg200pixfree10m32,0/40/60,300,72.0,66.7,76.8,162.8,72.0,1
+5.3 goal horizon,"Goals within 100, untouched (pre-registered)",flowg100pixfree10m32,140/160/180,300,83.0,78.3,86.8,146.5,83.0,1
+5.3 goal horizon,"Goals within 100, second training seed, test",flowg100s1pixfree10m32,0/40/60,300,81.7,76.9,85.6,153.4,81.7,1
+5.3 goal horizon,"Goals within 50, test",flowg50pixfree10m32,0/40/60,300,89.0,85.0,92.1,131.6,89.0,1
+5.3 goal horizon,"Goals within 50, untouched",flowg50pixfree10m32,140/160/180,300,87.3,83.1,90.6,127.9,87.3,1
+5.3 goal horizon,"Goals within 50 retrained (saved checkpoint), test",flowg50rtpixfree10m32,0/40/60,300,89.3,85.3,92.3,129.9,89.3,1
+5.3 goal horizon,"Goals within 25, test",flowg25pixfree10m32,0/40/60,300,84.7,80.2,88.3,125.3,84.7,1
+5.4 policy vs planning,"Image policy alone, test",fixed0,0/40/60,300,14.0,10.5,18.4,0.0,14.0,1
+5.4 policy vs planning,"Image policy alone, 320-379",ygcbcalone,320/340/360,300,20.3,16.2,25.2,0.0,20.3,1
+5.4 policy vs planning,"Waypoint controller, CEM never runs",flowg50rtnocempixfree10m32,200/220/240,300,15.0,11.4,19.5,0.0,15.0,1
+5.4 policy vs planning,Waypoint controller with CEM,flowg50rtpixfree10m32,200/220/240,300,89.7,85.7,92.6,128.6,89.7,1
+5.5 build ladder,Image policy alone,fixed0,0/40/60,300,14.0,10.5,18.4,0.0,14.0,1
+5.5 build ladder,Original hierarchy,flow10,0/40/60,300,9.0,6.3,12.8,385.3,9.0,1
+5.5 build ladder,+ gripper fix,flowgrip10,0/40/60,300,12.7,9.4,16.9,378.9,12.7,1
+5.5 build ladder,+ 8 waypoint samples,flowgrip10m8,0/40/60,300,34.0,28.9,39.5,344.2,34.0,1
+5.5 build ladder,+ 32 samples,flowgrip10m32,0/40/60,300,42.7,37.2,48.3,325.0,42.7,1
+5.5 build ladder,+ waypoints on goals within 50 (plan everywhere),yplanall,0/40/60,300,57.3,51.7,62.8,284.0,57.3,1
+5.5 build ladder,+ score gate (episodes 320-379),yplanallgate66,320/340/360,300,90.0,86.1,92.9,68.0,90.0,1
+5.6 policy variants,"Policy on goals within 50, alone, test",pol50alone,0/40/60,300,68.0,62.5,73.0,0.0,68.0,1
+5.6 policy variants,Image-only phase split,imgsplit,320/340/360,300,94.3,91.1,96.4,97.6,94.3,1
+5.6 policy variants,"Image-only phase split, CEM off",imgsplitnocem,320/340/360,300,71.3,66.0,76.2,0.0,71.3,1

@@ -6,6 +6,8 @@ pixels on OGBench `visual-cube-single`?
 > **Final report: start with [`FINAL_REPORT_BRIEF.md`](FINAL_REPORT_BRIEF.md).** It covers the image policy, learned
 > waypoints and the score gate (one world-model check of the policy's proposed action decides whether to plan; no
 > detectors), with every number the report should use. Latent-policy results are set aside in [`side_latent_policy/`](side_latent_policy/) (not part of the final report).
+> **Report data** (every episode of every run as CSV, each brief number traced to its config, paired tests):
+> [`report_data/`](report_data/).
 > **Video assets** (episode renders with and without the gate, charts, diagrams): [`video_assets/`](video_assets/).
 > The rest of this README is the original proof of concept (oracle waypoints, up to 23%).
 

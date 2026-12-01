@@ -25,6 +25,8 @@ report should use, how each was measured, what is and is not new, and the caveat
   - it beats a rule that plans near the cube or while held (80.7%) by 9.7 points;
   - with a second CEM seed: gate 89.7% vs random gate 39.0%.
 - **Second environment (two cubes):** negative. Best 8% (a policy alone); planning everywhere 0–3% (section 5.8).
+- **Analysis-ready data:** [`report_data/`](report_data/) has every episode of every run as CSV, each number in
+  section 5's tables recomputed from the episodes (`brief_tables.csv`), and the paired tests (`paired_tests.csv`).
 - **Long-form record:** `own_lewm/results/compute/README.md` (Updates 1–11) has every run and test in detail. This brief
   is self-contained; the README is for checking.
 
@@ -640,7 +642,7 @@ python closed_loop_budget.py --lewm ckpt/lewm.pt --gcbc ckpt/policy_chunk5.pt --
   --out cl_gate_ep320-339.json
 ```
 
-**What is in git (branch `results-for-eric`):** this brief; all code in `own_lewm/` (controller, training, analysis,
+**What is in git (branch `main`):** this brief; the analysis-ready tables in `report_data/`; all code in `own_lewm/` (controller, training, analysis,
 plotting and video scripts, pod runners); every job file with its pre-registration header; all per-episode results
 (`own_lewm/results/compute_cuda/compact_cuda.json`, the raw two-cube files in `compute_cudaX/`, the earlier local runs in
 `compute/`, and the full per-decision logs of batch Z2 in `compute_cuda/raw_z2/`) and figures; the pod launch scripts
