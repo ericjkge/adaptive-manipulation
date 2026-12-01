@@ -1,0 +1,35 @@
+# Batch Z2, PRE-REGISTERED 2026-12-01 before any run. Single cube, the same episodes as batch Z (380-439, blocks 380/400/420),
+# so every row is paired with batch Z's rows. closed_loop_budget.py md5 8e5ba7773f6a62d5f79dbc8724f1c330. Every row uses the final method's settings:
+# CEM always copies the policy's gripper (--policy-gripper always), K = 10 when CEM runs, 32 waypoint samples.
+# Purpose: close the gaps a reader would raise about batch Z.
+# PRIMARY H3 (strong baselines): the score gate (batch Z zgate, 90.3%) is within 3 points of each privileged-phase rule
+#   below and uses fewer CEM iterations. These rules read the phase from the simulator, which the gate never sees.
+#   z2held = plan only while the cube is lifted; z2nearheld = plan near the cube or while lifted, never in free space.
+#   Paired two-sided exact McNemar, difference with a 95% bootstrap CI; report CEM iterations per episode.
+# PRIMARY H4 (CEM seed): with a second CEM sampling seed (--torch-seed 1), the score gate again beats the random gate
+#   (p = 0.32), paired two-sided exact McNemar. Also report |zgate - z2gate_s1| as the seed-to-seed spread.
+# Exploratory: z2policy = image policy alone (no waypoints, no CEM) on these episodes, one baseline number.
+# Exploratory: Eric's original waypoint model (goal anywhere), 32 samples, with the gate (z2ericgate) and planning
+#   everywhere (z2ericplanall): a 2x2 of waypoint model x gate with batch Z's zgate / zplanall. The threshold 66.1 was
+#   set for the 50-step waypoints and is not re-tuned.
+z2held 380 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt --cem-gate held --held-from sim
+z2nearheld 380 --waypoints flow --flow-samples 32 --rule phase --phase-iters 10 10 0 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt
+z2gate_s1 380 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt --cem-gate cost --cem-gate-thresh 66.1 --torch-seed 1
+z2rand_s1 380 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt --cem-gate random --cem-gate-p 0.32 --torch-seed 1
+z2policy 380 --rule fixed --iters 0
+z2ericgate 380 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --cem-gate cost --cem-gate-thresh 66.1
+z2ericplanall 380 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/ckpt/own_lewm/waypoint_flow.pt
+z2held 400 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt --cem-gate held --held-from sim
+z2nearheld 400 --waypoints flow --flow-samples 32 --rule phase --phase-iters 10 10 0 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt
+z2gate_s1 400 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt --cem-gate cost --cem-gate-thresh 66.1 --torch-seed 1
+z2rand_s1 400 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt --cem-gate random --cem-gate-p 0.32 --torch-seed 1
+z2policy 400 --rule fixed --iters 0
+z2ericgate 400 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --cem-gate cost --cem-gate-thresh 66.1
+z2ericplanall 400 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/ckpt/own_lewm/waypoint_flow.pt
+z2held 420 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt --cem-gate held --held-from sim
+z2nearheld 420 --waypoints flow --flow-samples 32 --rule phase --phase-iters 10 10 0 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt
+z2gate_s1 420 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt --cem-gate cost --cem-gate-thresh 66.1 --torch-seed 1
+z2rand_s1 420 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/adaptive-manipulation/checkpoints/waypoint_flow_g50.pt --cem-gate random --cem-gate-p 0.32 --torch-seed 1
+z2policy 420 --rule fixed --iters 0
+z2ericgate 420 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/ckpt/own_lewm/waypoint_flow.pt --cem-gate cost --cem-gate-thresh 66.1
+z2ericplanall 420 --waypoints flow --flow-samples 32 --rule fixed --iters 10 --policy-gripper always --flow /workspace/ckpt/own_lewm/waypoint_flow.pt
