@@ -20,8 +20,8 @@ New renders made for the video, using the same controllers as the report.
 
 - **Files:**
   - `episodes/compare/<seed>.mp4`: all five controllers side by side on the same episode (1,944 × 480).
-  - `episodes/single/<controller>_<seed>.mp4`: one controller, one episode (384 × 480), for the 10 episodes where only
-    the score gate succeeds (all 250 singles were rendered; the rest are on Shaurya's machine).
+  - `episodes/single/<controller>_<seed>.mp4`: one controller, one episode (384 × 480), all 250 (50 episodes × 5
+    controllers).
   - `episodes/index.json`: per episode and controller, success, steps, CEM iterations and decisions planned.
   - `episodes/results/`: the full per-episode logs (`cl_v*.json`), including the gate cost at every decision.
 - **Overlay:** the bar under the title turns **orange when CEM is planning** this chunk and grey when the policy's

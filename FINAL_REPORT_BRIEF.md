@@ -643,8 +643,10 @@ python closed_loop_budget.py --lewm ckpt/lewm.pt --gcbc ckpt/policy_chunk5.pt --
 **What is in git (branch `results-for-eric`):** this brief; all code in `own_lewm/` (controller, training, analysis,
 plotting and video scripts, pod runners); every job file with its pre-registration header; all per-episode results
 (`own_lewm/results/compute_cuda/compact_cuda.json`, the raw two-cube files in `compute_cudaX/`, the earlier local runs in
-`compute/`) and figures; the new checkpoints (`checkpoints/`); the guide/primer media (`own_lewm/results/guide_media/`,
-without the raw frame arrays); and the video assets (`video_assets/`, see its README). The latent policy is separate, in
+`compute/`, and the full per-decision logs of batch Z2 in `compute_cuda/raw_z2/`) and figures; the pod launch scripts
+(`own_lewm/pod/`); the new checkpoints (`checkpoints/`; the world model, Eric's policy and Eric's waypoint model are on
+HF `ericjkge/ogb-cube`); the guide/primer media with the raw frame arrays (`own_lewm/results/guide_media/`); and the
+video assets (`video_assets/`, all 250 single-controller clips included, see its README). The latent policy is separate, in
 `side_latent_policy/`.
 
 ---

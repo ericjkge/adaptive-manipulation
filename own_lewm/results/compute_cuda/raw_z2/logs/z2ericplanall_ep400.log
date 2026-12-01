@@ -1,0 +1,53 @@
+/workspace/venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/workspace/venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/workspace/venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/workspace/venv/lib/python3.10/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+task 1: success 35%  mean iters/replan 10.00  (267s)
+task 2: success 25%  mean iters/replan 10.00  (537s)
+task 3: success 60%  mean iters/replan 10.00  (738s)
+task 4: success 30%  mean iters/replan 10.00  (939s)
+task 5: success 5%  mean iters/replan 10.00  (1084s)
+{
+ "success": 31.0,
+ "n": 100,
+ "per_task": {
+  "1": 35.0,
+  "2": 25.0,
+  "3": 60.0,
+  "4": 30.0,
+  "5": 5.0
+ },
+ "iters_per_replan": 10.0,
+ "rollouts_per_episode": 104490.0,
+ "plan_sec_per_episode": 9.579173758029938,
+ "replans_per_episode": 34.83,
+ "furthest_phase": {
+  "approach": 3,
+  "grasp": 23,
+  "lift": 5,
+  "carry": 36,
+  "place": 2,
+  "success": 31
+ },
+ "iters_by_phase": {
+  "free": 10.0,
+  "near": 10.0,
+  "held": 10.0
+ }
+}
+CLOSED_LOOP_DONE
+Exception ignored in: <function Renderer.__del__ at 0x7be6d0cdcc10>
+Traceback (most recent call last):
+  File "/workspace/venv/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 349, in __del__
+  File "/workspace/venv/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 338, in close
+  File "/workspace/venv/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 130, in free
+TypeError: 'NoneType' object is not callable
+Exception ignored in: <function GLContext.__del__ at 0x7be6d0cdc4c0>
+Traceback (most recent call last):
+  File "/workspace/venv/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 139, in __del__
+  File "/workspace/venv/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 130, in free
+TypeError: 'NoneType' object is not callable

@@ -1,0 +1,56 @@
++ export DEBIAN_FRONTEND=noninteractive
++ DEBIAN_FRONTEND=noninteractive
++ apt-get update -qq
+W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
++ apt-get install -y -qq git libegl1 libgl1 libglib2.0-0 libosmesa6 fonts-dejavu-core
+debconf: delaying package configuration, since apt-utils is not installed
++ pip install -q uv
++ git clone -q -b results-for-eric https://github.com/ericjkge/adaptive-manipulation.git
++ git clone -q https://github.com/lucas-maes/le-wm.git
++ git -C le-wm checkout -q 8edfeb3
++ uv venv -q -p 3.10 /workspace/venv
++ . /workspace/venv/bin/activate
+++ '[' -n x ']'
+++ '[' /workspace/venv/bin/activate = /workspace/go.sh ']'
+++ '[' false = true ']'
+++ deactivate nondestructive
+++ unset -f pydoc
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ hash -r
+++ '[' -z '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/workspace/venv
+++ '[' linux-gnu = cygwin ']'
+++ '[' linux-gnu = msys ']'
+++ export VIRTUAL_ENV
+++ '[' false = true ']'
+++ _OLD_VIRTUAL_PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/workspace/venv/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export PATH
+++ '[' x '!=' x ']'
++++ basename /workspace/venv
+++ VIRTUAL_ENV_PROMPT=venv
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv) '
+++ export PS1
+++ alias pydoc
+++ true
+++ hash -r
++ uv pip install -q -r adaptive-manipulation/official_lewm/requirements.lock.txt
++ python -
+lewm.pt own_lewm/lewm.pt
+policy_chunk5.pt own_lewm/policy_chunk5.pt
+waypoint_flow.pt own_lewm/waypoint_flow.pt
++ md5sum /workspace/ckpt/own_lewm/lewm.pt /workspace/ckpt/own_lewm/policy_chunk5.pt /workspace/ckpt/own_lewm/waypoint_flow.pt adaptive-manipulation/checkpoints/waypoint_flow_g50.pt
+ad6eff6eb17029fedac2c5a96b31f742  /workspace/ckpt/own_lewm/lewm.pt
+d43a4969249def743866f8d15684f360  /workspace/ckpt/own_lewm/policy_chunk5.pt
+5b95c86cdbeffff64436ba7ef8bcbf3a  /workspace/ckpt/own_lewm/waypoint_flow.pt
+6b9954fcec7af65d10d1538bbb4d233a  adaptive-manipulation/checkpoints/waypoint_flow_g50.pt
+8e5ba7773f6a62d5f79dbc8724f1c330  closed_loop_budget.py
+ad13468c4919d3233076c94e6dab404d  jobs_cudaZ2.txt
