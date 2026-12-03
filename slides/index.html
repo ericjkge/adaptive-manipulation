@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Should a Robot Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* 1600x900 slides on white paper, one claim per slide in a flared serif, figures in soft gray frames.
+   Chart colours follow the report: slate = score gate, sand = random gate, terracotta = oracle, gray = no gate. */
+:root {
+  --paper: #ffffff; --desk: #f1f1f0; --ink: #0b0b0c; --body: #2b2b2e; --soft: #55565b; --muted: #7a7b80;
+  --faint: #b4b5b9; --hair: #e7e7e5; --fill: #f4f4f3; --fill-2: #ebebe9;
+  --ours: #366380; --ours-d: #24455a; --rand: #e4b878; --rand-d: #925e2d; --orac: #b8643f; --orac-d: #7f4329;
+  --base: #bdbdbd; --base-d: #7a7a7a;
+  --display: "Faculty Glyphic", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --text: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --panel-shadow: 0 0 0 1px rgba(11,11,12,.05), 0 14px 36px rgba(11,11,12,.08), 0 2px 6px rgba(11,11,12,.04);
+  --pop: cubic-bezier(.34,1.45,.64,1); --ease: cubic-bezier(.2,.8,.2,1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: var(--desk); color: var(--body); font: 400 18px/1.5 var(--text);
+  letter-spacing: -.004em; -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
+p, h1, h2, h3, ol, ul, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+h1, h2, h3 { color: var(--ink); font-weight: 400; text-wrap: balance; }
+p { text-wrap: pretty; }
+b, strong { color: var(--ink); font-weight: 560; }
+img { display: block; max-width: 100%; }
+
+/* ---------- stage ---------- */
+.deck { position: fixed; left: 50%; top: 50%; width: 1600px; height: 900px; transform: translate(-50%,-50%) scale(var(--s,1)); }
+.slide { position: absolute; inset: 0; overflow: hidden; background: var(--paper); padding: 72px 96px 92px; display: flex;
+  flex-direction: column; visibility: hidden; opacity: 0; transition: opacity .35s ease, visibility 0s linear .35s; }
+.slide.active { visibility: visible; opacity: 1; transition: opacity .35s ease; }
+.foot { position: absolute; left: 96px; right: 96px; bottom: 34px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+
+.h2 { font: 400 58px/1.08 var(--display); letter-spacing: -.026em; max-width: 1240px; }
+.lede { font-size: 22px; line-height: 1.5; color: var(--soft); max-width: 820px; }
+.frame { background: var(--fill); border-radius: 24px; padding: 28px; }
+.panel { background: var(--paper); border-radius: 16px; box-shadow: var(--panel-shadow); }
+.split { display: grid; grid-template-columns: 560px minmax(0,1fr); gap: 64px; align-items: center; flex: 1; min-height: 0; }
+.split > * { min-width: 0; }
+.stack-text { display: grid; gap: 22px; align-content: center; }
+.note { font-size: 14px; color: var(--muted); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.9); } }
+
+/* fragments: [data-at] appear when the slide's step reaches them */
+.fx { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .6s var(--ease); }
+.fx.in { opacity: 1; transform: none; }
+
+/* ---------- cover ---------- */
+.cover { padding-top: 64px; padding-bottom: 64px; }
+.cover-main { flex: 1; display: grid; align-content: center; gap: 34px; }
+.hero { font: 400 92px/1.05 var(--display); letter-spacing: -.03em; max-width: 1340px; }
+.thumbs { display: inline-flex; vertical-align: -.06em; margin: 0 .1em 0 .12em; }
+.thumbs img { width: 76px; height: 76px; object-fit: cover; border-radius: 12px; image-rendering: pixelated;
+  box-shadow: 0 0 0 4px var(--paper), 0 6px 14px rgba(11,11,12,.18); }
+.thumbs img + img { margin-left: -22px; }
+.slide.active .thumbs img { animation: rise .7s var(--pop) backwards; animation-delay: calc(.25s + var(--i) * 80ms); }
+.cover .lede { font-size: 24px; max-width: 900px; }
+.cover-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.team { display: flex; gap: 48px; }
+.team li { display: grid; gap: 2px; font-size: 19px; }
+.team b { font-weight: 520; }
+.team span { color: var(--muted); }
+.event { font-size: 16px; color: var(--muted); text-align: right; line-height: 1.5; }
+
+/* ---------- motivation ---------- */
+.mot { flex: 1; display: grid; grid-template-rows: auto auto 1fr; gap: 36px; }
+.stages { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 14px; }
+.stage { background: var(--fill); border-radius: 16px; padding: 16px 18px 18px; display: grid; gap: 4px; }
+.stage .n { font: 400 15px/1 var(--mono); color: var(--muted); }
+.stage b { font: 400 26px/1.1 var(--display); letter-spacing: -.01em; }
+.stage span { font-size: 15px; color: var(--soft); }
+.slide.active .stage { animation: rise .6s var(--pop) backwards; animation-delay: calc(.15s + var(--i) * 90ms); }
+.ends { padding: 28px 32px 30px; display: grid; gap: 34px; align-content: center; }
+.ends-head { display: flex; justify-content: space-between; font-size: 14.5px; color: var(--muted); }
+.end-row { display: grid; grid-template-columns: 210px minmax(0,1fr) 320px; gap: 26px; align-items: center; }
+.end-row .who { font-size: 19px; color: var(--ink); font-weight: 520; }
+.end-row .who small { display: block; font-size: 14px; color: var(--muted); font-weight: 400; }
+.sbar { display: flex; height: 56px; border-radius: 10px; overflow: hidden; background: var(--fill); }
+.sbar i { font-style: normal; display: block; height: 100%; width: 0; transition: width 1s var(--ease); border-right: 2px solid var(--paper); position: relative; }
+.sbar i:last-child { border-right: 0; }
+.sbar i span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 15px; font-weight: 520; white-space: nowrap; color: var(--ink); }
+.sbar i.dk span { color: #fff; }
+.end-row .call { font: 400 22px/1.25 var(--display); color: var(--ink); }
+.legend { display: flex; gap: 22px; font-size: 14px; color: var(--soft); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+
+/* ---------- steps list ---------- */
+.steps { display: grid; gap: 2px; }
+.steps li { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 0 6px; padding: 11px 0; opacity: .32; transition: opacity .4s ease; }
+.steps li.done { opacity: .6; }
+.steps li.now { opacity: 1; }
+.steps .n { font: 400 26px/1 var(--display); color: var(--faint); grid-row: span 2; padding-top: 1px; }
+.steps li.now .n { color: var(--ink); }
+.steps b { font-size: 20px; font-weight: 560; }
+.steps p { font-size: 16.5px; line-height: 1.45; color: var(--soft); }
+
+/* ---------- method diagram ---------- */
+.diag { position: relative; height: 610px; padding: 0; }
+.diag svg.wires { position: absolute; left: 0; top: 0; overflow: visible; }
+.wire { fill: none; stroke: var(--faint); stroke-width: 2; transition: stroke .4s ease, opacity .4s ease; }
+.wire.on { stroke: var(--ink); }
+.wire.off { opacity: .35; }
+.node { position: absolute; border-radius: 14px; background: var(--fill); padding: 14px 16px; display: grid; gap: 3px; align-content: center;
+  transition: opacity .4s ease, box-shadow .4s ease, background .4s ease, transform .5s var(--pop); opacity: .3; }
+.node b { font: 400 22px/1.15 var(--display); letter-spacing: -.01em; }
+.node span { font-size: 14.5px; color: var(--soft); line-height: 1.35; }
+.node.seen { opacity: 1; }
+.node.now { opacity: 1; background: var(--paper); box-shadow: 0 0 0 2px var(--ink), 0 12px 28px rgba(11,11,12,.12); transform: translateY(-2px); }
+.node.img { padding: 0; background: none; text-align: center; gap: 8px; }
+.node.img img { width: 104px; height: 104px; border-radius: 12px; image-rendering: pixelated; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.node.img.now { box-shadow: none; background: none; }
+.node.img.now img { box-shadow: 0 0 0 2px var(--ink); }
+.node.img span { font-size: 14px; }
+.node.go.now { box-shadow: 0 0 0 2px var(--ours), 0 12px 28px rgba(54,99,128,.18); }
+.node.go.now b { color: var(--ours-d); }
+.node.plan.now { box-shadow: 0 0 0 2px #e07a1f, 0 12px 28px rgba(224,122,31,.18); }
+.node .eq { font: 400 15px/1.3 var(--mono); color: var(--ink); }
+.start-note { display: flex; gap: 12px; align-items: baseline; background: var(--fill); border-radius: 14px; padding: 14px 18px; font-size: 16.5px; color: var(--soft); }
+.start-note b { font: 300 34px/1 var(--text); letter-spacing: -.03em; color: var(--ink); }
+
+/* ---------- design process views ---------- */
+.views { position: relative; height: 600px; }
+.view { position: absolute; inset: 0; padding: 30px 34px; display: flex; flex-direction: column; gap: 14px; opacity: 0; transform: translateY(10px) scale(.985);
+  transition: opacity .4s ease, transform .55s var(--ease); pointer-events: none; }
+.view.on { opacity: 1; transform: none; pointer-events: auto; }
+.view h3 { font: 400 26px/1.2 var(--display); letter-spacing: -.01em; }
+.view .sub { font-size: 15px; color: var(--muted); margin-top: -8px; }
+.view svg { width: 100%; flex: 1; min-height: 0; overflow: visible; }
+.view video { width: 100%; border-radius: 12px; background: #1b2232; }
+.chart-t { font: 400 15px var(--text); fill: var(--soft); }
+.chart-v { font: 560 19px var(--text); fill: var(--ink); }
+.chart-l { font: 400 20px var(--display); fill: var(--ink); }
+.grow { transition: all 1s var(--ease); }
+.cmpbox { display: grid; gap: 26px; margin-top: 18px; }
+.cmpbox .r { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 20px; align-items: center; }
+.cmpbox .r > b { font-size: 18px; }
+.cmpbox .r > b small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+.pair { display: grid; gap: 8px; }
+.hb { display: grid; grid-template-columns: 130px minmax(0,1fr) 64px; gap: 12px; align-items: center; font-size: 15px; color: var(--soft); }
+.hb .t { height: 26px; background: var(--fill); border-radius: 7px; overflow: hidden; }
+.hb .t i { display: block; height: 100%; width: 0; border-radius: 7px; transition: width 1s var(--ease); }
+.hb em { font-style: normal; font-weight: 560; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.to { display: flex; align-items: center; gap: 16px; margin-top: 8px; padding: 16px 18px; background: var(--fill); border-radius: 14px; font: 400 21px/1.3 var(--display); color: var(--ink); }
+
+/* ---------- demo ---------- */
+.demo { flex: 1; display: grid; grid-template-rows: auto 1fr; gap: 26px; min-height: 0; }
+.demo-top { display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+.demo-frame { min-height: 0; display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 28px; padding: 22px; align-items: stretch; }
+.demo-frame video { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; background: #1b2232; }
+.demo-side { display: grid; align-content: center; gap: 22px; }
+.kv b { display: block; font: 300 44px/1 var(--text); letter-spacing: -.03em; color: var(--ink); }
+.kv span { display: block; margin-top: 6px; font-size: 15.5px; color: var(--soft); line-height: 1.4; }
+.chip { display: inline-flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 999px; padding: 7px 14px; font-size: 14.5px; color: var(--soft); white-space: nowrap; }
+.chip i { width: 10px; height: 10px; border-radius: 3px; }
+
+/* ---------- results ---------- */
+.res { flex: 1; display: grid; grid-template-rows: auto 1fr; gap: 30px; min-height: 0; }
+.bars { padding: 30px 36px 24px; display: grid; gap: 14px; align-content: center; }
+.brow { display: grid; grid-template-columns: 300px minmax(0,1fr) 230px; gap: 24px; align-items: center; opacity: .18; transition: opacity .5s ease; }
+.brow.in { opacity: 1; }
+.brow .lab { font-size: 19px; color: var(--ink); }
+.brow .lab small { display: block; font-size: 14px; color: var(--muted); }
+.btrack { height: 44px; background: var(--fill); border-radius: 10px; position: relative; }
+.btrack i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 10px; transition: width 1.1s var(--ease); border: 1.5px solid transparent; }
+.btrack em { position: absolute; top: 50%; transform: translateY(-50%); font-style: normal; font: 300 26px/1 var(--text); letter-spacing: -.02em; color: var(--ink);
+  transition: left 1.1s var(--ease), opacity .4s ease; opacity: 0; }
+.brow.in .btrack em { opacity: 1; }
+.brow .tag { font-size: 15px; color: var(--soft); }
+.brow .tag b { font-weight: 560; }
+.hatch { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.55) 0 5px, transparent 5px 11px); }
+
+.where { padding: 30px 40px 26px; display: grid; grid-template-rows: 1fr auto; gap: 10px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 34px; margin-top: auto; }
+.stat b { display: block; font: 300 72px/1 var(--text); letter-spacing: -.045em; color: var(--ink); white-space: nowrap; }
+.stat span { display: block; margin-top: 14px; font-size: 16.5px; line-height: 1.45; color: var(--soft); }
+.slide.active .stat { animation: rise .7s var(--pop) backwards; animation-delay: calc(.3s + var(--i) * 110ms); }
+.big-claim { font: 400 50px/1.12 var(--display); letter-spacing: -.024em; color: var(--ink); max-width: 1250px; }
+.next { display: flex; gap: 14px; align-items: baseline; font-size: 18px; color: var(--soft); }
+.next b { font-weight: 560; }
+
+.refs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 56px; margin-top: 34px; }
+.refs li { font-size: 16.5px; line-height: 1.45; color: var(--soft); padding-left: 0; }
+.refs li b { font-weight: 520; }
+.thanks { font: 400 82px/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
+
+/* ---------- nav ---------- */
+.nav { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; background: var(--paper);
+  border-radius: 999px; padding: 6px 8px; box-shadow: var(--panel-shadow); font: 500 14px/1 var(--text); color: var(--soft); z-index: 10; transition: opacity .3s ease; }
+.nav button { all: unset; cursor: pointer; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); }
+.nav button:hover { background: var(--fill); }
+.nav svg { width: 16px; height: 16px; }
+.nav .pg { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+body.clean .nav { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0s !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 · cover -->
+<section class="slide cover" data-steps="1" aria-label="Title">
+  <div class="cover-main">
+    <h1 class="hero">When should a robot<span class="thumbs" aria-hidden="true"><img src="assets/goal1.png" style="--i:0" alt=""><img src="assets/goal2.png" style="--i:1" alt=""><img src="assets/goal3.png" style="--i:2" alt=""><img src="assets/goal4.png" style="--i:3" alt=""><img src="assets/goal5.png" style="--i:4" alt=""></span> stop and plan?</h1>
+    <p class="lede">Selective planning with latent world models for manipulation. A world model checks a learned policy's next move, and the robot only plans when that check fails.</p>
+  </div>
+  <div class="cover-foot">
+    <ul class="team">
+      <li><b>Lavik</b><span>Motivation</span></li>
+      <li><b>Eric Ge</b><span>Method and design</span></li>
+      <li><b>Shaurya Jeloka</b><span>Results</span></li>
+    </ul>
+    <p class="event">6.4212 Robotic Manipulation, final project<br>Video and slides edited with AI assistance (Claude)</p>
+  </div>
+</section>
+
+<!-- 2 · motivation -->
+<section class="slide" data-steps="3" aria-label="Motivation">
+  <div class="mot">
+    <h2 class="h2">The policy loses the cube while carrying it. Planning at every step can't even pick it up.</h2>
+    <ol class="stages">
+      <li class="stage" style="--i:0"><span class="n">01</span><b>Approach</b><span>reach the cube</span></li>
+      <li class="stage" style="--i:1"><span class="n">02</span><b>Grasp</b><span>close the gripper on it</span></li>
+      <li class="stage" style="--i:2"><span class="n">03</span><b>Lift</b><span>raise it off the table</span></li>
+      <li class="stage" style="--i:3"><span class="n">04</span><b>Carry</b><span>move it toward the target</span></li>
+      <li class="stage" style="--i:4"><span class="n">05</span><b>Place</b><span>set it down on the target</span></li>
+    </ol>
+    <div class="panel ends">
+      <div class="ends-head"><span>How 300 episodes ended, by controller</span>
+        <span class="legend"><span><i style="background:var(--base-d)"></i>failed reaching or grasping</span><span><i style="background:var(--rand)"></i>failed after lifting</span><span><i style="background:var(--ours)"></i>succeeded</span></span></div>
+      <div class="end-row fx" data-at="1">
+        <div class="who">Policy alone<small>learned from offline play</small></div>
+        <div class="sbar" data-bar="10,240,50"><i class="dk" style="background:var(--base-d)"></i><i style="background:var(--rand)"><span>72% fail during the carry</span></i><i class="dk" style="background:var(--ours)"><span>17%</span></i></div>
+        <p class="call">Good at grasping, loses its way during transport.</p>
+      </div>
+      <div class="end-row fx" data-at="2">
+        <div class="who">Plan every step<small>world model + CEM</small></div>
+        <div class="sbar" data-bar="175,41,84"><i class="dk" style="background:var(--base-d)"><span>175 of its 216 failures</span></i><i style="background:var(--rand)"></i><i class="dk" style="background:var(--ours)"><span>28%</span></i></div>
+        <p class="call">Fixes the carry, but breaks the grasp the policy already handled.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Motivation</span><span>2</span></div>
+</section>
+
+<!-- 3 · approach -->
+<section class="slide" data-steps="5" aria-label="Our approach">
+  <h2 class="h2">One world-model check decides when to plan.</h2>
+  <div class="split" style="grid-template-columns: 520px minmax(0,1fr); margin-top: 26px;">
+    <div class="stack-text" style="gap:18px">
+      <div class="start-note"><b>9%</b><span>Our starting point: a controller that planned toward a generated waypoint at every decision.</span></div>
+      <ol class="steps" data-list>
+        <li data-at="0"><span class="n">1</span><b>The policy proposes five actions</b><p>From the current image and the goal image.</p></li>
+        <li data-at="1"><span class="n">2</span><b>A waypoint model sets a target</b><p>Where the robot should be five steps from now, in latent space.</p></li>
+        <li data-at="2"><span class="n">3</span><b>The world model predicts the outcome</b><p>Where the policy's actions would actually take the robot.</p></li>
+        <li data-at="3"><span class="n">4</span><b>Close enough: run the policy</b><p>The squared distance is below a calibrated threshold.</p></li>
+        <li data-at="4"><span class="n">5</span><b>Too far: plan with CEM</b><p>Sample and refine arm motions toward the waypoint.</p></li>
+      </ol>
+    </div>
+    <div class="panel diag" id="diag">
+      <svg class="wires" width="824" height="610" viewBox="0 0 824 610" aria-hidden="true">
+        <path class="wire" data-w="0" d="M137 88 C164 88 164 94 190 94"/>
+        <path class="wire" data-w="0" d="M137 252 C166 252 164 112 190 112"/>
+        <path class="wire" data-w="1" d="M137 100 C166 100 164 254 190 254"/>
+        <path class="wire" data-w="1" d="M137 262 C164 262 164 280 190 280"/>
+        <path class="wire" data-w="2" d="M402 100 H448"/>
+        <path class="wire" data-w="3 4" d="M554 146 V222"/>
+        <path class="wire" data-w="3 4" d="M402 268 H448"/>
+        <path class="wire" data-w="3" d="M520 330 C520 388 210 376 210 432"/>
+        <path class="wire" data-w="4" d="M600 330 V432"/>
+      </svg>
+      <div class="node img" data-n="0 1" style="left:30px; top:36px; width:110px"><img src="assets/start1.png" alt="Current camera image"><span>current image</span></div>
+      <div class="node img" data-n="0 1" style="left:30px; top:200px; width:110px"><img src="assets/goal1.png" alt="Goal image"><span>goal image</span></div>
+      <div class="node" data-n="0" style="left:190px; top:54px; width:212px; height:92px"><b>Image policy</b><span>proposes 5 actions</span></div>
+      <div class="node" data-n="1" style="left:190px; top:222px; width:212px; height:92px"><b>Waypoint model</b><span>latent target, 5 steps ahead</span></div>
+      <div class="node" data-n="2" style="left:448px; top:54px; width:212px; height:92px"><b>World model</b><span>predicts where the actions land</span></div>
+      <div class="node" data-n="3 4" style="left:448px; top:222px; width:300px; height:108px"><b>Compare</b><span class="eq">‖predicted − waypoint‖² vs τ</span></div>
+      <div class="node go" data-n="3" style="left:40px; top:432px; width:340px; height:130px"><b>Below τ: run the policy</b><span>No search. Most decisions in free space and near the cube end here.</span></div>
+      <div class="node plan" data-n="4" style="left:410px; top:432px; width:338px; height:130px"><b>Above τ: plan with CEM</b><span>300 arm motions, refined for 10 rounds. The gripper command still comes from the policy.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Method</span><span>3</span></div>
+</section>
+
+<!-- 4 · design process -->
+<section class="slide" data-steps="4" aria-label="Design process">
+  <h2 class="h2">Most of our progress came from what didn't work.</h2>
+  <div class="split" style="grid-template-columns: 540px minmax(0,1fr); margin-top: 26px;">
+    <ol class="steps" data-list>
+      <li data-at="0"><span class="n">1</span><b>Train waypoints on nearby goals</b><p>Distant goals in undirected play say almost nothing about the next move, so the model learned to ignore them. Training on goals within 50 steps fixed it.</p></li>
+      <li data-at="1"><span class="n">2</span><b>A better policy didn't help the system</b><p>The same change made the policy far better on its own, but planning was already covering its weakness during transport.</p></li>
+      <li data-at="2"><span class="n">3</span><b>Keep the gripper out of the search</b><p>CEM would open the gripper mid-carry and drop the cube. Search now covers arm motion only.</p></li>
+      <li data-at="3"><span class="n">4</span><b>Two classifiers, replaced by one score</b><p>We first trained detectors for free space and for holding the cube. The world-model score made both unnecessary.</p></li>
+    </ol>
+    <div class="panel views">
+      <div class="view" data-view="0">
+        <h3>Waypoint training goals</h3><p class="sub">Success over 300 paired episodes</p>
+        <svg viewBox="0 0 720 470" id="slope" aria-label="Score gate: 50% with goals anywhere, 90% with goals within 50 steps. Plan every step: 33% and 28%."></svg>
+      </div>
+      <div class="view" data-view="1">
+        <h3>Near-goal training for the policy</h3><p class="sub">Success over 600 episodes, original policy vs near-goal policy</p>
+        <div class="cmpbox">
+          <div class="r"><b>Policy on its own</b><div class="pair">
+            <div class="hb"><span>original</span><span class="t"><i data-w="15.0" style="background:var(--base)"></i></span><em>15%</em></div>
+            <div class="hb"><span>near-goal</span><span class="t"><i data-w="70.3" style="background:var(--ours)"></i></span><em>70%</em></div></div></div>
+          <div class="r"><b>Full system<small>with the planner</small></b><div class="pair">
+            <div class="hb"><span>original</span><span class="t"><i data-w="88.7" style="background:var(--base)"></i></span><em>89%</em></div>
+            <div class="hb"><span>near-goal</span><span class="t"><i data-w="77.3" style="background:var(--ours)"></i></span><em>77%</em></div></div></div>
+        </div>
+        <p class="to">Planning was already fixing the carry, so a stronger policy added nothing. We kept the original.</p>
+      </div>
+      <div class="view" data-view="2">
+        <h3>Who controls the gripper</h3><p class="sub">Early prototype, same episode. Left: CEM also searches the gripper. Right: the gripper follows the policy.</p>
+        <video data-src="assets/gripper_4001.mp4" muted playsinline loop preload="auto"></video>
+        <p class="note">Playback: 20 simulator steps per second. With expert waypoints, copying the policy's gripper raised success from 26% to 56%.</p>
+      </div>
+      <div class="view" data-view="3">
+        <h3>Removing the phase classifiers</h3><p class="sub">Score gate with and without each classifier, 300 paired episodes each</p>
+        <div class="cmpbox">
+          <div class="r"><b>Free-space classifier<small>skip planning in free space</small></b><div class="pair">
+            <div class="hb"><span>with it</span><span class="t"><i data-w="90.0" style="background:var(--base)"></i></span><em>90.0%</em></div>
+            <div class="hb"><span>score only</span><span class="t"><i data-w="90.0" style="background:var(--ours)"></i></span><em>90.0%</em></div></div></div>
+          <div class="r"><b>Held-cube classifier<small>protect the gripper while carrying</small></b><div class="pair">
+            <div class="hb"><span>with it</span><span class="t"><i data-w="90.3" style="background:var(--base)"></i></span><em>90.3%</em></div>
+            <div class="hb"><span>score only</span><span class="t"><i data-w="90.3" style="background:var(--ours)"></i></span><em>90.3%</em></div></div></div>
+        </div>
+        <p class="to">One number from the world model does the job of both, with no phase labels.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Design process</span><span>4</span></div>
+</section>
+
+<!-- 5 · demo -->
+<section class="slide" data-steps="1" aria-label="Demo" id="demo-slide">
+  <div class="demo">
+    <div class="demo-top">
+      <h2 class="h2" style="font-size:50px">The gate trusts the policy to grasp, then plans the carry.</h2>
+      <span class="chip">Playback: 20 simulator steps per second</span>
+    </div>
+    <div class="frame demo-frame">
+      <video id="demo" src="assets/demo_1385.mp4" muted playsinline preload="auto"></video>
+      <div class="demo-side">
+        <div class="kv"><b>71</b><span>steps for the score gate to place the cube</span></div>
+        <div class="kv"><b>5 of 15</b><span>decisions where it called the planner</span></div>
+        <div class="kv"><b>200</b><span>steps used by planning every step, without lifting the cube</span></div>
+        <div class="legend" style="flex-direction:column; gap:8px"><span><i style="background:#e07a1f"></i>bar is orange while CEM plans</span><span><i style="background:#dcdcd8"></i>gray while the policy acts</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Demo · same start and goal on both sides</span><span>5</span></div>
+</section>
+
+<!-- 6 · where it plans -->
+<section class="slide" data-steps="2" aria-label="Where the robot plans">
+  <div class="res">
+    <div style="display:grid; gap:14px">
+      <h2 class="h2">Without being told the phases, it plans where the policy struggles.</h2>
+      <p class="lede" style="max-width:1100px">Share of decisions where each controller called the planner, over 300 episodes. Phases are labelled from the simulator for this plot only.</p>
+    </div>
+    <div class="panel where">
+      <svg viewBox="0 0 1360 420" id="phase" aria-label="Score gate plans on 1% of free-space decisions, 4% near the cube and 69% while carrying. The random gate plans on 32%, 30% and 32%."></svg>
+      <div class="legend" style="justify-content:center"><span><i style="background:var(--ours)"></i>Score gate (ours)</span><span><i style="background:var(--rand); box-shadow: inset 0 0 0 1.5px var(--rand-d)"></i>Random gate, same overall planning rate</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Results</span><span>6</span></div>
+</section>
+
+<!-- 7 · results -->
+<section class="slide" data-steps="3" aria-label="Experimental results">
+  <div class="res">
+    <div style="display:grid; gap:14px">
+      <h2 class="h2">Same amount of planning, twice the success.</h2>
+      <p class="lede" style="max-width:1150px">Success on 300 episodes across five pick-and-place tasks, the same episodes for every controller, fixed before we ran them.</p>
+    </div>
+    <div class="panel bars" id="bars">
+      <div class="brow" data-at="0"><div class="lab">Policy alone</div><div class="btrack"><i data-v="16.7" style="background:var(--base); border-color:var(--base-d)"></i><em>16.7%</em></div><div class="tag">never plans</div></div>
+      <div class="brow" data-at="0"><div class="lab">Plan every step</div><div class="btrack"><i data-v="28.0" style="background:var(--base); border-color:var(--base-d)"></i><em>28.0%</em></div><div class="tag">plans on <b>100%</b> of decisions</div></div>
+      <div class="brow" data-at="1"><div class="lab">Random gate</div><div class="btrack"><i data-v="43.7" style="background:var(--rand); border-color:var(--rand-d)"></i><em>43.7%</em></div><div class="tag">plans on <b>32%</b> of decisions</div></div>
+      <div class="brow" data-at="0"><div class="lab"><b>Score gate (ours)</b></div><div class="btrack"><i data-v="90.3" style="background:var(--ours); border-color:var(--ours-d)"></i><em>90.3%</em></div><div class="tag">plans on <b>31%</b> of decisions</div></div>
+      <div class="brow" data-at="2"><div class="lab">Oracle<small>reads from the simulator when the cube is held</small></div><div class="btrack"><i class="hatch" data-v="91.3" style="background-color:var(--orac); border-color:var(--orac-d)"></i><em>91.3%</em></div><div class="tag">privileged; difference not significant</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Results</span><span>7</span></div>
+</section>
+
+<!-- 8 · efficiency and significance -->
+<section class="slide" data-steps="1" aria-label="Efficiency and significance">
+  <div style="display:grid; gap:24px">
+    <p class="big-claim">World models can do more than search for better actions. They can tell us when the search is worth it.</p>
+    <p class="lede" style="max-width:1100px">Shown on one family of simulated single-cube tasks. Next, we would decide not just whether to plan, but how much computation to spend when we do.</p>
+  </div>
+  <div class="stats">
+    <div class="stat" style="--i:0"><b>90.3%</b><span>success, vs 28.0% for planning at every step</span></div>
+    <div class="stat" style="--i:1"><b>18%</b><span>of the search iterations: 65 per episode instead of 356</span></div>
+    <div class="stat" style="--i:2"><b>~½</b><span>the decision time per episode: 2.7 s instead of 5.6 s</span></div>
+    <div class="stat" style="--i:3"><b>0</b><span>phase labels or simulator state used by the controller</span></div>
+  </div>
+  <div class="foot"><span>Results</span><span>8</span></div>
+</section>
+
+<!-- 9 · references -->
+<section class="slide" data-steps="1" aria-label="References">
+  <p class="thanks">Thank you.</p>
+  <p class="lede" style="margin-top:18px">Code, evaluation data and simulation footage: github.com/ericjkge/adaptive-manipulation</p>
+  <ol class="refs">
+    <li><b>Park et al., 2024.</b> OGBench: Benchmarking Offline Goal-Conditioned RL. arXiv:2410.20092. Environment, play dataset and policy baseline.</li>
+    <li><b>LeWM.</b> Latent world model. arXiv:2603.19312.</li>
+    <li><b>Rubinstein and Kroese, 2004.</b> The Cross-Entropy Method. Springer.</li>
+    <li><b>Espeholt et al., 2018.</b> IMPALA. arXiv:1802.01561. Image encoder of the policy.</li>
+    <li><b>Liu et al., 2022.</b> Flow Straight and Fast: Rectified Flow. arXiv:2209.03003. Waypoint model training.</li>
+    <li><b>Hierarchical world models (HWM).</b> arXiv:2604.03208. Our starting hierarchy.</li>
+    <li><b>Zhou, Dong and Kao, 2026.</b> Near-goal hindsight training. arXiv:2610.09247.</li>
+    <li><b>Gao et al., 2026.</b> Gating search with learned failure readouts. arXiv:2610.37196.</li>
+  </ol>
+  <p class="note" style="margin-top:auto">All footage is our own simulation renders. Video and slides edited with AI assistance (Claude).</p>
+  <div class="foot"><span>References</span><span>9</span></div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation">
+  <button id="prev" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg></button>
+  <span class="pg" id="pg">1 / 9</span>
+  <button id="next" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg></button>
+  <button id="fs" aria-label="Full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button>
+</nav>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const deck = $('#deck'), slides = $$('.slide', deck);
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+
+  /* ---------- slope chart: waypoint goals x controller ---------- */
+  (function slope() {
+    const s = $('#slope'), X = [150, 560], Y = v => 420 - v * 3.8;
+    [0, 25, 50, 75, 100].forEach(v => { s.append(el('line', { x1: 60, x2: 680, y1: Y(v), y2: Y(v), stroke: '#ebebe9' })); s.append(el('text', { x: 50, y: Y(v) + 5, 'text-anchor': 'end', class: 'chart-t' }, v + '%')); });
+    ['Goals anywhere', 'Goals within 50 steps'].forEach((t, i) => s.append(el('text', { x: X[i], y: 456, 'text-anchor': 'middle', class: 'chart-t' }, t)));
+    [[33.0, 28.0, '#7a7a7a', 'Plan every step'], [50.0, 90.3, '#366380', 'Score gate']].forEach(([a, b, c, name], k) => {
+      const ln = el('line', { x1: X[0], y1: Y(a), x2: X[0], y2: Y(a), stroke: c, 'stroke-width': 4, 'stroke-linecap': 'round', class: 'grow', 'data-x2': X[1], 'data-y2': Y(b) });
+      s.append(ln);
+      [[X[0], a], [X[1], b]].forEach(([x, v], j) => {
+        const dot = el('circle', { cx: x, cy: Y(v), r: 8, fill: c, stroke: '#fff', 'stroke-width': 3, class: 'grow', opacity: j ? 0 : 1, 'data-j': j }); s.append(dot);
+        s.append(el('text', { x: x + (j ? 18 : -18), y: Y(v) + 6, 'text-anchor': j ? 'start' : 'end', class: 'chart-v', opacity: j ? 0 : 1, 'data-j': j }, Math.round(v) + '%'));
+      });
+      s.append(el('text', { x: X[1] + 18, y: Y(b) + (k ? -22 : 30), class: 'chart-l', opacity: 0, 'data-j': 1 }, name));
+    });
+    s.play = on => {
+      $$('line.grow', s).forEach(l => { l.setAttribute('x2', on ? l.dataset.x2 : l.getAttribute('x1')); l.setAttribute('y2', on ? l.dataset.y2 : l.getAttribute('y1')); });
+      $$('[data-j="1"]', s).forEach(e => { e.style.transition = 'opacity .4s ease ' + (on ? '.8s' : '0s'); e.setAttribute('opacity', on ? 1 : 0); });
+    };
+  })();
+
+  /* ---------- grouped bars: planning share by phase ---------- */
+  (function phase() {
+    const s = $('#phase'), base = 360, H = v => v * 4.2, groups = [['Free space', 1, 32], ['Near the cube', 4, 30], ['Carrying the cube', 69, 32]];
+    [0, 25, 50, 75].forEach(v => { s.append(el('line', { x1: 70, x2: 1340, y1: base - H(v), y2: base - H(v), stroke: '#ebebe9' })); s.append(el('text', { x: 58, y: base - H(v) + 5, 'text-anchor': 'end', class: 'chart-t' }, v + '%')); });
+    s.append(el('line', { x1: 70, x2: 1340, y1: base, y2: base, stroke: '#b4b5b9' }));
+    groups.forEach(([name, g, r], i) => {
+      const cx = 290 + i * 420, w = 120;
+      [[g, '#366380', '#24455a', -w - 6], [r, '#e4b878', '#925e2d', 6]].forEach(([v, c, d, dx], j) => {
+        const rect = el('rect', { x: cx + dx, y: base, width: w, height: 0, rx: 6, fill: c, stroke: d, 'stroke-width': 1.5, class: 'grow', 'data-h': H(v), 'data-d': i * 120 + j * 60 });
+        s.append(rect);
+        s.append(el('text', { x: cx + dx + w / 2, y: base - H(v) - 12, 'text-anchor': 'middle', class: 'chart-v', opacity: 0, 'data-lbl': 1 }, v + '%'));
+      });
+      s.append(el('text', { x: cx, y: base + 38, 'text-anchor': 'middle', class: 'chart-l' }, name));
+    });
+    s.play = on => {
+      $$('rect.grow', s).forEach(r => { r.style.transitionDelay = (on ? r.dataset.d : 0) + 'ms'; r.setAttribute('height', on ? r.dataset.h : 0); r.setAttribute('y', on ? base - r.dataset.h : base); });
+      $$('[data-lbl]', s).forEach(t => { t.style.transition = 'opacity .4s ease ' + (on ? '.9s' : '0s'); t.setAttribute('opacity', on ? 1 : 0); });
+    };
+  })();
+
+  /* ---------- per-slide behaviour ---------- */
+  const fill = (root, on) => {
+    $$('.sbar', root).forEach(b => { const v = b.dataset.bar.split(',').map(Number), t = v.reduce((a, c) => a + c, 0); $$('i', b).forEach((i, k) => i.style.width = (on && b.closest('.fx').classList.contains('in') ? 100 * v[k] / t : 0) + '%'); });
+  };
+  function render(slide, step) {
+    $$('[data-at]', slide).forEach(e => {
+      const at = +e.dataset.at;
+      if (e.closest('[data-list]')) { e.classList.toggle('now', at === step); e.classList.toggle('done', at < step); }
+      else e.classList.toggle('in', at <= step);
+    });
+    fill(slide, true);
+    // method diagram
+    $$('.node', slide).forEach(n => { const ks = n.dataset.n.split(' ').map(Number); n.classList.toggle('now', ks.includes(step)); n.classList.toggle('seen', ks.some(k => k <= step)); });
+    $$('.wire', slide).forEach(w => { const ks = w.dataset.w.split(' ').map(Number); w.classList.toggle('on', ks.includes(step)); w.classList.toggle('off', !ks.some(k => k <= step)); });
+    // design-process views
+    $$('.view', slide).forEach(v => {
+      const on = +v.dataset.view === step; v.classList.toggle('on', on);
+      $$('.hb i', v).forEach(i => i.style.width = (on ? i.dataset.w : 0) + '%');
+      const vid = $('video', v); if (vid) { if (on) { if (!vid.src) vid.src = vid.dataset.src; vid.currentTime = 0; vid.play().catch(() => {}); } else vid.pause(); }
+      const sv = $('svg', v); if (sv && sv.play) sv.play(on);
+    });
+    // results bars
+    $$('.brow', slide).forEach(r => { const on = r.classList.contains('in'), i = $('i', r), em = $('em', r); i.style.width = (on ? i.dataset.v : 0) + '%'; em.style.left = 'calc(' + (on ? i.dataset.v : 0) + '% + 14px)'; });
+    const ph = $('#phase', slide); if (ph) ph.play(true);
+  }
+  function reset(slide) {
+    $$('.in', slide).forEach(e => e.classList.remove('in')); fill(slide, false);
+    $$('.brow', slide).forEach(r => { $('i', r).style.width = 0; });
+    const ph = $('#phase', slide); if (ph) ph.play(false);
+    $$('video', slide).forEach(v => v.pause());
+  }
+
+  let cur = 0, step = 0;
+  function go(n, s = 0) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n !== cur) { reset(slides[cur]); slides[cur].classList.remove('active'); }
+    cur = n; step = s;
+    const sl = slides[cur]; sl.classList.add('active');
+    requestAnimationFrame(() => requestAnimationFrame(() => render(sl, step)));
+    const demo = $('#demo', sl); if (demo) { demo.currentTime = 0; demo.play().catch(() => {}); }
+    $('#pg').textContent = (cur + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+  const steps = i => +(slides[i].dataset.steps || 1);
+  const next = () => step < steps(cur) - 1 ? go(cur, step + 1) : cur < slides.length - 1 && go(cur + 1, 0);
+  const prev = () => step > 0 ? go(cur, step - 1) : cur > 0 && go(cur - 1, steps(cur - 1) - 1);
+
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f') toggleFs(); else if (e.key === 'h') document.body.classList.toggle('clean');
+  });
+  $('#next').onclick = next; $('#prev').onclick = prev;
+  const toggleFs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+  $('#fs').onclick = toggleFs;
+  document.addEventListener('fullscreenchange', () => document.body.classList.toggle('clean', !!document.fullscreenElement));
+  const fit = () => deck.style.setProperty('--s', Math.min(innerWidth / 1600, innerHeight / 900) * (document.fullscreenElement ? 1 : .94));
+  addEventListener('resize', fit); fit();
+  const fromHash = () => Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1);
+  addEventListener('hashchange', () => { if (fromHash() !== cur) go(fromHash()); });
+  go(fromHash());
+})();
+</script>
+</body>
+</html>
